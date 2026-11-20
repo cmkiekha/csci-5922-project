@@ -1,0 +1,19 @@
+{
+  "method": "Mock DOM interaction and JavaScript execution, not a browser layout inspection",
+  "guides": [
+    {
+      "file": "STUDENT_GUIDE.html",
+      "tabs": 8,
+      "all_clicks": true,
+      "keyboard_wrap": true,
+      "home_end": true
+    },
+    {
+      "file": "GITHUB_GUIDE.html",
+      "tabs": 7,
+      "all_clicks": true,
+      "keyboard_wrap": true,
+      "home_end": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+condition         clean    hard  missing_links  no_functions  no_ppi  three_clues
+arm                                                                              
+family_drop      51.858  47.703         45.874        45.780  45.967       42.617
+head_only        50.382  46.288         43.710        43.466  43.954       41.141
+message_gate     52.138  47.747         44.077        44.422  43.732       42.674
+partial          52.049  47.819         43.924        44.101  43.747       42.577
+random_bio_drop  51.815  47.669         45.580        45.580  45.581       43.308
+random_drop      51.797  47.742         44.851        44.553  45.149       42.839
+static_gate      52.116  47.773         43.914        44.223  43.605       42.546
+PRIMARY AND MECHANISM CONTRASTS: [
+  {
+    "condition": "hard",
+    "left": "partial",
+    "right": "head_only",
+    "difference": 0.015301120179193219,
+    "low": 0.007581559764684578,
+    "high": 0.023188728176669185
+  },
+  {
+    "condition": "hard",
+    "left": "message_gate",
+    "right": "partial",
+    "difference": -0.0007103975449268846,
+    "low": -0.002045294183524847,
+    "high": 0.0004582263559990361
+  },
+  {
+    "condition": "hard",
+    "left": "message_gate",
+    "right": "static_gate",
+    "difference": -0.00025057946523929854,
+    "low": -0.0010341213262497228,
+    "high": 0.0004953120153255049
+  },
+  {
+    "condition": "missing_links",
+    "left": "family_drop",
+    "right": "random_drop",
+    "difference": 0.010232671547682265,
+    "low": 0.0031113861615309495,
+    "high": 0.01883893666505992
+  }
+]
+{
+  "fits": 21,
+  "arms": [
+    "family_drop",
+    "head_only",
+    "message_gate",
+    "partial",
+    "random_bio_drop",
+    "random_drop",
+    "static_gate"
+  ],
+  "unique_evaluation_queries": 1206,
+  "prediction_records": 25326,
+  "training_presentations_per_fit": 2984,
+  "development_pathways": 134,
+  "development_groups": 93,
+  "reserved_predictions": 0,
+  "deletion_counts_matched": true,
+  "training_condition_counts": {
+    "intact": 1491,
+    "no_ppi": 761,
+    "no_functions": 732
+  },
+  "node_and_edge_counts": {
+    "edges": 5547.328418230563,
+    "family_edges_removed": 903.8036193029491
+  }
+}

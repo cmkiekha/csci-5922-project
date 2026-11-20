@@ -1,0 +1,7 @@
+{
+  "next_protocol.json": "d72f9d49341988f15e46f9edee0ce68f15158fbf4380649e70b9ea043d631a89",
+  "motif_core.py": "92ee0f4d8633a7b641cf9dfec90bd956253f20574ddd565b5d0a7e6a321f966a",
+  "next_stage.py": "cab3b7413b4c1fdeb90989bbc4183949bb056121b26c5e1747e63781f6e84041",
+  "data/pilot/edges.npz": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "upstream/ckpts/motif_3g.pth": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c"
+}

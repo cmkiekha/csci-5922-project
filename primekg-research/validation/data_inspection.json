@@ -1,0 +1,15 @@
+{
+  "source": "Reduced real PrimeKG; recorded membership recovery",
+  "source_pairs": {
+    "protein_protein": 321075,
+    "pathway_protein": 42646,
+    "molfunc_protein": 69530
+  },
+  "candidate_proteins": 10849,
+  "eligible_pathways": 1005,
+  "training_pathways": 746,
+  "development_pathways": 134,
+  "reserved_pathways": 125,
+  "reserved_scored": 0,
+  "groups_disjoint": true
+}

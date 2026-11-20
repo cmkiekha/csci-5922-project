@@ -1,0 +1,10 @@
+{
+  "fresh_directory": true,
+  "earlier_pilot_cache_available": false,
+  "recomputed_query_equals_original": true,
+  "demonstration_hits": {
+    "merged": 17,
+    "gate": 18,
+    "global": 18
+  }
+}

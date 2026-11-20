@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "partial_seed11_sha256": "5ea69e3e1b50421fef90db2f21a658bfb0e12b77b8763d0ff628f44e8a219362",
+  "archived_checkpoint_predictions_checked": 4824,
+  "checkpoint_hit_mismatches": 0,
+  "original_vs_new_trainer_state_max_difference": 0.0,
+  "bit_exact_archived_retraining": false,
+  "archived_retraining_hit_mismatches": 122,
+  "interpretation": "All new contrasts use the fresh reference; exact archived retraining was not achieved. See reproduction_amendment.json."
+}

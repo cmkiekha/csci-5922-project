@@ -1,0 +1,8 @@
+{
+  "tabs": 12,
+  "script_syntax_and_selection_logic": true,
+  "keyboard_logic": true,
+  "embedded_png_figures": 5,
+  "browser_layout_tested": false,
+  "browser_limitation": "Local browser socket creation was denied; navigation tested in a JavaScript harness and figures inspected separately."
+}

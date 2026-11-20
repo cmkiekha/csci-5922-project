@@ -1,0 +1,10 @@
+{
+  "head_only_initial_error": 0.0,
+  "static_gate_initial_error": 0.0,
+  "message_gate_initial_error": 0.0,
+  "no_ppi_removed": 872,
+  "no_functions_removed": 1296,
+  "reserved_queries": 0,
+  "random_graphs_checked": 22,
+  "gate_gradient_check": true
+}

@@ -1,0 +1,21 @@
+{
+  "amendment": "Reference reproducibility distinguishes saved-checkpoint replay from bit-exact retraining",
+  "timing": "After P18 runs and before P19/P20 outcomes; no model or training/evaluation policy changed",
+  "original_requirement": "Fresh partial training should reproduce every archived P15 hit count",
+  "observed": {
+    "fresh_hard_recall_percent": 47.81853629778131,
+    "archived_hard_recall_percent": 47.778129969205594,
+    "differing_query_hit_counts": 122,
+    "compared_retrained_predictions": 3618
+  },
+  "validation": {
+    "saved_checkpoint_prediction_replays": 4824,
+    "replay_hit_mismatches": 0,
+    "original_vs_new_trainer_final_weight_difference": 0.0,
+    "first_gradient_norm_differences_max_approx": 5.96e-08,
+    "graph_size_and_training_order_mismatches": 0
+  },
+  "interpretation": "Consistent with numerical retraining drift; its precise runtime/cache origin has not been isolated. Archived saved predictions remain exactly reproducible. No archived result is overwritten.",
+  "decision": "All new contrasts use the freshly rebuilt and retrained partial reference. Report the drift and do not call retraining bit-exact. Retain the original protocol and this amendment.",
+  "partial_seed11_sha256": "5ea69e3e1b50421fef90db2f21a658bfb0e12b77b8763d0ff628f44e8a219362"
+}

@@ -1,0 +1,27 @@
+# These remain on your computer or in release assets, not Git history.
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+upstream/
+.deps/
+cache/
+next_cache/
+*_cache/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.zip
+kg.csv
+KG.csv
+raw_data/
+# The 1.15 MB audited edges.npz is deliberately tracked.

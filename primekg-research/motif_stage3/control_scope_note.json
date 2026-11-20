@@ -1,0 +1,4 @@
+{
+  "interpretation": "P19 count matching controls the number of message edges removed, not per-relation composition, node degrees, or topology. The random arm may delete background pathway-membership links; the family arm deletes only PPI or molecular-function links. A family advantage therefore cannot be attributed solely to structured missingness rather than preservation of membership evidence. A future random deletion restricted to PPI and function links would strengthen that distinction.",
+  "timing": "Recorded during P19 execution before its outcome was inspected."
+}

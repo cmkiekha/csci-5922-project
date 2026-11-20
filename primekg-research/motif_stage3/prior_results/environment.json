@@ -1,0 +1,33 @@
+{
+  "python": "3.12",
+  "platform": "Linux x86_64 CPU",
+  "data_sha256": {
+    "common.py": "8efd39e0e4fe4d7227dc0f1c9578cf1abdd50313b9f000e4afc28f809db80b31",
+    "edges.npz": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906"
+  },
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.8.0+cpu",
+    "torch-geometric": "2.4.0",
+    "torch-scatter": "2.1.2+pt28cpu",
+    "torch-sparse": "0.6.18+pt28cpu"
+  },
+  "stage": "P15 P16 P17",
+  "upstream_commit": "30b2ff3c64892a14f1715b3e929855fc1abd2c81",
+  "checkpoint_sha256": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c",
+  "code_sha256": {
+    "stage2.py": "b9b98c7b5b22c2a5e3a2a92e7fb504f872234817114b38a20fae30438b996070",
+    "motif_core.py": "92ee0f4d8633a7b641cf9dfec90bd956253f20574ddd565b5d0a7e6a321f966a",
+    "protocol.json": "b88ffcb7af65407ad76993786c81fba47428b962142dc7487495b06abe3d4315"
+  },
+  "preparation": {
+    "queries": 4190,
+    "seconds": 354.68928203599717,
+    "workers": 4
+  },
+  "reserved_predictions": 0
+}

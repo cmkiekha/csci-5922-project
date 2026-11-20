@@ -16,14 +16,14 @@ Keep four node types: `drug`, `disease`, `gene/protein`, and `effect/phenotype`.
 
 | Relations | Role |
 | --- | --- |
-| `drug_protein` | Drugâ€“protein context; preserve target/enzyme/carrier/transporter distinctions in `display_relation` |
+| `drug_protein` | Drug–protein context; preserve target/enzyme/carrier/transporter distinctions in `display_relation` |
 | `protein_protein`, `phenotype_protein` | Biological context connecting the two evidence families |
 | `disease_protein` | Protein evidence for a disease |
 | `disease_phenotype_positive`, `disease_phenotype_negative` | Phenotype evidence; keep presence and absence as different relations |
 
-Use `indication` pairs only as prediction labels. Exclude **all drugâ€“disease relations** from message passing, including training indications, contraindications, and off-label use. Do not use clinical text, which may explicitly name treatments.
+Use `indication` pairs only as prediction labels. Exclude **all drug–disease relations** from message passing, including training indications, contraindications, and off-label use. Do not use clinical text, which may explicitly name treatments.
 
-The candidate set is every drug with at least one retained drugâ€“protein edge. Eligible diseases have at least one indication within that candidate set and one retained biological edge. Report the fraction of original indication pairs and diseases covered by these rules. Missing indications are **unlabeled**, not evidence of treatment failure.
+The candidate set is every drug with at least one retained drug–protein edge. Eligible diseases have at least one indication within that candidate set and one retained biological edge. Report the fraction of original indication pairs and diseases covered by these rules. Missing indications are **unlabeled**, not evidence of treatment failure.
 
 ## Split and leakage controls
 
@@ -61,9 +61,9 @@ $$
 \left[\log\left(1+\exp\left(s_\theta(a^-,d;G_m)-s_\theta(a^+,d;G_m)\right)\right)\right].
 $$
 
-Here $d$ is sampled uniformly over training diseases, $a^+$ uniformly over its indications, and $a^-$ uniformly from candidates with no recorded drugâ€“disease relation for that training disease. Use five unlabeled comparisons per positive. Weight each disease equally rather than letting diseases with many indications dominate. The sampled objective is a ranking surrogate; scores are not calibrated treatment probabilities.
+Here $d$ is sampled uniformly over training diseases, $a^+$ uniformly over its indications, and $a^-$ uniformly from candidates with no recorded drug–disease relation for that training disease. Use five unlabeled comparisons per positive. Weight each disease equally rather than letting diseases with many indications dominate. The sampled objective is a ranking surrogate; scores are not calibrated treatment probabilities.
 
-Start with AdamW, learning rate $10^{-3}$, weight decay $10^{-4}$, and at most 300 full-batch epochs. Validate every ten epochs; stop after three checks without improvement. Tune only $p\in\{0.25,0.5\}$. Target one 16â€“24 GB GPU and 32 GB host RAM. Profile the reduced graph first; if full-batch training does not fit, use two-hop neighbor sampling after masking, identically for all GNN variants.
+Start with AdamW, learning rate $10^{-3}$, weight decay $10^{-4}$, and at most 300 full-batch epochs. Validate every ten epochs; stop after three checks without improvement. Tune only $p\in\{0.25,0.5\}$. Target one 16–24 GB GPU and 32 GB host RAM. Profile the reduced graph first; if full-batch training does not fit, use two-hop neighbor sampling after masking, identically for all GNN variants.
 
 ## Experiments
 
@@ -72,14 +72,14 @@ Start with AdamW, learning rate $10^{-3}$, weight decay $10^{-4}$, and at most 3
 | Drug popularity | Rank by training indication count; detects popularity-driven results |
 | Neighbor transfer | Find 20 training diseases with highest Jaccard overlap of relation-tagged protein/phenotype neighbors; sum similarity-weighted indication labels |
 | R-GCN | Same encoder and loss, no evidence dropout |
-| R-GCN + random dropout | For each disease, remove the same number of edges as the family mask, sampled uniformly across its diseaseâ€“protein and diseaseâ€“phenotype edges |
+| R-GCN + random dropout | For each disease, remove the same number of edges as the family mask, sampled uniformly across its disease–protein and disease–phenotype edges |
 | **EvidenceDrop** | Remove a complete evidence family |
 
 All methods use identical splits, candidate drugs, and evaluation graphs. Pair the two dropout variants' removal counts, optimizer budgets, and hyperparameter budgets. Use three training seeds for the selected configurations; report runtime as well as accuracy.
 
 **Stress test.** Separately remove 0%, 25%, 50%, 75%, and 100% of held-out diseases' protein edges or phenotype edges. Keep training-disease context unchanged. Use three fixed, nested random masks shared across methods. For each family, evaluate only diseases that originally had that family, keeping this cohort fixed across severities. Retain diseases that become isolated and report their results separately.
 
-**Metrics.** Rank the entire candidate set, not a small sampled-negative set. Primary metric: macro Recall@10, the mean over diseases of the fraction of their known indications retrieved in the top ten. Also report macro nDCG@10 and performance by original biological degree. Give both robustness curves with cohort sizes, mean Â± standard deviation across training seeds, and paired bootstrap intervals over diseases for method differences.
+**Metrics.** Rank the entire candidate set, not a small sampled-negative set. Primary metric: macro Recall@10, the mean over diseases of the fraction of their known indications retrieved in the top ten. Also report macro nDCG@10 and performance by original biological degree. Give both robustness curves with cohort sizes, mean ± standard deviation across training seeds, and paired bootstrap intervals over diseases for method differences.
 
 Select checkpoints and $p$ using validation Recall@10 averaged equally across the two family cohorts and five severities. Lock these choices before test evaluation. Report clean performance alongside robustness: a model that ignores biology and always predicts popular drugs may be stable but inaccurate. Synthetic deletion tests sensitivity to missing graph evidence; it does not reproduce all real-world annotation bias.
 

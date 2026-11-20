@@ -1,0 +1,14 @@
+{
+  "originals_verified": 90,
+  "original_bytes": 683947249,
+  "actual_inference_replayed": true,
+  "training_updates_checked": 12,
+  "frozen_parameters_unchanged": true,
+  "reserved_queries_scored": 0,
+  "archived_P21_P22_accounting_rechecked": true,
+  "full_browser_layout_checked": false,
+  "native_Mac_neural_setup_tested": false,
+  "fresh_dependency_install_tested": false,
+  "repository_pushed": false,
+  "push_reason": "The existing team repository URL and authenticated repository access were not supplied."
+}

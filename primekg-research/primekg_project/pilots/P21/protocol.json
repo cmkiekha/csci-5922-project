@@ -1,0 +1,21 @@
+{
+  "experiment": "P21",
+  "title": "Missing evidence before candidate retrieval",
+  "status_at_creation": "Written before P21 outcome evaluation",
+  "date": "2026-11-19",
+  "split": "development only; never reserved",
+  "pathways": 134,
+  "draws": [110, 111, 112],
+  "seeds": [11, 17, 31],
+  "trained_arms": ["partial", "family_drop", "random_bio_drop"],
+  "new_training": false,
+  "conditions": ["no_ppi", "no_functions"],
+  "retrieval_policies": ["fixed_intact_pool", "rebuild_after_deletion"],
+  "primary": "family_drop minus partial under rebuilt retrieval, average of the two missing-evidence conditions",
+  "mechanism_control": "family_drop minus random_bio_drop on the same endpoint",
+  "retrieval_contrast": "rebuilt minus fixed pool within each condition and model; changes both answer eligibility and local graph context, not a pure ranker comparison",
+  "metrics": ["pathway-macro Recall@20", "retrieved-target coverage", "oracle Recall@20 ceiling", "target occurrences recovered", "seed range"],
+  "uncertainty": "5000 paired overlap-group bootstrap replicates; average seeds, draws, then conditions within pathways; pathway-weighted estimate; no multiplicity adjustment; exploratory",
+  "guardrails": "All ranking arms use identical pool, evaluation mask and evidence within each query/policy; remove edges and recompute motifs before scoring; retain original benchmark denominator size minus five; no hidden targets used for retrieval.",
+  "scope": "Whole-relation loss stress test, not an empirical clinical missingness model. No therapeutic or causal endpoint. Frozen P18-P19b checkpoints, not a new architecture fit."
+}

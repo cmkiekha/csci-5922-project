@@ -1,0 +1,25 @@
+{
+  "queries": 804,
+  "prediction_rows": 19296,
+  "unique_pathways": 134,
+  "overlap_groups": 93,
+  "reserved_predictions": 0,
+  "replay": [
+    {
+      "arm": "partial",
+      "matched_rows": 804,
+      "hit_mismatches": 0
+    },
+    {
+      "arm": "family_drop",
+      "matched_rows": 804,
+      "hit_mismatches": 0
+    },
+    {
+      "arm": "random_bio_drop",
+      "matched_rows": 804,
+      "hit_mismatches": 0
+    }
+  ],
+  "seconds": 22.24462465399847
+}

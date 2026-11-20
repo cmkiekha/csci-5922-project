@@ -1,0 +1,29 @@
+{'arm': 'family_drop', 'seed': 11, 'epoch': 1, 'draw': 20, 'loss': 0.3716575047283652, 'updates': 742, 'skipped': 4, 'seconds': 3.321405615999538}
+{'arm': 'family_drop', 'seed': 17, 'epoch': 1, 'draw': 20, 'loss': 0.37064094289590044, 'updates': 742, 'skipped': 4, 'seconds': 3.277433643000222}
+{'arm': 'family_drop', 'seed': 31, 'epoch': 1, 'draw': 20, 'loss': 0.3698963433519166, 'updates': 742, 'skipped': 4, 'seconds': 3.3189957949998643}
+{'arm': 'random_drop', 'seed': 11, 'epoch': 1, 'draw': 20, 'loss': 0.37042536470672555, 'updates': 742, 'skipped': 4, 'seconds': 3.434667485999853}
+{'arm': 'random_drop', 'seed': 17, 'epoch': 1, 'draw': 20, 'loss': 0.3709113892466533, 'updates': 742, 'skipped': 4, 'seconds': 3.5983826560004673}
+{'arm': 'random_drop', 'seed': 31, 'epoch': 1, 'draw': 20, 'loss': 0.37030921981110165, 'updates': 742, 'skipped': 4, 'seconds': 3.6991800209998473}
+{'arm': 'family_drop', 'seed': 11, 'epoch': 2, 'draw': 21, 'loss': 0.3019599534986626, 'updates': 742, 'skipped': 4, 'seconds': 4.066664068999671}
+{'arm': 'family_drop', 'seed': 17, 'epoch': 2, 'draw': 21, 'loss': 0.30164016790234927, 'updates': 742, 'skipped': 4, 'seconds': 4.208605056000124}
+{'arm': 'family_drop', 'seed': 31, 'epoch': 2, 'draw': 21, 'loss': 0.30180078776831915, 'updates': 742, 'skipped': 4, 'seconds': 3.8623354540004584}
+{'arm': 'random_drop', 'seed': 11, 'epoch': 2, 'draw': 21, 'loss': 0.31554519004913956, 'updates': 742, 'skipped': 4, 'seconds': 3.7117498990000968}
+{'arm': 'random_drop', 'seed': 17, 'epoch': 2, 'draw': 21, 'loss': 0.3152492259135796, 'updates': 742, 'skipped': 4, 'seconds': 3.9591988199999832}
+{'arm': 'random_drop', 'seed': 31, 'epoch': 2, 'draw': 21, 'loss': 0.3151015597552493, 'updates': 742, 'skipped': 4, 'seconds': 4.087250082000537}
+{'arm': 'family_drop', 'seed': 11, 'epoch': 3, 'draw': 22, 'loss': 0.2991989149844173, 'updates': 740, 'skipped': 6, 'seconds': 4.39364335800019}
+{'arm': 'family_drop', 'seed': 17, 'epoch': 3, 'draw': 22, 'loss': 0.29969807834226037, 'updates': 740, 'skipped': 6, 'seconds': 4.002993222999976}
+{'arm': 'family_drop', 'seed': 31, 'epoch': 3, 'draw': 22, 'loss': 0.2995584725852225, 'updates': 740, 'skipped': 6, 'seconds': 4.257391697999992}
+{'arm': 'random_drop', 'seed': 11, 'epoch': 3, 'draw': 22, 'loss': 0.31363437090043883, 'updates': 740, 'skipped': 6, 'seconds': 4.0067326959997445}
+{'arm': 'random_drop', 'seed': 17, 'epoch': 3, 'draw': 22, 'loss': 0.3124295928244907, 'updates': 740, 'skipped': 6, 'seconds': 4.156058993999977}
+{'arm': 'random_drop', 'seed': 31, 'epoch': 3, 'draw': 22, 'loss': 0.3133532077546005, 'updates': 740, 'skipped': 6, 'seconds': 4.022442081000008}
+{'arm': 'family_drop', 'seed': 11, 'epoch': 4, 'draw': 23, 'loss': 0.28921248141661104, 'updates': 741, 'skipped': 5, 'seconds': 4.380972930000098}
+{'arm': 'family_drop', 'seed': 17, 'epoch': 4, 'draw': 23, 'loss': 0.2904957123795165, 'updates': 741, 'skipped': 5, 'seconds': 4.382173017999776}
+{'arm': 'family_drop', 'seed': 31, 'epoch': 4, 'draw': 23, 'loss': 0.28976663931520524, 'updates': 741, 'skipped': 5, 'seconds': 4.114933412999562}
+{'arm': 'random_drop', 'seed': 11, 'epoch': 4, 'draw': 23, 'loss': 0.30335046477143257, 'updates': 741, 'skipped': 5, 'seconds': 4.350002686999687}
+{'arm': 'random_drop', 'seed': 17, 'epoch': 4, 'draw': 23, 'loss': 0.30411012589839737, 'updates': 741, 'skipped': 5, 'seconds': 4.26319225700081}
+{'arm': 'random_drop', 'seed': 31, 'epoch': 4, 'draw': 23, 'loss': 0.30452834196198936, 'updates': 741, 'skipped': 5, 'seconds': 4.956118639999659}
+evaluated hard 402 queries for ['family_drop', 'random_drop']
+evaluated clean 402 queries for ['family_drop', 'random_drop']
+evaluated three_clues 134 queries for ['family_drop', 'random_drop']
+evaluated no_ppi 134 queries for ['family_drop', 'random_drop']
+evaluated no_functions 134 queries for ['family_drop', 'random_drop']

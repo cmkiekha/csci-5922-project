@@ -1,0 +1,94 @@
+{
+  "stage": "P18 P19 P20; all development-only",
+  "created_before_new_outcomes": true,
+  "purpose": "Disentangle GNN adaptation, missing-evidence training and message-weighting architecture.",
+  "P18": {
+    "question": "Does adapting the graph layers add value beyond adapting the head?",
+    "arms": [
+      "head_only",
+      "partial"
+    ],
+    "primary": "partial minus head_only on hard full-evidence queries",
+    "parity": "Reproduce partial seed11 against saved P15 before interpreting any comparison"
+  },
+  "P19": {
+    "question": "Does structured missing-evidence training outperform count-matched random deletion?",
+    "arms": [
+      "partial",
+      "family_drop",
+      "random_drop"
+    ],
+    "probabilities": {
+      "intact": 0.5,
+      "remove_PPI": 0.25,
+      "remove_molecular_functions": 0.25
+    },
+    "primary": "family_drop minus random_drop averaged equally across no_ppi and no_functions; hard and clean performance are guardrails",
+    "unit": "For each pathway and epoch choose one condition before fits, shared across seeds. Random control deletes the same number of directed message edges, grouping each biological link with its reverse role and grouping both symmetric base PPI orientations. Query-to-clue links are protected. Shuffled count-constrained selection with parity repair is reproducible but is not uniform over all possible subsets; degrees and topology are not matched."
+  },
+  "P20": {
+    "question": "Does an adaptive message gate improve on the same backbone and a static gate?",
+    "arms": [
+      "partial",
+      "static_gate",
+      "message_gate"
+    ],
+    "training": "Intact hard graphs; same schedule as P18, independent of P19 outcomes",
+    "primary": "message_gate minus partial on hard, with message_gate minus static_gate as mechanism control",
+    "mechanism": "In each of the final two GNN layers, a shared small gate scales each receiving-node/relation aggregate before it is summed. It is not per-edge attention. Static control uses the same-sized network but only relation features; adaptive gate also uses recipient state and its incoming aggregate. Both initialize to factor1, exactly reproducing the ungated model."
+  },
+  "seeds": [
+    11,
+    17,
+    31
+  ],
+  "epochs": 4,
+  "training_draws": [
+    20,
+    21,
+    22,
+    23
+  ],
+  "training_pathways": 746,
+  "development_pathways": 134,
+  "reserved_predictions": 0,
+  "evaluation": {
+    "hard": [
+      110,
+      111,
+      112
+    ],
+    "clean": [
+      110,
+      111,
+      112
+    ],
+    "three_clues": [
+      110
+    ],
+    "no_ppi": [
+      110
+    ],
+    "no_functions": [
+      110
+    ]
+  },
+  "retrieval": "Unchanged top64 vote union top64 walk. All model arms share candidates for a query. P19 training retrieval uses the complete permitted graph before deletion; training conditions therefore test conditional scorer robustness.",
+  "mask": "All pathway membership rows in the query overlap group removed before retrieval, graph creation and relation motifs. Same historical answer mask and denominator as P15.",
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0
+  },
+  "checkpoint": "Final epoch; no early stopping or tuning against development outcomes",
+  "uncertainty": "5000 paired overlap-group bootstrap draws after averaging seeds and clue draws within pathway; seed ranges reported. Exploratory, not multiplicity adjusted.",
+  "decision": "An added mechanism is promising if its primary effect is >=1 percentage point with interval above0. This is a development triage rule, not a final reserved confirmation rule. No effect-size fishing or selection of best seeds.",
+  "scope": [
+    "No patient predictions",
+    "No new sequence features",
+    "No JEPA objective",
+    "No reserved predictions",
+    "No clinical efficacy claims"
+  ]
+}

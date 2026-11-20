@@ -1,0 +1,28 @@
+{
+  "fits": 21,
+  "arms": [
+    "family_drop",
+    "head_only",
+    "message_gate",
+    "partial",
+    "random_bio_drop",
+    "random_drop",
+    "static_gate"
+  ],
+  "unique_evaluation_queries": 1206,
+  "prediction_records": 25326,
+  "training_presentations_per_fit": 2984,
+  "development_pathways": 134,
+  "development_groups": 93,
+  "reserved_predictions": 0,
+  "deletion_counts_matched": true,
+  "training_condition_counts": {
+    "intact": 1491,
+    "no_ppi": 761,
+    "no_functions": 732
+  },
+  "node_and_edge_counts": {
+    "edges": 5547.328418230563,
+    "family_edges_removed": 903.8036193029491
+  }
+}

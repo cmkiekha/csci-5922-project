@@ -1,0 +1,49 @@
+condition     clean    hard  missing_links  no_functions  no_ppi  three_clues
+arm                                                                          
+family_drop  51.858  47.703         45.874        45.780  45.967       42.617
+head_only    50.382  46.288         43.710        43.466  43.954       41.141
+partial      52.049  47.819         43.924        44.101  43.747       42.577
+random_drop  51.797  47.742         44.851        44.553  45.149       42.839
+PRIMARY AND MECHANISM CONTRASTS: [
+  {
+    "condition": "hard",
+    "left": "partial",
+    "right": "head_only",
+    "difference": 0.015301120179193219,
+    "low": 0.007581559764684578,
+    "high": 0.023188728176669185
+  },
+  {
+    "condition": "missing_links",
+    "left": "family_drop",
+    "right": "random_drop",
+    "difference": 0.010232671547682265,
+    "low": 0.0031113861615309495,
+    "high": 0.01883893666505992
+  }
+]
+{
+  "fits": 12,
+  "arms": [
+    "family_drop",
+    "head_only",
+    "partial",
+    "random_drop"
+  ],
+  "unique_evaluation_queries": 1206,
+  "prediction_records": 14472,
+  "training_presentations_per_fit": 2984,
+  "development_pathways": 134,
+  "development_groups": 93,
+  "reserved_predictions": 0,
+  "deletion_counts_matched": true,
+  "training_condition_counts": {
+    "intact": 1491,
+    "no_ppi": 761,
+    "no_functions": 732
+  },
+  "node_and_edge_counts": {
+    "edges": 5547.328418230563,
+    "family_edges_removed": 903.8036193029491
+  }
+}

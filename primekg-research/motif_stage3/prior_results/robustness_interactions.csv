@@ -1,0 +1,4 @@
+condition,contrast,difference,low,high
+three_clues,gate condition change minus merged condition change,-0.007730300266703012,-0.02141643279156725,0.005187643885801949
+no_ppi,gate condition change minus merged condition change,-0.018409093112250093,-0.036420076625018956,-0.003756790095781048
+no_functions,gate condition change minus merged condition change,0.009239163701997165,-0.004065681892694409,0.024596669828008597

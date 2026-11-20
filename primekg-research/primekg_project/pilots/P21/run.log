@@ -1,0 +1,17 @@
+/workspace/scratch/94952591798e/motif_stage3/upstream/motif/tasks.py:309: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  torch.sparse.mm(
+/workspace/scratch/94952591798e/motif_stage3/upstream/motif/tasks.py:309: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  torch.sparse.mm(
+/workspace/scratch/94952591798e/motif_stage3/upstream/motif/tasks.py:309: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  torch.sparse.mm(
+/workspace/scratch/94952591798e/motif_stage3/upstream/motif/tasks.py:309: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  torch.sparse.mm(
+evaluated 100 / 804 seconds 3.0
+evaluated 200 / 804 seconds 5.2
+evaluated 300 / 804 seconds 7.8
+evaluated 400 / 804 seconds 10.2
+evaluated 500 / 804 seconds 13.0
+evaluated 600 / 804 seconds 15.8
+evaluated 700 / 804 seconds 18.8
+evaluated 800 / 804 seconds 22.1
+P21 complete {'queries': 804, 'prediction_rows': 19296, 'unique_pathways': 134, 'overlap_groups': 93, 'reserved_predictions': 0, 'replay': [{'arm': 'partial', 'matched_rows': 804, 'hit_mismatches': 0}, {'arm': 'family_drop', 'matched_rows': 804, 'hit_mismatches': 0}, {'arm': 'random_bio_drop', 'matched_rows': 804, 'hit_mismatches': 0}], 'seconds': 22.24462465399847}

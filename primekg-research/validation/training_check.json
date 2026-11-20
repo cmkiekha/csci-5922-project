@@ -1,0 +1,16 @@
+{
+  "purpose": "Software/training exercise ONLY. No held-out performance claim.",
+  "arm": "partial",
+  "seed": 11,
+  "updates": 12,
+  "learning_rate": 0.0001,
+  "trainable_parameters": 50049,
+  "frozen_max_change": 0.0,
+  "changed_parameter_tensors": 20,
+  "training_queries": 12,
+  "development_scored": 0,
+  "reserved_scored": 0,
+  "seconds": 1.0711647829994035,
+  "torch": "2.8.0+cpu",
+  "python": "3.12.14"
+}

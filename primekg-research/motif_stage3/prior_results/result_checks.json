@@ -1,0 +1,9 @@
+{
+  "prediction_rows": 15678,
+  "evaluation_queries": 1206,
+  "fits": 9,
+  "updates_per_fit": 2965,
+  "exact_old_baseline_match": true,
+  "paired_pool_ceiling_match": true,
+  "reserved_predictions": 0
+}

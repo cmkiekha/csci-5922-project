@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Galkin et al. Towards Foundation Models for Knowledge Graph Reasoning. ICLR 2024.",
+    "url": "https://arxiv.org/abs/2310.04562",
+    "role": "Introduces ULTRA and transfer across entity and relation vocabularies; supports the choice of a transferable backbone, not guaranteed performance in medicine."
+  },
+  {
+    "title": "Huang et al. How Expressive are Knowledge Graph Foundation Models? ICML 2025.",
+    "url": "https://proceedings.mlr.press/v267/huang25a.html",
+    "role": "Introduces MOTIF and richer relation motifs. This is the source of the pretrained backbone; the gates in this report are our experimental extension."
+  },
+  {
+    "title": "Official MOTIF implementation and checkpoint.",
+    "url": "https://github.com/HxyScotthuang/MOTIF",
+    "role": "Pinned commit 30b2ff3c64892a14f1715b3e929855fc1abd2c81. Checkpoint SHA256 is verified in motif_core.py."
+  },
+  {
+    "title": "Chandak, Huang and Zitnik. Building a knowledge graph to enable precision medicine. Scientific Data 2023.",
+    "url": "https://zitniklab.hms.harvard.edu/projects/PrimeKG/",
+    "role": "Source of the real biomedical graph. This pilot uses a reduced set of pathway, protein interaction and molecular-function relations."
+  },
+  {
+    "title": "Rong et al. DropEdge. ICLR 2020.",
+    "url": "https://iclr.cc/virtual_2020/poster_Hkx1qkrKPr.html",
+    "role": "Prior work on deleting graph edges during training. Its node-classification findings motivate a control; they do not establish our result."
+  },
+  {
+    "title": "Gilmer et al. Neural Message Passing for Quantum Chemistry. ICML 2017.",
+    "url": "https://proceedings.mlr.press/v70/gilmer17a.html",
+    "role": "Background for learned messages and graph aggregation."
+  },
+  {
+    "title": "Simonovsky and Komodakis. Dynamic Edge-Conditioned Filters in Convolutional Neural Networks on Graphs. CVPR 2017.",
+    "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Simonovsky_Dynamic_Edge-Conditioned_Filters_CVPR_2017_paper.html",
+    "role": "Prior art for conditioning graph computations on edge information. Our aggregate gate is not a claim to invent that general idea."
+  },
+  {
+    "title": "Assran et al. Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture. CVPR 2023.",
+    "url": "https://arxiv.org/abs/2301.08243",
+    "role": "Motivation for a possible later latent-prediction objective. No JEPA model was run in this stage."
+  },
+  {
+    "title": "Galkin. ULTRA Foundation Models for Knowledge Graph Reasoning. November 2023.",
+    "url": "https://medium.com/data-science/ultra-foundation-models-for-knowledge-graph-reasoning-9f8f4a0d7f09",
+    "role": "The quoted obstacle appears in an article that then introduces a proposed solution, ULTRA. It should not be presented as a current impossibility theorem."
+  }
+]

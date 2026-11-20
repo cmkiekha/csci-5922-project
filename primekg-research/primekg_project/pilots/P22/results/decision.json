@@ -1,0 +1,9 @@
+{
+  "primary_gain_at_least_one_point": false,
+  "primary_interval_above_zero": false,
+  "mechanism_interval_above_zero": true,
+  "clean_descriptive_drop_less_than_one_point": true,
+  "representation_diagnostics": "Descriptive only; no universal threshold proves absence of collapse.",
+  "advance": false,
+  "note": "Development selection is exploratory. A failure does not rule out other JEPA-style targets, architectures or schedules."
+}

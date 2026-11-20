@@ -1,0 +1,18 @@
+{
+  "arm": "head_only",
+  "seed": 17,
+  "trainable_parameters": 16641,
+  "frozen_parameter_max_change": 0.0,
+  "first_gradients": {
+    "model.entity_model.mlp.0.weight": 0.678188681602478,
+    "model.entity_model.mlp.0.bias": 0.05154247209429741,
+    "model.entity_model.mlp.2.weight": 0.4296787977218628,
+    "model.entity_model.mlp.2.bias": 0.0
+  },
+  "updates": {
+    "model.entity_model.mlp.0.weight": 1.8819911479949951,
+    "model.entity_model.mlp.0.bias": 0.09173538535833359,
+    "model.entity_model.mlp.2.weight": 0.3222247362136841,
+    "model.entity_model.mlp.2.bias": 0.0019102096557617188
+  }
+}

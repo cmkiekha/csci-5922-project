@@ -1,0 +1,6 @@
+{
+  "P18": "Adapting the last two graph layers improves hard-query recall over head-only adaptation under the matched schedule. This is evidence that changing graph representations adds value; it does not show all six layers should be trained, that pretraining is necessary, or that it wins under every missing-evidence condition.",
+  "P19": "Whole-family training improves the average of two missing-link conditions over ordinary training and the initial all-background random deletion control. Whole-family deletion refers to a relationship category within a query graph, not withholding a pathway family.",
+  "P19b": "The stronger control preserves membership links. Its results substantially reduce the apparent advantage specific to whole-family deletion. Evidence supports training with missing biological links more clearly than selecting one unique deletion pattern. This follow-up was specified after the primary P19 results and is exploratory.",
+  "limits": "The same 134 development pathways have been reused. The 125 reserved pathways remain unscored. Retrieval precedes deletions, so no result here proves end-to-end robustness to missing links in the full knowledge graph. Recall measures recorded membership recovery, not clinical benefit."
+}

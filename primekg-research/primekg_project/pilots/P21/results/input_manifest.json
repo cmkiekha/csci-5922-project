@@ -1,0 +1,15 @@
+{
+  "data/pilot/edges.npz": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "motif_core.py": "92ee0f4d8633a7b641cf9dfec90bd956253f20574ddd565b5d0a7e6a321f966a",
+  "stage2.py": "b9b98c7b5b22c2a5e3a2a92e7fb504f872234817114b38a20fae30438b996070",
+  "next_stage.py": "cab3b7413b4c1fdeb90989bbc4183949bb056121b26c5e1747e63781f6e84041",
+  "results/partial_11.pt": "5ea69e3e1b50421fef90db2f21a658bfb0e12b77b8763d0ff628f44e8a219362",
+  "results/partial_17.pt": "e519709045a468b7d697435b3e42c0226f9a2df05f0470f6997563228ce5ae1e",
+  "results/partial_31.pt": "712c6013c8052cf491acd9a74bb9db5e8ce54cff2c32f319b7cbd7fb933a9a13",
+  "results/family_drop_11.pt": "3b23ca7aba68a06861e684e18f2a4339f6858233c3d3f87bc472e8f13289895b",
+  "results/family_drop_17.pt": "83e822fded1794fb7877d1d15a2b4f117ea6821f48d1c5d98db6bc66010717bb",
+  "results/family_drop_31.pt": "f618bc003d243d1d71a8281ad746ba7b5c97151680d0abf0a57e5ba1a3f1d4a2",
+  "results/random_bio_drop_11.pt": "f7c0d71bf03703831c63ef067764b34e5a805cbc8ede652866239113a14be5f2",
+  "results/random_bio_drop_17.pt": "6bb8d79f071f7e52b639a0f9cd89ae0d6819a41ef27235ba3ea7152f41a7edd8",
+  "results/random_bio_drop_31.pt": "da764894d7e9ab8f0830bb1c94c4d09c39e24c24d5426128c7b65003b886a95f"
+}
