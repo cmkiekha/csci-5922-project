@@ -1,5 +1,45 @@
 # Results note
 
+## In plain language
+
+**What the experiment was.** MOTIF, the graph model, is given five proteins from a biological pathway and asked to name the pathway's other members. We score how many recorded members it places in its top 20 (Recall@20). Alongside MOTIF the project has two much simpler scoring rules: one counts "votes" from other pathways that share the input proteins, the other measures how close a candidate is to the inputs by random walks on the graph. P25 asked two questions without retraining MOTIF.
+
+1. *Score fusion (Test A).* If a small "combiner" reads MOTIF's score next to the two rules, does the top 20 improve?
+2. *Input weighting (Test B).* In the hard version of the task one of the five inputs is a deliberately wrong protein. If we down-weight the input that looks least like the other four, do we get back what the wrong protein costs?
+
+**Objectives.** (i) Fix the strongest simple comparator that any new architecture has to beat. (ii) Find out which evidence MOTIF is not using. (iii) Find out whether wrong inputs can be handled outside the model.
+
+**Figures.**
+
+![Gain over MOTIF alone for five combiners, on training and development pathways](figures/fig1_fusion_gain.png)
+
+*Figure 1. Every row sees the same inputs. Combiners trained to order the list gain about one point on both sets of pathways; combiners that judge each candidate on its own gain little.*
+
+![Change in recall for eight input rules, with one wrong input and with none](figures/fig2_input_rules.png)
+
+*Figure 2. Every rule that helps when one input is wrong (blue, right of zero) hurts when none is (orange, left of the limit). The top row needs the answer and is the upper bound.*
+
+![Cost of removing one of five genuine inputs, by how typical it looks](figures/fig3_odd_one_out.png)
+
+*Figure 3. Why Figure 2 looks the way it does: among genuine inputs, the one least like the others is the most costly to lose.*
+
+**What we found.**
+
+- *The combiner helps, and the gain held on pathways nothing was fitted to.* Development pathways: 47.82% to 48.96%, +1.14 points [+0.49, +1.91]. Training pathways scored out of fold: +1.16 [+0.83, +1.51]. The declared rule (at least 1.0 point, interval above zero) is met.
+- *The gain is the two fixed rules.* Given only MOTIF's score and the two rules, the combiner gains 1.03 points on development pathways. The latent and supervised encoders add nothing measurable (−0.06 [−0.31, +0.19]).
+- *How the combiner is trained decides whether it helps.* With identical inputs, a linear combiner trained to put members above non-members gains 1.14 points; one trained to judge each candidate on its own gains 0.10.
+- *No input rule passed.* Removing the wrong protein with perfect knowledge is worth 1.72 points. The best practical rule recovers 0.52 and loses 2.30 when all five inputs are genuine.
+
+**What we infer.**
+
+1. MOTIF leaves evidence on the table that two simple rules capture: support from overlapping pathways and closeness by graph walks. Supplying that evidence inside the model is the most direct architectural test.
+2. MOTIF is already fine-tuned with the member-above-non-member loss, so the loss result is about what is added to it: any new head or auxiliary module should be trained to order the list.
+3. Handling a wrong input cannot be bolted on. The rules can tell which input is the odd one out but not whether any input is wrong, and among genuine inputs the odd one out is the most informative. The model has to learn input reliability during training, with "no input is wrong" as an allowed answer.
+
+**Limits.** The size of the gain is uncertain (0.5 to 1.9 points). Development pathways were used to compare earlier recipes, so the 125 reserved pathways remain the only untouched set; they were not read. The combiner reorders the existing candidate list and cannot recover members that never reach it (list ceiling 61.0% on development pathways).
+
+## Record: Stage A (training pathways)
+
 - **Experiment ID and linked protocol:** P25 Stage A, score-fusion baseline (Test A) and input weighting (Test B) on training pathways. [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md), [protocol.json](protocol.json). Experiments 4 and 5 of the next-stage proposal, approved by Carol Kiekhaefer on 20 November 2026.
 - **Source commit, environment and hashes:** Source `49792ec`. Plan, protocol and code committed at `64e06cb` before any P25 fit. Same environment as P23 and P24, plus LightGBM 4.7.0. `edges.npz` SHA-256 `545b43df…fd2906`.
 - **Completed fits and query counts:** 2,984 queries (746 training pathways, draws 20 to 23), every score produced without the query's fold. Reused: the 15 standard MOTIF models from P24. New: 10 encoder fits (five folds, latent and supervised, seed 11, P23 frozen settings); 22,380 leave-one-input-out graphs (five per hard query, five per all-genuine query on draws 20 and 21); 225 fusion fits (five methods, three feature sets, three seeds, five folds). Development pathways scored: 0. Reserved pathways scored: 0.
@@ -45,8 +85,40 @@
   - *Whether, as opposed to which.* The worst plausibility rank separates hard queries from their all-genuine versions with AUC 0.81; within a hard query, plausibility separates the substituted protein from genuine inputs with AUC 0.91 (P24). In 43% of all-genuine queries some genuine input ranks beyond 1,000.
 - **Interpretation in ordinary language:** *Test A.* A small model that combines MOTIF's score with the two fixed rules recovers about one more point of recall, on training pathways scored out of fold. Almost all of it comes from the fixed rules, and it appears only when the combiner is trained to order the list rather than to judge candidates one at a time. So MOTIF leaves usable evidence from overlapping pathways and graph walks on the table. The current encoders add about a tenth of a point, which these data cannot tell from zero. *Test B.* No rule passed. Every rule that helps on hard input does so by removing or down-weighting the input that looks least like the others, and the same move costs two to three points when all five inputs are genuine. Two reasons. The rules can say which input is the odd one out but not whether any input is wrong. And among genuine inputs the odd one out is the most informative, so removing it is the most expensive mistake available.
 - **What this does not establish:** Any result on development or reserved pathways. Whether the fusion gain survives there: the base models that scored a training row were fitted on data including the evaluation fold, a second-order dependence that the development evaluation does not have. That the selected method is better than the other two ranking-loss methods. That input handling cannot work: only fixed post-hoc rules on a frozen model were tested, with a detector never shown an all-genuine query. The exploratory items were chosen after seeing the Stage A results. Encoder features use one seed. The substituted protein is a random annotation-matched non-member and may be easier to spot than a wrong input in real use.
-- **Decision and next experiment:** Test A: the small pairwise network on the full feature set is frozen as the fusion baseline. Test B: by the declared rule, fail. Only the equal average stays within half a point when all inputs are genuine, and it gains nothing on hard input (−0.04). No input rule is carried forward. Next, with the owner's go-ahead: one development evaluation of the frozen fusion against MOTIF alone, under the rule declared in the plan (adds value if at least 1.0 point with its interval above zero). After that, the integration experiment, for which these results suggest two requirements: give the model the rule evidence it is not using, and let it learn input reliability during training on a mix of clean and substituted inputs, with "no input is wrong" as an allowed answer.
+- **Decision and next experiment (as written after Stage A; the development evaluation has since been run, see the second record):** Test A: the small pairwise network on the full feature set is frozen as the fusion baseline. Test B: by the declared rule, fail. Only the equal average stays within half a point when all inputs are genuine, and it gains nothing on hard input (−0.04). No input rule is carried forward. Next, with the owner's go-ahead: one development evaluation of the frozen fusion against MOTIF alone, under the rule declared in the plan (adds value if at least 1.0 point with its interval above zero). After that, the integration experiment, for which these results suggest two requirements: give the model the rule evidence it is not using, and let it learn input reliability during training on a mix of clean and substituted inputs, with "no input is wrong" as an allowed answer.
 - **Paths to predictions, checkpoint release asset and analysis:** `results/decision.json`, `results/fusion_summary.csv`, `results/fusion_feature_set_contrasts.csv`, `results/fusion_scores.csv.gz` (per query, seed, method and feature set), `results/fusion_weights.csv`, `results/input_rule_summary.csv`, `results/input_rule_scores.csv.gz`, `results/independent_recheck.json`, `results/exploratory_*.{csv,json}`. Code: `p25.py`, `recheck.py`, `exploratory.py`. Cached features and encoder scores are not in Git; `p25.py all` regenerates them in about 41 minutes from the P24 models.
+
+## Record: development evaluation
+
+- **Experiment ID and linked protocol:** P25 development evaluation of the frozen fusion. [DEV_EVALUATION_PLAN.md](DEV_EVALUATION_PLAN.md), [protocol_dev.json](protocol_dev.json). Approved by Carol Kiekhaefer on 20 November 2026.
+- **Source commit, environment and hashes:** Plan, protocol and code committed at `e8878be` before any development pathway was scored for P25. Same environment as Stage A.
+- **Completed fits and query counts:** 24 combiner fits on all 2,984 training queries (eight arms, three seeds), completed before any development row was opened. 134 development pathways, draws 110 to 112, hard and clean input: 804 queries, three seeds, 21,708 prediction rows. Scored once. Reserved pathways scored: 0.
+- **Excluded technical attempts and reasons:** None.
+- **Absolute Recall at 20 and recovered-member counts (development pathways):**
+
+  | Arm | Hard input | Gain over MOTIF alone | Clean input | Gain over MOTIF alone |
+  | --- | ---: | --- | ---: | --- |
+  | MOTIF alone | 47.82% | | 52.05% | |
+  | **Frozen fusion (primary)** | **48.96%** | **+1.14 [+0.49, +1.91]** | 52.80% | +0.75 [+0.18, +1.46] |
+  | Same network, no encoder features | 49.02% | +1.20 [+0.54, +1.98] | 52.73% | +0.68 [+0.12, +1.36] |
+  | Same network, shuffled encoder features | 48.85% | +1.03 [+0.34, +1.84] | 52.73% | +0.68 [+0.12, +1.37] |
+  | Same network, MOTIF and the two rules only | 48.85% | +1.03 [+0.37, +1.79] | 52.61% | +0.56 [+0.08, +1.12] |
+  | Linear, pairwise | 48.96% | +1.14 [+0.46, +1.94] | 52.69% | +0.64 [−0.00, +1.42] |
+  | Trees, LambdaRank | 48.78% | +0.96 [+0.27, +1.70] | 52.79% | +0.74 [+0.14, +1.47] |
+  | Trees, pointwise | 48.29% | +0.47 [−0.51, +1.43] | 51.92% | −0.13 [−0.82, +0.63] |
+  | Linear, pointwise | 47.92% | +0.10 [−0.61, +0.85] | 51.94% | −0.11 [−0.69, +0.55] |
+
+  On hard input the frozen fusion recovered 10,140 hidden-member occurrences against 9,911 for MOTIF alone (net +229 over 1,206 query-seed rows): better in 298 rows, worse in 154, equal in 754.
+- **Difference from strongest matched comparator in percentage points:** Primary: +1.14 [+0.49, +1.91] over MOTIF alone on hard input. Against the P23 single-weight combinations on the same rows: +0.70 [+0.06, +1.45] over MOTIF plus latent and +0.75 [+0.20, +1.40] over MOTIF plus rules.
+- **Secondary contrasts (declared, descriptive, hard input):** Loss, linear model: pairwise minus pointwise +1.04 [+0.55, +1.64]. Loss, trees: LambdaRank minus pointwise +0.49 [−0.05, +1.06]. Encoder features: with minus without −0.06 [−0.31, +0.19]; with minus shuffled +0.11 [−0.20, +0.43]. Guardrail: shuffled minus without −0.17 [−0.33, −0.00], so shuffled features do not help. Everything beyond MOTIF and the two rules: +0.12 [−0.23, +0.45].
+- **Paired uncertainty interval:** `analyze_next.interval`, 5,000 resamples of the 93 development overlap groups after averaging draws and seeds within pathway.
+- **Seed range and compute cost:** Primary gain by seed: 1.26, 1.00 and 1.17 points. Wall time: about 7 minutes (self-test 2, fits 4, scoring under 1).
+- **Candidate coverage and attainable ceiling:** Unchanged. The fusion rescores the existing list; its ceiling on development pathways is 61.0% (hard input), so 12.0 points of ranking loss remain against 13.2 before.
+- **Masks, frozen-weight and gradient checks:** Training-only self-test before the run: the feature code reproduces the Stage A table exactly on all 2,984 queries, the rule scores stored in the cached rows equal those Stage A used, and each refit reproduces the saved Stage A hit counts (seven arms, fold 0, seed 11, zero mismatches). Gate: MOTIF alone equals the saved P18 hit counts on all 2,412 query-seed rows. Independent recheck (`recheck_dev.py`): every point estimate identical; the primary interval from a separately written bootstrap (20,000 resamples, different seed) is [+0.50, +1.91]; rescoring from the saved frozen models with separately written feature code reproduces all 2,412 fusion hit counts. By overlap group the fusion is ahead in 49, behind in 28 and level in 16 (two-sided sign test p = 0.022).
+- **Interpretation in ordinary language:** The gain seen on training pathways held on development pathways at the same size. It comes from the two fixed rules: the network given only MOTIF's score and the rules gains 1.03 of the 1.14 points, and the encoders add nothing that can be measured. The loss result also held for the linear model: the same inputs gain 1.14 points when the combiner is trained to order the list and 0.10 when it judges candidates one at a time. The fusion also helps when all five inputs are genuine, although it was fitted on hard input only.
+- **What this does not establish:** The size of the gain beyond "between half a point and two points". That the small network is better than the linear pairwise model, which is level with it here. Anything on the reserved pathways. Development pathways were used to compare earlier recipes (P18 to P23), so they are not untouched in the way the reserved pathways are; the fusion itself was neither fitted nor selected on them. The fusion cannot recover members that are not on the candidate list.
+- **Decision and next experiment:** By the declared rule the fusion adds value: +1.14 points with its interval above zero. The frozen fusion (saved as `p25_cache/frozen_fusion.pt`) is the comparator for the integration experiment: a change to the model has to beat MOTIF plus this fusion, not MOTIF alone. No input rule is carried forward. Proposed next: a prespecified integration experiment that (a) gives MOTIF the vote and walk evidence as candidate inputs and (b) learns input reliability during fine-tuning on mixed clean and substituted inputs.
+- **Paths to predictions, checkpoint release asset and analysis:** `results/dev_decision.json`, `results/dev_summary.csv`, `results/dev_secondary_contrasts.csv`, `results/dev_predictions.csv`, `results/dev_checks.json`, `results/dev_selftest.json`, `results/dev_independent_recheck.json`, `figures/`. Code: `p25_dev.py`, `recheck_dev.py`, `figures.py`. The frozen combiners and their development scores are in `p25_cache/` (not in Git); `p25_dev.py` regenerates them in about 7 minutes, and refuses to run while `results/dev_predictions.csv` exists.
 
 A null result is a result. Do not select the best seed or omit unsuccessful
 variants from the record. Separate software checks from scientific evaluation.

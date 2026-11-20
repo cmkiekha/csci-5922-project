@@ -1,0 +1,28 @@
+{
+  "primary": {
+    "condition": "hard",
+    "motif_alone": 0.478185362977813,
+    "fusion": 0.48962402957521756,
+    "difference": 0.0114386665974046,
+    "low": 0.004933099986591976,
+    "high": 0.019114303096412284,
+    "by_seed": {
+      "11": 0.012603661000212096,
+      "17": 0.010042718774340209,
+      "31": 0.01166962001766142
+    },
+    "query_seed_rows": 1206,
+    "rows_fusion_better": 298,
+    "rows_fusion_worse": 154,
+    "net_members_recovered": 229
+  },
+  "rule": "Fusion adds value if it beats MOTIF alone by at least 1.0 point on hard input with its interval above zero.",
+  "adds_value": true,
+  "clean_input": {
+    "recall": 0.527990733884862,
+    "gain_over_motif": 0.00749741432213764,
+    "low": 0.0018418562540260574,
+    "high": 0.014584537211648728
+  },
+  "note": "Either way the frozen fusion is the comparator for the integration experiment. Reserved pathways were not read."
+}
