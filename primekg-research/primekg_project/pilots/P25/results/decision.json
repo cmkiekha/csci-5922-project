@@ -1,0 +1,76 @@
+{
+  "check_motif_alone_equals_p24": {
+    "rows": 8952,
+    "hit_mismatches": 0
+  },
+  "test_a": {
+    "motif_alone": 0.44792585819481956,
+    "best_method_on_cross_fitting": "mlp_pairwise",
+    "selected_method": "mlp_pairwise",
+    "selected_recall": 0.4594972802175535,
+    "selected_gain_over_motif": {
+      "difference": 0.011571422022733865,
+      "low": 0.008330114201817158,
+      "high": 0.015131336748653506
+    },
+    "gain_by_seed": {
+      "11": 0.011525130596004352,
+      "17": 0.01222936713557582,
+      "31": 0.010959768336621378
+    },
+    "recall_full_by_method": {
+      "gbdt_lambdarank": 0.4592604111832176,
+      "gbdt_pointwise": 0.45272082209778947,
+      "linear_pairwise": 0.4579257220475642,
+      "linear_pointwise": 0.4494888512593778,
+      "mlp_pairwise": 0.4594972802175535
+    },
+    "linear_pointwise_weights": {
+      "motif_z": 1.47597017357356,
+      "motif_rank": 0.23128118867872308,
+      "vote_z": 0.25954365604226287,
+      "vote_rank": 0.05826002362870963,
+      "walk_z": 0.19140739572529838,
+      "walk_rank": -0.2592842531723725,
+      "latent_z": 0.2809849448145092,
+      "latent_rank": -0.06975479814155114,
+      "supervised_z": -0.004671029793959133,
+      "supervised_rank": 0.13941773312078026,
+      "log_degree": 0.3061664200916901,
+      "log_functions": -0.4032932740062381,
+      "list_size": -0.042171067700810916
+    }
+  },
+  "test_b_detection": {
+    "hard": {
+      "least_plausible_is_x": 0.7623994638069705,
+      "learned_top_is_x": 0.7623994638069705,
+      "gate_fires": 0.8451742627345844,
+      "gate_fires_on_x": 0.6973860589812333
+    },
+    "all_genuine": {
+      "gate_fires": 0.6789544235924933
+    }
+  },
+  "test_b": {
+    "eligible_rules": [
+      "equal_average"
+    ],
+    "selected_rule": "equal_average",
+    "passes": false,
+    "selected_hard_gain": {
+      "difference": -0.00043775329449206656,
+      "low": -0.0015241598074819751,
+      "high": 0.0006188601825113171
+    },
+    "selected_all_genuine_change": {
+      "difference": -0.00272095747069002,
+      "low": -0.004065492794097931,
+      "high": -0.0014093229783673814
+    },
+    "oracle_gain": 0.017187451752885788,
+    "p24_oracle_reference": 0.017187451752885788,
+    "share_of_oracle_recovered": -0.025469354083776114
+  },
+  "note": "Stage A. Training pathways only, scored out of fold. No development or reserved pathway was read."
+}

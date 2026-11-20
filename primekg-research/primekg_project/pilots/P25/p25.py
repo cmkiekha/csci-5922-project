@@ -302,7 +302,7 @@ def fusion():
             weights += wrow
             if (i + 1) % 25 == 0:
                 print("fusion fits", i + 1, "of", len(jobs), round(time.monotonic() - start), "s", flush=True)
-    pd.DataFrame(records).to_csv(OUT / "fusion_scores.csv", index=False)
+    pd.DataFrame(records).to_csv(OUT / "fusion_scores.csv.gz", index=False)
     pd.DataFrame(weights).to_csv(OUT / "fusion_weights.csv", index=False)
 
 
@@ -329,7 +329,7 @@ def apply_rules(z, z_all, rank1, p, replaced):
 
 def analyze():
     feats = torch.load(WORK / "features.pt", weights_only=False)
-    fs = pd.read_csv(OUT / "fusion_scores.csv")
+    fs = pd.read_csv(OUT / "fusion_scores.csv.gz")
     p24_scores = pd.read_csv(P.parent / "P24" / "results" / "scores.csv")
     assert len(feats) == 2984 and fs.path.nunique() == 746 and not set(fs.path) & (set(pk.ids[pk.valid]) | set(pk.ids[pk.test]))
     result = {}
@@ -402,7 +402,7 @@ def analyze():
                 hits, recall = recall20(score, tie, y, cl["den"])
                 records.append(dict(rule=rule, condition="all_genuine", seed=seed, path=f["path"], group=f["group"], draw=f["draw"], hits=hits, recall=recall))
     rec = pd.DataFrame(records)
-    rec.to_csv(OUT / "input_rule_scores.csv", index=False)
+    rec.to_csv(OUT / "input_rule_scores.csv.gz", index=False)
     rows = []
     for condition in ("hard", "all_genuine"):
         ref = rec[(rec.condition == condition) & (rec.rule == "five_input")]
