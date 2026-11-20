@@ -1,0 +1,149 @@
+{
+  "pathways": {
+    "n": 746,
+    "all_training": true,
+    "any_development_or_reserved": false,
+    "rows_per_arm": [
+      8952
+    ]
+  },
+  "recall": {
+    "loss_pairwise": 45.656,
+    "loss_pointwise": 45.67,
+    "motif_alone": 44.793,
+    "motif_only": 44.791,
+    "motif_rules": 45.683,
+    "motif_rules_desc": 45.883,
+    "rules_only": 39.387,
+    "rules_only_desc": 40.397,
+    "ultra_alone": 43.924,
+    "ultra_only": 43.914,
+    "ultra_rules": 45.062,
+    "ultra_rules_desc": 45.179
+  },
+  "contrasts": {
+    "motif_rules minus rules_only": {
+      "difference": 6.296,
+      "low": 5.434,
+      "high": 7.152
+    },
+    "motif_rules minus motif_alone": {
+      "difference": 0.89,
+      "low": 0.628,
+      "high": 1.169
+    },
+    "ultra_rules minus rules_only": {
+      "difference": 5.675,
+      "low": 4.856,
+      "high": 6.489
+    },
+    "motif_alone minus ultra_alone": {
+      "difference": 0.869,
+      "low": 0.602,
+      "high": 1.12
+    },
+    "motif_rules minus ultra_rules": {
+      "difference": 0.621,
+      "low": 0.399,
+      "high": 0.825
+    },
+    "loss_pairwise minus loss_pointwise": {
+      "difference": -0.014,
+      "low": -0.113,
+      "high": 0.075
+    }
+  },
+  "agreement_with_analysis": {
+    "motif_rules minus rules_only": {
+      "recheck": 6.296,
+      "analysis": 6.296,
+      "recheck_interval": [
+        5.434,
+        7.152
+      ],
+      "analysis_interval": [
+        5.438,
+        7.14
+      ]
+    },
+    "motif_rules minus motif_alone": {
+      "recheck": 0.89,
+      "analysis": 0.89,
+      "recheck_interval": [
+        0.628,
+        1.169
+      ],
+      "analysis_interval": [
+        0.623,
+        1.169
+      ]
+    },
+    "ultra_rules minus rules_only": {
+      "recheck": 5.675,
+      "analysis": 5.675,
+      "recheck_interval": [
+        4.856,
+        6.489
+      ],
+      "analysis_interval": [
+        4.846,
+        6.463
+      ]
+    },
+    "motif_alone minus ultra_alone": {
+      "recheck": 0.869,
+      "analysis": 0.869,
+      "recheck_interval": [
+        0.602,
+        1.12
+      ],
+      "analysis_interval": [
+        0.599,
+        1.123
+      ]
+    },
+    "motif_rules minus ultra_rules": {
+      "recheck": 0.621,
+      "analysis": 0.621,
+      "recheck_interval": [
+        0.399,
+        0.825
+      ],
+      "analysis_interval": [
+        0.398,
+        0.828
+      ]
+    },
+    "loss_pairwise minus loss_pointwise": {
+      "recheck": -0.014,
+      "analysis": -0.014,
+      "recheck_interval": [
+        -0.113,
+        0.075
+      ],
+      "analysis_interval": [
+        -0.105,
+        0.074
+      ]
+    }
+  },
+  "independent_refit_outer_fold_0_seed_11": {
+    "rules_only": {
+      "queries": 528,
+      "hit_mismatches": 0
+    },
+    "motif_rules": {
+      "queries": 528,
+      "hit_mismatches": 0
+    }
+  },
+  "nesting": {
+    "overlap_groups": 436,
+    "groups_in_more_than_one_fold": 0,
+    "inner_scores_per_query": [
+      4
+    ],
+    "inner_keys_exclude_own_fold": true,
+    "model_files": 75
+  }
+}

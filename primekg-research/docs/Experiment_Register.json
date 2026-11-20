@@ -429,6 +429,17 @@
     "source": "primekg_project/pilots/P25/RESULTS_NOTE.md; P25/results/*; P25/figures/*"
   },
   {
+    "experiment": "P26",
+    "track": "Pathway",
+    "status": "Completed; training pathways, nested group folds",
+    "objective": "Measure what the graph network adds to a learned combination of the two fixed rules, whether the choice of backbone matters, and whether the loss alone explains the P25 recipe difference.",
+    "implementation": "P24 folds. The P18 recipe for MOTIF and for ULTRA (the checkpoint shipped with the MOTIF code), each fitted with one fold and with two folds held out so that the outer group is unseen by both the network and the combiner; three seeds. The P25 combiner on learned rules alone, each network alone, and each network plus rules; descriptor variants; a matched loss check with one code path. ULTRA passed a smoke test against the released forward pass first. No development or reserved pathway scored.",
+    "result": "Learned rules alone 39.39%; ULTRA alone 43.92%; MOTIF alone 44.79%; ULTRA plus rules 45.06%; MOTIF plus rules 45.68%. Primary: MOTIF plus rules minus learned rules alone +6.30 points (+5.44,+7.14). Rules added to MOTIF +0.89 (+0.62,+1.17), to ULTRA +1.14 (+0.85,+1.44). MOTIF minus ULTRA +0.87 (+0.60,+1.12) alone and +0.62 (+0.40,+0.83) with rules. Matched loss check, pairwise minus pointwise: −0.01 (−0.11,+0.07).",
+    "interpretation": "By the declared rule the graph network adds value: about six points over learned rules. The backbone is a small lever under this recipe, less than one point. The rules complement either network. The loss does not explain P25's recipe difference, so that reading of P25 is withdrawn. Full nesting leaves the P25 fusion gain essentially unchanged.",
+    "next_step": "MOTIF stays as backbone and the frozen P25 fusion as comparator. Next is P27a, a clue-resolved path-evidence module: freeze its path definitions, run the timing benchmark, commit the protocol. P27b (the same evidence inside the network) is conditional. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P26/RESULTS_NOTE.md; P26/results/*; P26/figures/*; P26/planning/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

@@ -1,0 +1,20 @@
+{
+  "check_motif_alone_equals_p24": {
+    "rows": 8952,
+    "hit_mismatches": 0
+  },
+  "primary": {
+    "contrast": "MOTIF plus rules minus learned rules alone",
+    "difference": 0.06296164051499276,
+    "low": 0.05437988215608977,
+    "high": 0.07140150882524725,
+    "by_seed": {
+      "11": 0.06371631276684275,
+      "17": 0.06197918073008918,
+      "31": 0.06318942804804628
+    },
+    "rule": "Difference: at least 1.0 point with the 95% interval above zero. Equivalence: the whole interval within 0.5 points. Otherwise unresolved.",
+    "verdict": "the graph network adds value"
+  },
+  "note": "Training pathways only, nested group folds. No development or reserved pathway was read."
+}

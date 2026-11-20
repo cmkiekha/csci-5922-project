@@ -1,0 +1,14 @@
+left,right,question,difference,low,high
+motif_rules,rules_only,PRIMARY: what MOTIF adds to learned rules,0.06296164051499276,0.05437988215608977,0.07140150882524725
+motif_rules,motif_alone,what the rules add to MOTIF (nested re-estimate of the P25 gain),0.008901654211675821,0.006227341994504503,0.011693181212450124
+rules_only,motif_alone,learned rules alone against MOTIF alone,-0.05405998630331694,-0.06308525231418069,-0.044424853876021124
+motif_only,motif_alone,reference: rescoring MOTIF's own score,-1.4515973832826257e-05,-0.00014330899288399047,0.00012203342512828277
+ultra_rules,rules_only,what ULTRA adds to learned rules,0.05675484537151419,0.04846113003694266,0.06463442652774704
+ultra_rules,ultra_alone,what the rules add to ULTRA,0.011383249110056658,0.008472804329198462,0.014380585618130862
+motif_alone,ultra_alone,"MOTIF against ULTRA, networks alone",0.008688390041859406,0.005994754255266807,0.011232357130252871
+motif_rules,ultra_rules,"MOTIF against ULTRA, each with rules",0.006206795143478567,0.003984858112318865,0.008278743549215704
+motif_rules_desc,rules_only_desc,with descriptors: what MOTIF adds to learned rules,0.054863830105807296,0.04562318695978389,0.06557906003230954
+rules_only_desc,rules_only,what the descriptors add to learned rules,0.010100049568904102,0.0038554758289004835,0.01594297934766776
+loss_pairwise,loss_pointwise,matched loss check: pairwise minus pointwise,-0.00013845694615353602,-0.0010546514305541546,0.0007399208157256069
+loss_pairwise,motif_alone,matched loss check: pairwise against MOTIF alone,0.008635462258988275,0.00564340301860761,0.011751025373093804
+loss_pointwise,motif_alone,matched loss check: pointwise against MOTIF alone,0.00877391920514181,0.005751803421916616,0.011912829212755367
