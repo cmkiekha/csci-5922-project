@@ -1,0 +1,11 @@
+{
+  "experiment": "P23",
+  "track": "Pathway",
+  "status": "Completed; development evidence",
+  "objective": "Test whether a protein encoder trained to predict the latent representation of a pathway's hidden members adds ranking information to the fine-tuned MOTIF model.",
+  "implementation": "Set-level latent prediction over the function and interaction graph (no negatives, variance-covariance regulariser), added as one extra score to the saved P18 partial ranker. Controls: shuffled targets, supervised twin, fixed rules. Tuned on 87 held-out training overlap groups; development pathways scored once. Three seeds.",
+  "result": "MOTIF+latent − MOTIF alone on hard input: +0.45 points (+0.05,+0.89); latent − shuffled targets: +1.06 points (+0.60,+1.62). Supervised twin and fixed-rule score added about the same (+0.39 each). Latent encoder alone 34.7%; shuffled 12.0%.",
+  "interpretation": "The latent objective trains a useful encoder and the mechanism check passes, but the gain over MOTIF alone is below the prespecified one-point threshold and is not specific to latent prediction. Outcome: inconclusive.",
+  "next_step": "At most one bounded revision (P23b), tuned on inner validation only; design to be decided by the owner. Reserved pathways remain unscored.",
+  "source": "primekg_project/pilots/P23/RESULTS_NOTE.md; P23/results/*"
+}

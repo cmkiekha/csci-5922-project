@@ -1,0 +1,33 @@
+{
+  "primary": {
+    "difference": 0.004481753706924266,
+    "low": 0.0004950988696033725,
+    "high": 0.008887576697863388
+  },
+  "mechanism": {
+    "difference": 0.010610745208066928,
+    "low": 0.0059597600243618,
+    "high": 0.016170577821425343
+  },
+  "clean_guardrail": {
+    "difference": 0.0029497549197146414,
+    "low": -0.0008022366125151742,
+    "high": 0.00743318712640805
+  },
+  "primary_gain_at_least_one_point": false,
+  "primary_interval_above_zero": true,
+  "mechanism_interval_above_zero": true,
+  "clean_drop_less_than_one_point": true,
+  "delivery_check": {
+    "share_of_hard_queries_with_changed_hits": 0.2935323383084577,
+    "seed_to_seed_share_motif_alone": 0.1417910447761194
+  },
+  "target_information_check": {
+    "final_latent_loss_aligned": 0.2831892354620828,
+    "final_latent_loss_shuffled": 0.45276306569576263
+  },
+  "representation_diagnostics": "Descriptive only; see representation_diagnostics.csv.",
+  "outcome": "inconclusive",
+  "advance": false,
+  "note": "Exploratory development result under the prespecified protocol. Reserved pathways were not scored."
+}
