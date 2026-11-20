@@ -228,11 +228,13 @@ def diagnostics(x):
     return dict(effective_rank=float(effective), mean_pair_cosine=float(cosine), normalized_std=float(z.std(0, unbiased=False).mean()))
 
 
-def train_encoder(arm, cfg, seed, train_paths, bank_data, graphs, on_snapshot):
+def train_encoder(arm, cfg, seed, train_paths, bank_data, graphs, on_snapshot, stop_at=None):
     """Train one encoder. `on_snapshot(passes, snap)` is called at 20, 40 and 60 passes.
 
     arm: 'latent' | 'shuffled' | 'supervised'. cfg keys: per_protein, and for the
     latent arms target ('copy'|'ema') and weight; for the supervised arm temperature.
+    stop_at: stop after this many passes (the state at a snapshot does not depend
+    on later passes, so stopping early leaves that snapshot unchanged).
     """
     g_mean, p_mean = graphs
     torch.manual_seed(seed)
@@ -249,7 +251,7 @@ def train_encoder(arm, cfg, seed, train_paths, bank_data, graphs, on_snapshot):
     group_ids = np.array(sorted(members))
     steps_per_pass = math.ceil(len(train_paths) / 64)
     log, start = [], time.monotonic()
-    for pass_index in range(1, max(PASSES) + 1):
+    for pass_index in range(1, (stop_at or max(PASSES)) + 1):
         main_losses, reg_losses = [], []
         for _ in range(steps_per_pass):
             chosen = rng.choice(group_ids, size=64, replace=False)
@@ -382,10 +384,39 @@ def fit_motif_inner(seed, inner_train):
     return net.eval(), log
 
 
+_CTX = {}  # read by forked worker processes; filled before a pool is created
+
+
+def _fit_config(job):
+    """Worker: one configuration, three seeds, scores on the inner-validation queries."""
+    arm, cfg = job
+    torch.set_num_threads(1)
+    by_pass, logs, started = {p: {} for p in PASSES}, [], time.monotonic()
+    for seed in SEEDS:
+        def snap_fn(passes, snap, seed=seed):
+            by_pass[passes][seed] = {k: latent_scores(snap, _CTX["val_rows"][k]) for k in _CTX["keys"]}
+        log, n_params = train_encoder(arm, cfg, seed, _CTX["train_paths"], _CTX["bank"], _CTX["graphs"], snap_fn)
+        logs.extend(log)
+    return arm, cfg, by_pass, logs, n_params, time.monotonic() - started
+
+
+def _fit_final(job):
+    """Worker: one frozen configuration and seed on all training pathways."""
+    arm, seed = job
+    torch.set_num_threads(1)
+    spec, holder = _CTX["frozen"]["arms"][arm], {}
+
+    def snap_fn(passes, snap):
+        if passes == spec["passes"]:
+            holder.update(zc=snap["zc"].numpy(), zs=snap["zs"].numpy(), pred={k: v.numpy() for k, v in snap["pred"].state_dict().items()})
+    log, n_params = train_encoder(arm, spec["config"], seed, _CTX["train_paths"], _CTX["bank"], _CTX["graphs"], snap_fn, stop_at=spec["passes"])
+    return arm, seed, holder, log, n_params
+
+
 def stage_a():
     OUT.mkdir(exist_ok=True)
     assert (OUT / "stage0_replay.json").exists() and json.loads((OUT / "stage0_replay.json").read_text())["passed"]
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)  # one thread per process; configurations run in two worker processes
     inner_train, inner_val = inner_split()
     bank_data = torch.load(WORK / "bank.pt", weights_only=False)
     graphs = graph_tensors()
@@ -423,25 +454,23 @@ def stage_a():
     evaluate_extra("rules", {}, 0, rules)
 
     train_logs, timings = [], []
+    _CTX.update(train_paths=inner_train, bank=bank_data, graphs=graphs, val_rows=val_rows, keys=keys)
 
-    def run_grid(arm, grid):
-        for cfg in grid:
-            by_pass = {p: {} for p in PASSES}
-            started = time.monotonic()
-            for seed in SEEDS:
-                def snap_fn(passes, snap, seed=seed):
-                    by_pass[passes][seed] = {k: latent_scores(snap, val_rows[k]) for k in keys}
-                log, n_params = train_encoder(arm, cfg, seed, inner_train, bank_data, graphs, snap_fn)
-                train_logs.extend(log)
-            for p in PASSES:
-                evaluate_extra(arm, cfg, p, by_pass[p])
-            timings.append(dict(arm=arm, config=cfg_key(cfg), parameters=n_params, seconds=time.monotonic() - started))
-            best = max(r["recall"] for r in table if r["arm"] == arm and r["config"] == cfg_key(cfg))
-            print(arm, cfg, "params", n_params, "best fused inner recall", round(100 * best, 3), "seconds", round(timings[-1]["seconds"], 1), flush=True)
-            pd.DataFrame(table).to_csv(OUT / "stage_a_inner_validation.csv", index=False)
+    def record(result):
+        arm, cfg, by_pass, logs, n_params, seconds = result
+        train_logs.extend(logs)
+        for p in PASSES:
+            evaluate_extra(arm, cfg, p, by_pass[p])
+        timings.append(dict(arm=arm, config=cfg_key(cfg), parameters=n_params, seconds=seconds))
+        best = max(r["recall"] for r in table if r["arm"] == arm and r["config"] == cfg_key(cfg))
+        print(arm, cfg, "params", n_params, "best fused inner recall", round(100 * best, 3), "seconds", round(seconds, 1), flush=True)
+        pd.DataFrame(table).to_csv(OUT / "stage_a_inner_validation.csv", index=False)
+        return by_pass
 
-    run_grid("latent", latent_grid())
-    run_grid("supervised", supervised_grid())
+    jobs = [("latent", cfg) for cfg in latent_grid()] + [("supervised", cfg) for cfg in supervised_grid()]
+    with ProcessPoolExecutor(max_workers=2) as ex:
+        for result in ex.map(_fit_config, jobs):
+            record(result)
 
     def select(arm, restrict=None):
         rows = [r for r in table if r["arm"] == arm and (restrict is None or restrict(r))]
@@ -452,14 +481,8 @@ def stage_a():
     chosen = {"latent": select("latent"), "supervised": select("supervised"), "rules": select("rules")}
     # Shuffled control: the latent arm's selected configuration and passes; only its fusion weight is selected.
     latent_cfg, latent_passes = json.loads(chosen["latent"]["config"]), chosen["latent"]["passes"]
-    by_pass = {p: {} for p in PASSES}
-    for seed in SEEDS:
-        def snap_fn(passes, snap, seed=seed):
-            by_pass[passes][seed] = {k: latent_scores(snap, val_rows[k]) for k in keys}
-        log, _ = train_encoder("shuffled", latent_cfg, seed, inner_train, bank_data, graphs, snap_fn)
-        train_logs.extend(log)
-    evaluate_extra("shuffled", latent_cfg, latent_passes, by_pass[latent_passes])
-    chosen["shuffled"] = select("shuffled")
+    record(_fit_config(("shuffled", latent_cfg)))
+    chosen["shuffled"] = select("shuffled", restrict=lambda r: r["passes"] == latent_passes)
 
     pd.DataFrame(table).to_csv(OUT / "stage_a_inner_validation.csv", index=False)
     pd.DataFrame(train_logs).to_csv(OUT / "stage_a_training.csv", index=False)
@@ -479,7 +502,7 @@ def stage_a():
 def stage_b():
     frozen = json.loads((OUT / "frozen_configuration.json").read_text())
     assert not (OUT / "predictions.csv").exists(), "Development pathways are scored once. predictions.csv already exists."
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)  # same threading as Stage A
     train_all = np.array(sorted(int(u) for u in pk.train))
     bank_data = torch.load(WORK / "bank.pt", weights_only=False)
     graphs = graph_tensors()
@@ -490,25 +513,22 @@ def stage_b():
     keys = sorted(rows)
     extra, train_logs, reps, params = {}, [], [], {}
     sample = torch.from_numpy(np.random.default_rng(2323).choice(N, size=2048, replace=False))
-    for arm in ("latent", "shuffled", "supervised"):
-        spec = frozen["arms"][arm]
-        extra[arm] = {}
-        for seed in SEEDS:
-            holder = {}
-
-            def snap_fn(passes, snap, holder=holder, want=spec["passes"]):
-                if passes == want:
-                    holder["snap"] = snap
-            log, n_params = train_encoder(arm, spec["config"], seed, train_all, bank_data, graphs, snap_fn)
-            train_logs.extend([r for r in log if r["passes"] <= spec["passes"]])
+    _CTX.update(train_paths=train_all, bank=bank_data, graphs=graphs, frozen=frozen)
+    jobs = [(arm, seed) for arm in ("latent", "shuffled", "supervised") for seed in SEEDS]
+    with ProcessPoolExecutor(max_workers=2) as ex:
+        for arm, seed, held, log, n_params in ex.map(_fit_final, jobs):
+            spec = frozen["arms"][arm]
+            predictor = make_predictor()
+            predictor.load_state_dict({k: torch.from_numpy(v) for k, v in held["pred"].items()})
+            snap = dict(zc=torch.from_numpy(held["zc"]), zs=torch.from_numpy(held["zs"]), pred=predictor.eval())
+            train_logs.extend(log)
             params[arm] = n_params
-            snap = holder["snap"]
-            extra[arm][seed] = {k: latent_scores(snap, rows[k]) for k in keys}
+            extra.setdefault(arm, {})[seed] = {k: latent_scores(snap, rows[k]) for k in keys}
             overall = diagnostics(snap["zs"][sample])
             within = [diagnostics(snap["zs"][torch.as_tensor(np.asarray(rows[k]["pool"]), dtype=torch.long)]) for k in keys if k[1] == 110 and k[2] == "hard"]
             reps.append(dict(arm=arm, seed=seed, scope="all proteins (sample of 2048)", **overall))
             reps.append(dict(arm=arm, seed=seed, scope="within development query (hard, draw 110), mean", **{m: float(np.mean([w[m] for w in within])) for m in overall}))
-            torch.save(dict(zc=snap["zc"], zs=snap["zs"], pred=snap["pred"].state_dict(), arm=arm, seed=seed, spec=spec), WORK / f"p23_{arm}_{seed}.pt")
+            torch.save(dict(zc=snap["zc"], zs=snap["zs"], pred=predictor.state_dict(), arm=arm, seed=seed, spec=spec), WORK / f"p23_{arm}_{seed}.pt")
             print("stage_b fitted", arm, seed, flush=True)
     extra["rules"] = {seed: {k: np.asarray(rows[k]["rrf"], dtype=np.float64) for k in keys} for seed in SEEDS}
 
