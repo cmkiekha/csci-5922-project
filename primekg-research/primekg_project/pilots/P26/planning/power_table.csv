@@ -1,0 +1,73 @@
+noise_model,setting,groups,draws_per_pathway,true_gain,mean_se,p_interval_above_zero,p_estimate_at_least_half_and_interval_above_zero,p_estimate_at_least_one_and_interval_above_zero,p_equivalence_within_half_point
+fusion minus MOTIF alone,training folds,436,4,0.0,0.14445257292783625,0.02775,0.00075,0.0,0.8605
+fusion minus MOTIF alone,training folds,436,4,0.25,0.14445257292783625,0.4165,0.0535,0.0,0.405
+fusion minus MOTIF alone,training folds,436,4,0.5,0.14445257292783625,0.9545,0.51425,0.00075,0.029
+fusion minus MOTIF alone,training folds,436,4,0.75,0.14445257292783625,0.99975,0.96575,0.0535,0.0
+fusion minus MOTIF alone,training folds,436,4,1.0,0.14445257292783625,1.0,0.99975,0.51425,0.0
+fusion minus MOTIF alone,training folds,436,4,1.5,0.14445257292783625,1.0,1.0,0.99975,0.0
+fusion minus MOTIF alone,reserved,94,3,0.0,0.3191451049898026,0.02675,0.02525,0.0035,0.012
+fusion minus MOTIF alone,reserved,94,3,0.25,0.3191451049898026,0.125,0.1215,0.01825,0.01875
+fusion minus MOTIF alone,reserved,94,3,0.5,0.3191451049898026,0.3445,0.3375,0.0775,0.0185
+fusion minus MOTIF alone,reserved,94,3,0.75,0.3191451049898026,0.65525,0.64625,0.23525,0.00625
+fusion minus MOTIF alone,reserved,94,3,1.0,0.3191451049898026,0.905,0.89625,0.495,0.0
+fusion minus MOTIF alone,reserved,94,3,1.5,0.3191451049898026,0.998,0.998,0.94125,0.0
+fusion minus MOTIF alone,reserved,94,10,0.0,0.25282579255103116,0.03525,0.02725,0.00075,0.111
+fusion minus MOTIF alone,reserved,94,10,0.25,0.25282579255103116,0.1895,0.16175,0.00425,0.11125
+fusion minus MOTIF alone,reserved,94,10,0.5,0.25282579255103116,0.522,0.4545,0.041,0.0385
+fusion minus MOTIF alone,reserved,94,10,0.75,0.25282579255103116,0.868,0.81325,0.202,0.00275
+fusion minus MOTIF alone,reserved,94,10,1.0,0.25282579255103116,0.9935,0.98225,0.508,0.0
+fusion minus MOTIF alone,reserved,94,10,1.5,0.25282579255103116,1.0,1.0,0.983,0.0
+fusion minus MOTIF alone,reserved,94,20,0.0,0.23514680370303667,0.03225,0.02425,0.00025,0.18275
+fusion minus MOTIF alone,reserved,94,20,0.25,0.23514680370303667,0.218,0.1625,0.00275,0.1405
+fusion minus MOTIF alone,reserved,94,20,0.5,0.23514680370303667,0.576,0.479,0.03275,0.0465
+fusion minus MOTIF alone,reserved,94,20,0.75,0.23514680370303667,0.888,0.8295,0.17975,0.0025
+fusion minus MOTIF alone,reserved,94,20,1.0,0.23514680370303667,0.9985,0.98775,0.50975,0.0
+fusion minus MOTIF alone,reserved,94,20,1.5,0.23514680370303667,1.0,1.0,0.988,0.0
+one model minus another (small network minus linear pairwise),training folds,436,4,0.0,0.07196862949910367,0.02825,0.0,0.0,1.0
+one model minus another (small network minus linear pairwise),training folds,436,4,0.25,0.07196862949910367,0.9245,0.00075,0.0,0.93375
+one model minus another (small network minus linear pairwise),training folds,436,4,0.5,0.07196862949910367,1.0,0.51575,0.0,0.0265
+one model minus another (small network minus linear pairwise),training folds,436,4,0.75,0.07196862949910367,1.0,0.99975,0.00075,0.0
+one model minus another (small network minus linear pairwise),training folds,436,4,1.0,0.07196862949910367,1.0,1.0,0.51575,0.0
+one model minus another (small network minus linear pairwise),training folds,436,4,1.5,0.07196862949910367,1.0,1.0,1.0,0.0
+one model minus another (small network minus linear pairwise),reserved,94,3,0.0,0.1696861676990188,0.0315,0.004,0.0,0.63225
+one model minus another (small network minus linear pairwise),reserved,94,3,0.25,0.1696861676990188,0.366,0.07775,0.0,0.31675
+one model minus another (small network minus linear pairwise),reserved,94,3,0.5,0.1696861676990188,0.8115,0.5055,0.00425,0.023
+one model minus another (small network minus linear pairwise),reserved,94,3,0.75,0.1696861676990188,0.97375,0.92525,0.07875,0.00125
+one model minus another (small network minus linear pairwise),reserved,94,3,1.0,0.1696861676990188,0.9965,0.99575,0.507,0.0
+one model minus another (small network minus linear pairwise),reserved,94,3,1.5,0.1696861676990188,1.0,1.0,0.99625,0.0
+one model minus another (small network minus linear pairwise),reserved,94,10,0.0,0.11975590305324942,0.03925,0.00025,0.0,0.93975
+one model minus another (small network minus linear pairwise),reserved,94,10,0.25,0.11975590305324942,0.57975,0.026,0.0,0.54775
+one model minus another (small network minus linear pairwise),reserved,94,10,0.5,0.11975590305324942,0.9705,0.52,0.00025,0.02425
+one model minus another (small network minus linear pairwise),reserved,94,10,0.75,0.11975590305324942,1.0,0.981,0.026,0.0
+one model minus another (small network minus linear pairwise),reserved,94,10,1.0,0.11975590305324942,1.0,1.0,0.52,0.0
+one model minus another (small network minus linear pairwise),reserved,94,10,1.5,0.11975590305324942,1.0,1.0,1.0,0.0
+one model minus another (small network minus linear pairwise),reserved,94,20,0.0,0.10693716867701593,0.0475,0.0,0.0,0.97175
+one model minus another (small network minus linear pairwise),reserved,94,20,0.25,0.10693716867701593,0.6455,0.01625,0.0,0.632
+one model minus another (small network minus linear pairwise),reserved,94,20,0.5,0.10693716867701593,0.98525,0.51375,0.0,0.0255
+one model minus another (small network minus linear pairwise),reserved,94,20,0.75,0.10693716867701593,1.0,0.987,0.01625,0.0
+one model minus another (small network minus linear pairwise),reserved,94,20,1.0,0.10693716867701593,1.0,1.0,0.51375,0.0
+one model minus another (small network minus linear pairwise),reserved,94,20,1.5,0.10693716867701593,1.0,1.0,1.0,0.0
+a small increment (fusion with minus without encoder features),training folds,436,4,0.0,0.05598402552905239,0.02775,0.0,0.0,1.0
+a small increment (fusion with minus without encoder features),training folds,436,4,0.25,0.05598402552905239,0.989,0.0,0.0,0.98925
+a small increment (fusion with minus without encoder features),training folds,436,4,0.5,0.05598402552905239,1.0,0.50625,0.0,0.0245
+a small increment (fusion with minus without encoder features),training folds,436,4,0.75,0.05598402552905239,1.0,1.0,0.0,0.0
+a small increment (fusion with minus without encoder features),training folds,436,4,1.0,0.05598402552905239,1.0,1.0,0.50625,0.0
+a small increment (fusion with minus without encoder features),training folds,436,4,1.5,0.05598402552905239,1.0,1.0,1.0,0.0
+a small increment (fusion with minus without encoder features),reserved,94,3,0.0,0.13293107855943828,0.0335,0.00125,0.0,0.88125
+a small increment (fusion with minus without encoder features),reserved,94,3,0.25,0.13293107855943828,0.49525,0.03725,0.0,0.49075
+a small increment (fusion with minus without encoder features),reserved,94,3,0.5,0.13293107855943828,0.94225,0.50325,0.00125,0.02975
+a small increment (fusion with minus without encoder features),reserved,94,3,0.75,0.13293107855943828,0.99825,0.968,0.0375,0.0
+a small increment (fusion with minus without encoder features),reserved,94,3,1.0,0.13293107855943828,0.9995,0.9995,0.50325,0.0
+a small increment (fusion with minus without encoder features),reserved,94,3,1.5,0.13293107855943828,1.0,1.0,0.9995,0.0
+a small increment (fusion with minus without encoder features),reserved,94,10,0.0,0.0896373063677062,0.0305,0.0,0.0,0.99575
+a small increment (fusion with minus without encoder features),reserved,94,10,0.25,0.0896373063677062,0.765,0.004,0.0,0.7885
+a small increment (fusion with minus without encoder features),reserved,94,10,0.5,0.0896373063677062,0.998,0.50275,0.0,0.03325
+a small increment (fusion with minus without encoder features),reserved,94,10,0.75,0.0896373063677062,1.0,0.99475,0.004,0.0
+a small increment (fusion with minus without encoder features),reserved,94,10,1.0,0.0896373063677062,1.0,1.0,0.50275,0.0
+a small increment (fusion with minus without encoder features),reserved,94,10,1.5,0.0896373063677062,1.0,1.0,1.0,0.0
+a small increment (fusion with minus without encoder features),reserved,94,20,0.0,0.07629516555096609,0.04375,0.0,0.0,0.9995
+a small increment (fusion with minus without encoder features),reserved,94,20,0.25,0.07629516555096609,0.8645,0.00125,0.0,0.87475
+a small increment (fusion with minus without encoder features),reserved,94,20,0.5,0.07629516555096609,0.99975,0.513,0.0,0.037
+a small increment (fusion with minus without encoder features),reserved,94,20,0.75,0.07629516555096609,1.0,0.99825,0.00125,0.0
+a small increment (fusion with minus without encoder features),reserved,94,20,1.0,0.07629516555096609,1.0,1.0,0.513,0.0
+a small increment (fusion with minus without encoder features),reserved,94,20,1.5,0.07629516555096609,1.0,1.0,1.0,0.0

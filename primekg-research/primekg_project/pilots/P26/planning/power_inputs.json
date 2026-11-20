@@ -1,0 +1,27 @@
+{
+  "reserved_pathways": 125,
+  "reserved_overlap_groups": 94,
+  "training_overlap_groups": 436,
+  "simulations_per_cell": 4000,
+  "seed": 20261120,
+  "noise_models": {
+    "fusion minus MOTIF alone": {
+      "between_sd": 2.11183643494755,
+      "draw_sd": 5.088848251308329,
+      "share_between": 0.1469172284891541,
+      "observed_gain": 1.1571422022733868
+    },
+    "one model minus another (small network minus linear pairwise)": {
+      "between_sd": 0.9942908111287838,
+      "draw_sd": 3.067274261842148,
+      "share_between": 0.09508844884910253,
+      "observed_gain": 0.15715581699893585
+    },
+    "a small increment (fusion with minus without encoder features)": {
+      "between_sd": 0.6635109474950082,
+      "draw_sd": 2.5642797251653886,
+      "share_between": 0.06275096250602215,
+      "observed_gain": 0.09660308934669656
+    }
+  }
+}

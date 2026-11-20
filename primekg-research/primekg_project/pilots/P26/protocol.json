@@ -1,0 +1,52 @@
+{
+  "experiment": "P26",
+  "title": "What does the graph network add?",
+  "date": "2026-11-20",
+  "status_at_creation": "Committed before any P26 backbone fit or combiner fit.",
+  "approval": "Carol Kiekhaefer, 20 November 2026",
+  "scope": "746 training pathways, draws 20-23, hard input; five P24 folds by overlap group; no development or reserved pathway",
+  "backbones": {
+    "recipe": "P18 recipe as in P24: last two entity layers and scoring head trainable; AdamW lr 1e-4, wd 1e-4, 4 passes (one per draw), clip 1.0",
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "motif": "motif_3g.pth as in all earlier pilots",
+    "ultra": "ultra_3g.pth, sha256 fdedc01b0045fc089d2ad5da08569466b7b221691fe978a18e91082bbb133c18",
+    "held_out_sets": "5 single folds and 10 fold pairs per backbone and seed; single-fold MOTIF models reused from P24"
+  },
+  "combiner": {
+    "method": "P25 frozen: pairwise softplus loss, 16 hidden units, lr 0.003, 15 passes, 64 queries per step, wd 1e-4",
+    "features": "within-list z-score and rank fraction per score; descriptor arms add log degree, log annotation count, list size",
+    "nesting": "outer fold unseen by backbone and combiner; combiner trained on inner held-out backbone scores (models that held out the query's fold and the outer fold)"
+  },
+  "arms": [
+    "rules_only",
+    "motif_alone",
+    "motif_only",
+    "motif_rules",
+    "ultra_alone",
+    "ultra_only",
+    "ultra_rules",
+    "rules_only_desc",
+    "motif_rules_desc",
+    "ultra_rules_desc",
+    "loss_pairwise",
+    "loss_pointwise"
+  ],
+  "loss_check": "identical linear model, standardisation, AdamW lr 0.01 wd 1e-4, 15 passes, 64 queries per step, query-balanced; pairwise softplus versus mean binary cross-entropy",
+  "primary": {
+    "contrast": "motif_rules minus rules_only, Recall@20, paired within pathway",
+    "rule_difference": "at least 0.01 (1.0 point) with 95% interval above zero",
+    "rule_equivalence": "whole 95% interval within +-0.005 (0.5 points)",
+    "otherwise": "unresolved"
+  },
+  "secondary": "all other contrasts; descriptive",
+  "uncertainty": "analyze_next.interval, 5,000 paired bootstrap resamples of overlap groups after averaging draws and seeds within pathway",
+  "gate_0": "p26.py selftest; on failure the ULTRA arms are not run and this is reported",
+  "budget": "one working session; drop descriptor arms first, then ULTRA arms",
+  "already_seen": "zero-shot Recall@20 on 40 training queries for both backbones under two edge orientations, during the orientation check; no fine-tuned ULTRA result and no combiner result existed at commit",
+  "development_evaluation": false,
+  "reserved_evaluation": false
+}

@@ -1,0 +1,29 @@
+{
+  "ultra_sha256": "fdedc01b0045fc089d2ad5da08569466b7b221691fe978a18e91082bbb133c18",
+  "strict_load": true,
+  "total_parameters": {
+    "ultra": 168705,
+    "motif": 181185
+  },
+  "trainable_parameters": {
+    "ultra": 50049,
+    "motif": 50049
+  },
+  "against_released_forward_pass": {
+    "queries": 40,
+    "max_abs_score_difference": {
+      "motif": 0.32545867562294006,
+      "ultra": 0.6400611400604248
+    },
+    "queries_with_identical_hit_count": {
+      "motif": 40,
+      "ultra": 40
+    }
+  },
+  "gradients": {
+    "parameters_with_gradient": 20,
+    "frozen_parameters_with_gradient": 0
+  },
+  "repeat_identical": true,
+  "passed": true
+}
