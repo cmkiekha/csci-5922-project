@@ -1,0 +1,47 @@
+{
+  "note": "Frozen on inner validation before any development pathway was scored for P23.",
+  "inner_validation_pathways": 117,
+  "inner_training_pathways": 629,
+  "motif_alone_inner_recall": 0.4012242146001183,
+  "arms": {
+    "latent": {
+      "config": {
+        "per_protein": false,
+        "target": "copy",
+        "weight": 25
+      },
+      "passes": 40,
+      "fusion_weight": 0.25,
+      "fused_inner_recall": 0.4019913043567885,
+      "extra_alone_inner_recall": 0.2646238940761115
+    },
+    "supervised": {
+      "config": {
+        "per_protein": false,
+        "temperature": 0.1
+      },
+      "passes": 40,
+      "fusion_weight": 0.25,
+      "fused_inner_recall": 0.40156953544126966,
+      "extra_alone_inner_recall": 0.2525631726906764
+    },
+    "rules": {
+      "config": {},
+      "passes": 0,
+      "fusion_weight": 0.25,
+      "fused_inner_recall": 0.4081166195144253,
+      "extra_alone_inner_recall": 0.32544536142892083
+    },
+    "shuffled": {
+      "config": {
+        "per_protein": false,
+        "target": "copy",
+        "weight": 25
+      },
+      "passes": 40,
+      "fusion_weight": 0.25,
+      "fused_inner_recall": 0.3955978586869131,
+      "extra_alone_inner_recall": 0.12459918047999712
+    }
+  }
+}
