@@ -1,0 +1,61 @@
+{
+  "experiment": "P25 development evaluation",
+  "date": "2026-11-20",
+  "status_at_creation": "Written before any development pathway is scored for P25.",
+  "approval": "Carol Kiekhaefer, 20 November 2026",
+  "frozen": {
+    "method": "mlp_pairwise",
+    "feature_set": "full",
+    "features": 13,
+    "settings": {
+      "hidden_units": 16,
+      "learning_rate": 0.003,
+      "passes": 15,
+      "queries_per_step": 64,
+      "weight_decay": 0.0001
+    },
+    "selected_by": "Stage A rule: highest cross-fitted macro Recall@20 on the full feature set",
+    "combiner_training_data": "2,984 training queries, out-of-fold MOTIF and encoder scores from Stage A; one combiner per seed"
+  },
+  "development_inputs": {
+    "motif": "saved P18 partial models, seeds 11, 17, 31 (p23_cache/motif_dev_scores.pt)",
+    "rules": "vote and walk stored in the cached development rows",
+    "encoders": "P23 Stage B latent and supervised encoders, seed 11, trained on all training pathways"
+  },
+  "queries": {
+    "pathways": 134,
+    "draws": [
+      110,
+      111,
+      112
+    ],
+    "conditions": [
+      "hard",
+      "clean"
+    ],
+    "seeds": [
+      11,
+      17,
+      31
+    ]
+  },
+  "primary": {
+    "contrast": "frozen fusion minus MOTIF alone, Recall@20, hard input, paired within pathway",
+    "rule": "Adds value if the difference is at least 0.01 (1.0 point) and the interval is above zero. Declared in the Stage A plan.",
+    "consequence": "Either way the frozen fusion becomes the comparator for the integration experiment."
+  },
+  "secondary_descriptive": [
+    "linear_pairwise minus linear_pointwise; gbdt_lambdarank minus gbdt_pointwise",
+    "fusion minus fusion without encoder features; fusion minus fusion with shuffled encoder features; shuffled minus none",
+    "mlp_pairwise on MOTIF plus the two rules, against MOTIF alone and against the full fusion",
+    "fusion minus MOTIF alone on clean input",
+    "fusion minus P23 motif_plus_latent and motif_plus_rules on the same rows"
+  ],
+  "gates": [
+    "training-only self-test: feature table equal to Stage A; refits reproduce saved fold-0 hit counts",
+    "MOTIF alone equals saved P18 hit counts on all 2,412 rows, or nothing is reported",
+    "refuses to run if results/dev_predictions.csv exists"
+  ],
+  "uncertainty": "analyze_next.interval, 5,000 paired bootstrap resamples of overlap groups after averaging draws and seeds within pathway",
+  "reserved_evaluation": false
+}
