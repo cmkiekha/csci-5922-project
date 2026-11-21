@@ -132,6 +132,9 @@
         "setting": "training folds",
         "draws_per_pathway": 4,
         "false_positive_rate": 0.033,
+        "false_positive_rate_before_centring": 0.033,
+        "expected_null_gain_before_centring": 0.0,
+        "simulated_null_gain_before_centring": 0.0025047231665494153,
         "monte_carlo_se": 0.003994433626936364,
         "excludes_zero_on_either_side": 0.061
       },
@@ -139,31 +142,43 @@
         "noise_model": "fusion minus MOTIF alone",
         "setting": "reserved",
         "draws_per_pathway": 3,
-        "false_positive_rate": 0.0335,
-        "monte_carlo_se": 0.004023540107914919,
-        "excludes_zero_on_either_side": 0.0595
+        "false_positive_rate": 0.0265,
+        "false_positive_rate_before_centring": 0.0335,
+        "expected_null_gain_before_centring": 0.033646664745699634,
+        "simulated_null_gain_before_centring": 0.04951503107991178,
+        "monte_carlo_se": 0.0035915003828483716,
+        "excludes_zero_on_either_side": 0.06
       },
       {
         "noise_model": "fusion minus MOTIF alone",
         "setting": "reserved",
         "draws_per_pathway": 10,
-        "false_positive_rate": 0.0315,
-        "monte_carlo_se": 0.0039056209493497957,
-        "excludes_zero_on_either_side": 0.055
+        "false_positive_rate": 0.02,
+        "false_positive_rate_before_centring": 0.0315,
+        "expected_null_gain_before_centring": 0.033646664745699634,
+        "simulated_null_gain_before_centring": 0.03226662034404225,
+        "monte_carlo_se": 0.0031304951684997056,
+        "excludes_zero_on_either_side": 0.0535
       },
       {
         "noise_model": "fusion minus MOTIF alone",
         "setting": "reserved",
         "draws_per_pathway": 20,
-        "false_positive_rate": 0.028,
-        "monte_carlo_se": 0.0036889022757454555,
-        "excludes_zero_on_either_side": 0.047
+        "false_positive_rate": 0.02,
+        "false_positive_rate_before_centring": 0.028,
+        "expected_null_gain_before_centring": 0.033646664745699634,
+        "simulated_null_gain_before_centring": 0.03389911441128116,
+        "monte_carlo_se": 0.0031304951684997056,
+        "excludes_zero_on_either_side": 0.048
       },
       {
         "noise_model": "one model minus another (small network minus linear pairwise)",
         "setting": "training folds",
         "draws_per_pathway": 4,
         "false_positive_rate": 0.0265,
+        "false_positive_rate_before_centring": 0.0265,
+        "expected_null_gain_before_centring": 0.0,
+        "simulated_null_gain_before_centring": 9.795988710995879e-05,
         "monte_carlo_se": 0.0035915003828483716,
         "excludes_zero_on_either_side": 0.054
       },
@@ -171,31 +186,43 @@
         "noise_model": "one model minus another (small network minus linear pairwise)",
         "setting": "reserved",
         "draws_per_pathway": 3,
-        "false_positive_rate": 0.041,
-        "monte_carlo_se": 0.004433903472111228,
-        "excludes_zero_on_either_side": 0.0675
+        "false_positive_rate": 0.034,
+        "false_positive_rate_before_centring": 0.041,
+        "expected_null_gain_before_centring": 0.011779878689287801,
+        "simulated_null_gain_before_centring": 0.015279061696815638,
+        "monte_carlo_se": 0.0040524066923249445,
+        "excludes_zero_on_either_side": 0.067
       },
       {
         "noise_model": "one model minus another (small network minus linear pairwise)",
         "setting": "reserved",
         "draws_per_pathway": 10,
-        "false_positive_rate": 0.0455,
-        "monte_carlo_se": 0.004659922209651144,
-        "excludes_zero_on_either_side": 0.0725
+        "false_positive_rate": 0.038,
+        "false_positive_rate_before_centring": 0.0455,
+        "expected_null_gain_before_centring": 0.011779878689287801,
+        "simulated_null_gain_before_centring": 0.012615634432933067,
+        "monte_carlo_se": 0.004275277768753745,
+        "excludes_zero_on_either_side": 0.0705
       },
       {
         "noise_model": "one model minus another (small network minus linear pairwise)",
         "setting": "reserved",
         "draws_per_pathway": 20,
-        "false_positive_rate": 0.0365,
-        "monte_carlo_se": 0.004193313129257103,
-        "excludes_zero_on_either_side": 0.058
+        "false_positive_rate": 0.0325,
+        "false_positive_rate_before_centring": 0.0365,
+        "expected_null_gain_before_centring": 0.011779878689287801,
+        "simulated_null_gain_before_centring": 0.009250026348792009,
+        "monte_carlo_se": 0.003965081966365891,
+        "excludes_zero_on_either_side": 0.061
       },
       {
         "noise_model": "a small increment (fusion with minus without encoder features)",
         "setting": "training folds",
         "draws_per_pathway": 4,
         "false_positive_rate": 0.033,
+        "false_positive_rate_before_centring": 0.033,
+        "expected_null_gain_before_centring": 0.0,
+        "simulated_null_gain_before_centring": 0.0018819557315196335,
         "monte_carlo_se": 0.003994433626936364,
         "excludes_zero_on_either_side": 0.057
       },
@@ -203,30 +230,39 @@
         "noise_model": "a small increment (fusion with minus without encoder features)",
         "setting": "reserved",
         "draws_per_pathway": 3,
-        "false_positive_rate": 0.034,
-        "monte_carlo_se": 0.0040524066923249445,
-        "excludes_zero_on_either_side": 0.0635
+        "false_positive_rate": 0.0315,
+        "false_positive_rate_before_centring": 0.034,
+        "expected_null_gain_before_centring": 0.006345073237094171,
+        "simulated_null_gain_before_centring": 0.00895989336688008,
+        "monte_carlo_se": 0.0039056209493497957,
+        "excludes_zero_on_either_side": 0.062
       },
       {
         "noise_model": "a small increment (fusion with minus without encoder features)",
         "setting": "reserved",
         "draws_per_pathway": 10,
-        "false_positive_rate": 0.0345,
-        "monte_carlo_se": 0.004081038470781672,
-        "excludes_zero_on_either_side": 0.063
+        "false_positive_rate": 0.029,
+        "false_positive_rate_before_centring": 0.0345,
+        "expected_null_gain_before_centring": 0.006345073237094171,
+        "simulated_null_gain_before_centring": 0.009182082913323154,
+        "monte_carlo_se": 0.003752265982043384,
+        "excludes_zero_on_either_side": 0.06
       },
       {
         "noise_model": "a small increment (fusion with minus without encoder features)",
         "setting": "reserved",
         "draws_per_pathway": 20,
-        "false_positive_rate": 0.032,
-        "monte_carlo_se": 0.0039354796403996304,
-        "excludes_zero_on_either_side": 0.066
+        "false_positive_rate": 0.028,
+        "false_positive_rate_before_centring": 0.032,
+        "expected_null_gain_before_centring": 0.006345073237094171,
+        "simulated_null_gain_before_centring": 0.004643677338385479,
+        "monte_carlo_se": 0.0036889022757454555,
+        "excludes_zero_on_either_side": 0.0635
       }
     ],
     "range_of_simulated_false_positive_rates": [
-      0.0265,
-      0.0455
+      0.02,
+      0.038
     ]
   }
 }

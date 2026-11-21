@@ -19,6 +19,10 @@ Method (semi-parametric, training pathways only):
   the false-positive rate of the rule in use is set beside its nominal value. The rule is "the lower end of a
   two-sided 95% interval is above zero", whose nominal false-positive rate is 2.5% (not 5%). A simulated
   probability of 1.000 means every simulated study met the rule, not that detection is certain.
+  Revised again on 21 November 2026 after a third review: pathway effects are centred over training pathways, but the
+  reserved design samples training groups by size, which weights pathways differently. The expected simulated
+  gain under "no improvement" was therefore not exactly zero. It is now computed for each design and removed,
+  so that the false-positive rate describes the interval and not a shifted null. Both values are reported.
 
 Limits: the noise models are existing contrasts (P25 fusion against MOTIF; one model against another; a small
 increment), not the P27 contrast, which does not exist yet. Residuals are resampled from four draws per pathway.
@@ -86,6 +90,18 @@ def simulate(effect, resid, groups, design, n_draws, rng, sims, boots):
     return est, low, high, float(npath.mean())
 
 
+def design_mean(effect, groups, design):
+    """Expected simulated gain when every pathway effect is left as centred over training pathways.
+    Training design: zero up to the small bias of a ratio estimator. Reserved design: a group of size k is drawn
+    uniformly from the training groups with at least k pathways, and k of its pathways are taken."""
+    if design is None:
+        return 0.0
+    ids = np.unique(groups)
+    sizes = np.array([(groups == g).sum() for g in ids])
+    means = np.array([effect[groups == g].mean() for g in ids])
+    return float(sum(k * means[sizes >= k].mean() for k in design) / sum(design))
+
+
 rng = np.random.default_rng(20261120)
 RES_SIZES = np.sort(np.unique(res_groups, return_counts=True)[1])[::-1]
 SETTINGS = [("training folds", None, 4), ("reserved", RES_SIZES, 3), ("reserved", RES_SIZES, 10), ("reserved", RES_SIZES, 20)]
@@ -95,10 +111,14 @@ for name, (a, b) in NOISE.items():
     comps[name] = info
     for setting, design, n_draws in SETTINGS:
         est0, low0, high0, npath = simulate(effect, resid, groups, design, n_draws, rng, A.sims, A.boots)
+        shift, seen = design_mean(effect, groups, design), float(est0.mean())
+        uncentred_false_positive = float((low0 > 0).mean())
+        est0, low0, high0 = est0 - shift, low0 - shift, high0 - shift
         for delta in DELTAS:
             est, low, high = est0 + delta, low0 + delta, high0 + delta
             sig = low > 0
             rows.append(dict(noise_model=name, setting=setting, groups=G_TRAIN if design is None else len(design), mean_pathways=round(npath, 1), draws_per_pathway=n_draws, true_gain=delta,
+                             expected_null_gain_before_centring=shift, simulated_null_gain_before_centring=seen, false_positive_before_centring=uncentred_false_positive,
                              sd_of_estimate=float(est0.std()), mean_interval_half_width=float(((high0 - low0) / 2).mean()),
                              p_interval_above_zero=float(sig.mean()), p_interval_excludes_zero_either_side=float(((low > 0) | (high < 0)).mean()),
                              p_estimate_at_least_half_and_interval_above_zero=float((sig & (est >= 0.5)).mean()),
@@ -110,7 +130,8 @@ out.to_csv(HERE / "power_table.csv", index=False)
 null = out[out.true_gain == 0.0]
 calibration = dict(rule="lower end of the two-sided 95% percentile group-bootstrap interval is above zero", nominal_false_positive_rate=0.025,
                    nominal_rate_interval_excludes_zero_on_either_side=0.05, monte_carlo_se_at_nominal=float(np.sqrt(0.025 * 0.975 / A.sims)),
-                   simulated=[dict(noise_model=r.noise_model, setting=r.setting, draws_per_pathway=int(r.draws_per_pathway), false_positive_rate=float(r.p_interval_above_zero),
+                   simulated=[dict(noise_model=r.noise_model, setting=r.setting, draws_per_pathway=int(r.draws_per_pathway), false_positive_rate=float(r.p_interval_above_zero), false_positive_rate_before_centring=float(r.false_positive_before_centring),
+                                   expected_null_gain_before_centring=float(r.expected_null_gain_before_centring), simulated_null_gain_before_centring=float(r.simulated_null_gain_before_centring),
                                    monte_carlo_se=float(r.mc_se_p_interval_above_zero), excludes_zero_on_either_side=float(r.p_interval_excludes_zero_either_side)) for r in null.itertuples()],
                    range_of_simulated_false_positive_rates=[float(null.p_interval_above_zero.min()), float(null.p_interval_above_zero.max())])
 (HERE / "power_inputs.json").write_text(json.dumps(dict(reserved_pathways=N_RES, reserved_overlap_groups=G_RES, training_overlap_groups=G_TRAIN, simulations_per_cell=A.sims, bootstrap_resamples=A.boots, reserved_group_sizes=[int(v) for v in RES_SIZES], seed=20261120, noise_models=comps, calibration=calibration), indent=2))

@@ -171,3 +171,33 @@ protocol is frozen.
 `results_strict/` (`decision.json`, `summary.csv`, `contrasts.csv`, `policy_comparison.csv`, `coverage.csv`,
 `scores.csv.gz`, `rows_built.csv.gz`, `backbone_training.csv`, `selftest.json`, `pipeline_equivalence.json`,
 `independent_recheck.json`), `figures/fig2_strict_evidence_policy.{png,svg}`.
+
+## Corrections after review (appended 21 November 2026)
+
+Nothing above has been edited. A review of this note found three readings that say more than the data show,
+and one flaw in the power simulation.
+
+1. **"It affected all systems alike" is too strong.** The stricter policy lowered every system's score and the
+   network's advantage remained substantial. But the change in that advantage, −0.27 [−0.64, +0.11], reaches
+   beyond a half-point equivalence range, and ULTRA's advantage over the rules fell by −0.42 [−0.83, −0.02].
+   Correct reading: the network's advantage persisted; the effects on the different systems were not shown to
+   be equal.
+2. **"Most of the lost point is the short-list" is not established.** The ceiling fell by 0.88 points and
+   MOTIF plus rules by 1.03, but a similar size is not an attribution: a member dropped from the list might
+   never have reached the top 20, and removing background records also changes the ranking of what remains. A
+   descriptive split, made after the fact, shows both at work. Averaged over seeds, MOTIF plus rules lost 542
+   hits across the 2,984 scored queries. Of these, 392 fall in the 453 queries whose list lost true members and
+   159 in the 2,265 queries whose list kept the same number; the 266 queries whose list gained members gave
+   back 10. Learned rules alone lost 312 hits in the first group and gained in the other two. Correct reading:
+   candidate selection became less favourable and coincides with most of the decline; this experiment does not
+   separate its contribution from changes in ranking.
+3. **"The baseline a new method must beat is 44.65%" is misleading.** The comparator is a procedure, not a
+   number: MOTIF plus rules on the same queries, candidate lists, evidence policy and training splits, compared
+   pair by pair. The descriptor variant (44.79%) is carried as a secondary comparator, so that an advance which
+   only reproduces what degree and annotation counts provide is not counted as one.
+4. **Power simulation.** Pathway effects were centred over training pathways, but the reserved design samples
+   training groups by size, so the simulated "no improvement" condition had an expected gain of +0.006 to
+   +0.034 points instead of zero. `planning/power.py` now removes that shift and reports both versions. With
+   the null centred, the simulated false-positive rate of the rule is 2.0% to 3.8% against a nominal 2.5%
+   (Monte Carlo error about 0.4 points); the 2.7% to 4.6% reported above was partly this artefact. A mild
+   excess remains in some settings and is still to be settled before the reserved protocol is frozen.
