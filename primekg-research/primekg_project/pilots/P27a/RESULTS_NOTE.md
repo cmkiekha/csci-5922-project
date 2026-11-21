@@ -172,3 +172,39 @@ Nothing above has been edited. A review found three statements that say more tha
 
 A one-point gain here is 2.3% in relative terms. It is an average over pathways, not a gain in every pathway,
 and the interval describes uncertainty in that average.
+
+## Addendum 1: which path evidence carries the gain? (appended 21 November 2026)
+
+Plan: `ADDENDUM_1_PLAN.md`, committed before these fits. Descriptive; no decision depends on it.
+
+**In plain language.** The eight kinds of path fall into two families. Five use only molecular facts: which
+proteins interact and which share a function. Three use the recorded membership of other pathways. We refitted
+the P27a model with each family alone, and once more with the eight kinds merged into a single number.
+
+**What we found.** The gain comes mainly from the molecular family. Pathway-membership paths alone add
+nothing to the baseline, which already contains a rule built on shared membership. They do add a little once
+the molecular paths are present. And the kind of connection matters: merging the eight kinds into one number
+keeps about half of the gain.
+
+| Evidence given to the model | Parameters | Hard input, gain over baseline | Full evidence minus this | Clean input, gain over baseline |
+| --- | ---: | --- | --- | --- |
+| All eight types (P27a) | 457 | +1.03 [0.72, 1.41] | | +0.53 [0.22, 0.88] |
+| Molecular only: P, PP, F, PF, FP | 433 | +0.75 [0.44, 1.09] | +0.28 [0.11, 0.45] | +0.35 [0.06, 0.69] |
+| Pathway only: M, PM, MP | 417 | +0.07 [−0.06, +0.21] | +0.96 [0.65, 1.32] | −0.20 [−0.37, −0.03] |
+| One number: the eight types added together | 401 | +0.48 [0.28, 0.70] | +0.55 [0.29, 0.84] | +0.08 [−0.13, +0.30] |
+
+Molecular minus pathway on hard input: +0.68 [0.35, 1.03].
+
+**Interpretation.**
+
+1. The gain is not mainly a transfer of recorded pathway knowledge. Interaction and function paths give
+   +0.75 on their own, about three quarters of the full gain.
+2. Membership paths are not useless: the full model beats the molecular-only model by +0.28 [0.11, 0.45]. They
+   help in combination and not alone. Alone, on clean input, they slightly hurt.
+3. The distinction between kinds of path carries information. With the kinds merged, the gain falls from
+   +1.03 to +0.48.
+
+**Limits.** Three more comparisons on the same data, unadjusted for multiplicity. The versions differ slightly
+in size (401 to 457 parameters). No independent refit was made for the addendum; the fitting code is the code
+that the P27a recheck reproduced. Files: `p27a_addendum.py`, `results/addendum1_scores.csv.gz`,
+`results/addendum1_contrasts.csv`.
