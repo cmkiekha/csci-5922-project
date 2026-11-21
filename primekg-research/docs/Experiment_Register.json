@@ -451,6 +451,17 @@
     "source": "primekg_project/pilots/P26/AMENDMENT_1_PLAN.md; P26/AMENDMENT_1_RESULTS.md; P26/results_strict/*; P26/figures/fig2_strict_evidence_policy.*"
   },
   {
+    "experiment": "P27a",
+    "track": "Pathway",
+    "status": "Completed; training pathways, nested group folds, strict evidence policy, frozen graph network",
+    "objective": "Test whether path evidence, kept separate by kind of connection and by supplied protein, adds to the MOTIF-plus-rules system, and which part of any gain survives a summed-evidence comparison and a scrambled-evidence control.",
+    "implementation": "Plan, protocol, code and software gates committed before any evidence arm was fitted. Eight path types as degree-weighted counts of simple paths from the reduced membership records, checked against brute-force enumeration. One 457-parameter module that reads each supplied protein's evidence and pools over the five, fitted with the comparator's recipe and nesting; three versions: evidence by supplied protein, evidence summed, and evidence reassigned among candidates of similar connectivity. Comparators refitted and required to reproduce committed strict hits. Evaluated on hard and clean input. No development or reserved pathway scored.",
+    "result": "Hard input: baseline 44.65%; evidence by supplied protein 45.68%; summed 45.42%; scrambled 44.64%. Primary: by supplied protein minus baseline +1.03 points (+0.72,+1.41); by seed 1.04, 1.03, 1.03. Against summed +0.26 (+0.11,+0.42); against scrambled +1.04 (+0.74,+1.41); scrambled minus baseline −0.01 (−0.09,+0.07); against the descriptor baseline +0.89 (+0.65,+1.18). Clean input: +0.53 (+0.22,+0.88); against summed +0.11 (−0.07,+0.30).",
+    "interpretation": "The declared screen, the clean-input safeguard and both mechanism controls are passed. Typed path evidence carries information that the frozen network and the two rules do not use; the gain depends on each candidate having its own evidence, and extra parameters alone give nothing. Most of the gain is present when contributions are summed; keeping the source adds a quarter point on hard input and is not established on clean input. The network was frozen, so this is an evidence-representation result and not yet an architectural one.",
+    "next_step": "By the declared decision table, advance to P27b: the same evidence inside the network against adding it at the end, at matched size, with a control lacking correctly assigned evidence, under its own committed protocol. Then the evidence-deletion test against matched unique graph edges. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P27a/RESULTS_NOTE.md; P27a/results/*; P27a/figures/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",
