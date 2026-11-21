@@ -1,0 +1,129 @@
+{
+  "experiment": "P27a",
+  "title": "Path evidence kept separate by supplied protein, added after a frozen graph network",
+  "date": "2026-11-21",
+  "status_at_creation": "Written and committed before any evidence arm was fitted.",
+  "approval": "Requested by Carol Kiekhaefer on 21 November 2026; arms, screening terms and controls as agreed after external review of P26 amendment 1.",
+  "scope": {
+    "pathways": "746 training pathways in 436 overlap groups",
+    "development_pathways_read": 0,
+    "reserved_pathways_read": 0,
+    "evidence_policy": "strict-v1",
+    "folds": "the five P24 folds, nested as in P26 amendment 1",
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "clue_draws": [
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "frozen_inputs": "MOTIF scores, rule scores, candidate lists and fine-tuned checkpoints saved by P26 amendment 1. The graph networks are not refitted.",
+  "path_evidence": {
+    "types": {
+      "P": "interaction",
+      "PP": "shared interaction partner",
+      "F": "shared function term",
+      "M": "shared visible training pathway",
+      "PF": "partner shares a function term with the candidate",
+      "FP": "function-sharing protein interacts with the candidate",
+      "PM": "partner shares a visible pathway with the candidate",
+      "MP": "pathway-sharing protein interacts with the candidate"
+    },
+    "count": "degree-weighted count of simple paths, damping 0.5",
+    "scaling": "per query and type: arcsinh(value / query mean)",
+    "membership_source": "reduced membership records only"
+  },
+  "systems": {
+    "baseline": "P26 amendment 1 arm motif_rules, 129 parameters, refitted; must reproduce committed strict hits",
+    "baseline_desc": "arm motif_rules_desc, 177 parameters; secondary comparator",
+    "evidence_by_clue": "evidence module on the separate contributions of the five supplied proteins",
+    "evidence_summed": "the same module on contributions added over supplied proteins and repeated in all five slots",
+    "evidence_scrambled": "the same module with each candidate given the evidence table of another candidate of similar connectivity (degree-sorted blocks of four, rotation), identically in training and evaluation"
+  },
+  "module": {
+    "phi": "Linear(8, 8) + ReLU per (candidate, supplied protein) row",
+    "pooling": "mean and maximum over the five supplied proteins",
+    "rho": "Linear(6 + 16, 16) + ReLU + Linear(16, 1)",
+    "parameters": 457,
+    "training": "as the baseline: AdamW, learning rate 0.003, weight decay 1e-4, 15 passes, 64 queries per step, pairwise softplus loss, inputs standardised on the training data",
+    "tuning": "none"
+  },
+  "inputs": {
+    "training": "hard",
+    "evaluation": [
+      "hard",
+      "clean"
+    ],
+    "clean": "five genuine clues; lists rebuilt under the strict policy; scored by the saved strict MOTIF models; same list for every system"
+  },
+  "primary": {
+    "contrast": "evidence_by_clue minus baseline, hard input, Recall@20, paired within pathway",
+    "screen": "95% interval above zero",
+    "planning_value": "0.005 (0.5 points), not a requirement on the estimate"
+  },
+  "clean_input_safeguard": {
+    "contrast": "evidence_by_clue minus baseline, clean input",
+    "rule": "lower end of the 95% interval above -0.005 (-0.5 points)"
+  },
+  "mechanism_contrasts": [
+    "evidence_by_clue minus evidence_summed",
+    "evidence_by_clue minus evidence_scrambled"
+  ],
+  "decision_table_in_order": [
+    [
+      "primary interval includes zero and lies wholly below +0.005",
+      "no useful gain: stop this addition"
+    ],
+    [
+      "primary interval includes zero and reaches +0.005 or more",
+      "unresolved: run the predefined extension once"
+    ],
+    [
+      "primary passes, clean-input safeguard fails",
+      "do not advance"
+    ],
+    [
+      "primary passes, by_clue minus scrambled includes zero",
+      "no path-reasoning claim; examine capacity"
+    ],
+    [
+      "primary passes, scrambled control passes, by_clue minus summed includes zero",
+      "carry the summed form forward"
+    ],
+    [
+      "all hold",
+      "advance evidence kept separate by supplied protein to P27b and the evidence-deletion test"
+    ]
+  ],
+  "predefined_extension": "Four further clue draws (24 to 27) for every training pathway, everything else unchanged, analysed over all eight draws. At most once.",
+  "secondary_descriptive": [
+    "evidence_by_clue minus baseline_desc",
+    "evidence_summed minus baseline",
+    "evidence_scrambled minus baseline",
+    "every system on clean input",
+    "primary by seed"
+  ],
+  "uncertainty": "paired group bootstrap over overlap groups, 5000 resamples, as in every experiment since P18; intervals not adjusted for multiple comparisons",
+  "software_gates": {
+    "selftest": "results/selftest.json: path counts equal brute-force enumeration (tolerance 1e-9); scrambling one-to-one with no fixed points; module invariant to the order of supplied proteins",
+    "comparator_gate": "results/comparator_gate.json: both comparators reproduce committed strict hits on all 8,952 rows"
+  },
+  "already_seen": [
+    "all of P26 under both policies",
+    "the comparators' strict results",
+    "the software gates"
+  ],
+  "budget": {
+    "evidence_tables": 17904,
+    "comparator_fits": 30,
+    "evidence_fits": 45,
+    "expected_minutes_two_cores": 30
+  },
+  "development_evaluation": "none",
+  "reserved_evaluation": "none"
+}

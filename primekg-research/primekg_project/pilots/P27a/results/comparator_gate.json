@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "committed_arm": "motif_rules",
+    "rows": 8952,
+    "hit_mismatches": 0
+  },
+  "baseline_desc": {
+    "committed_arm": "motif_rules_desc",
+    "rows": 8952,
+    "hit_mismatches": 0
+  },
+  "passed": true
+}
