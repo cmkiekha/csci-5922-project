@@ -77,3 +77,13 @@
 
 A null result is a result. Do not select the best seed or omit unsuccessful
 variants from the record. Separate software checks from scientific evaluation.
+
+## Amendment and corrections (appended 21 November 2026)
+
+Nothing above has been edited. An external review of this note led to one amendment and four corrections of wording.
+
+1. **Evidence policy.** "Every score produced by models that never saw the pathway's group" is too strong. The pathway was never a training question, but its membership records were in the background graph while those models were trained. The comparison has been repeated with those records deleted before anything is computed (`AMENDMENT_1_PLAN.md`, `AMENDMENT_1_RESULTS.md`). Under the strict policy the primary contrast is +6.03 points [5.23, 6.81], against +6.30 here, and the verdict is unchanged. Every system scores about one point lower. The numbers in this note are from the lenient evidence policy; the strict numbers are the reference from now on.
+2. **Self-test.** The score differences of up to 0.33 and 0.64 against the released forward pass have a known cause, already described in `motif_stage3/CPU_IMPLEMENTATION_NOTE.md`: the released CPU routine drops the incoming messages of the final node of a graph. With one padding node the two agree to 8e-6. The amendment's self-test compares scores, layer states, rankings and gradients instead of hit counts.
+3. **Loss.** "The loss was not the reason" should read: changing the loss alone produced no meaningful difference under the matched recipe.
+4. **Fusion gain.** "P25's fusion gain was not inflated by the way it was cross-fitted" should read: the nested reanalysis retained a similar fusion gain. Both estimates used the lenient evidence policy.
+5. **Power planning.** `planning/power.py` first simulated about 161 reserved pathways; there are 125 in 94 groups. The corrected script reports a lower chance of detecting a half-point gain and is described in the amendment.

@@ -1,0 +1,212 @@
+{
+  "pathways": {
+    "n": 746,
+    "all_training": true,
+    "any_development_or_reserved": false,
+    "rows_per_arm": [
+      8952
+    ]
+  },
+  "recall_strict": {
+    "loss_pairwise": 44.64,
+    "loss_pointwise": 44.571,
+    "motif_alone": 43.664,
+    "motif_only": 43.662,
+    "motif_rules": 44.653,
+    "motif_rules_desc": 44.79,
+    "rules_only": 38.627,
+    "rules_only_desc": 39.431,
+    "ultra_alone": 42.655,
+    "ultra_only": 42.656,
+    "ultra_rules": 43.88,
+    "ultra_rules_desc": 44.087
+  },
+  "contrasts": {
+    "motif_rules minus rules_only": {
+      "recheck": [
+        6.026,
+        5.23,
+        6.818
+      ],
+      "analysis": [
+        6.026,
+        5.235,
+        6.814
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "motif_rules minus motif_alone": {
+      "recheck": [
+        0.99,
+        0.711,
+        1.28
+      ],
+      "analysis": [
+        0.99,
+        0.705,
+        1.281
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "ultra_rules minus rules_only": {
+      "recheck": [
+        5.253,
+        4.532,
+        5.944
+      ],
+      "analysis": [
+        5.253,
+        4.541,
+        5.921
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "ultra_rules minus ultra_alone": {
+      "recheck": [
+        1.225,
+        0.902,
+        1.558
+      ],
+      "analysis": [
+        1.225,
+        0.896,
+        1.554
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "motif_alone minus ultra_alone": {
+      "recheck": [
+        1.009,
+        0.644,
+        1.376
+      ],
+      "analysis": [
+        1.009,
+        0.646,
+        1.384
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "motif_rules minus ultra_rules": {
+      "recheck": [
+        0.773,
+        0.503,
+        1.032
+      ],
+      "analysis": [
+        0.773,
+        0.503,
+        1.039
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    },
+    "loss_pairwise minus loss_pointwise": {
+      "recheck": [
+        0.069,
+        -0.014,
+        0.149
+      ],
+      "analysis": [
+        0.069,
+        -0.014,
+        0.15
+      ],
+      "estimate_matches": true,
+      "interval_within_a_tenth": true
+    }
+  },
+  "change_in_primary_strict_minus_lenient": {
+    "recheck": {
+      "difference": -0.27,
+      "low": -0.634,
+      "high": 0.106
+    },
+    "analysis": [
+      -0.27,
+      -0.644,
+      0.112
+    ]
+  },
+  "arm_change_strict_minus_lenient": {
+    "motif_alone": {
+      "recheck": {
+        "difference": -1.129,
+        "low": -1.695,
+        "high": -0.702
+      },
+      "analysis": -1.129
+    },
+    "ultra_alone": {
+      "recheck": {
+        "difference": -1.269,
+        "low": -1.815,
+        "high": -0.8
+      },
+      "analysis": -1.269
+    },
+    "rules_only": {
+      "recheck": {
+        "difference": -0.759,
+        "low": -1.298,
+        "high": -0.308
+      },
+      "analysis": -0.759
+    },
+    "motif_rules": {
+      "recheck": {
+        "difference": -1.03,
+        "low": -1.589,
+        "high": -0.611
+      },
+      "analysis": -1.03
+    },
+    "ultra_rules": {
+      "recheck": {
+        "difference": -1.182,
+        "low": -1.716,
+        "high": -0.746
+      },
+      "analysis": -1.182
+    }
+  },
+  "saved_files": {
+    "files": 15,
+    "every_file_holds_exactly_its_held_out_folds": true,
+    "single_fold_files": 5,
+    "two_fold_files": 10,
+    "total_records": 14920
+  },
+  "network_hits_recomputed": {
+    "rows": 17904,
+    "mismatches": {
+      "motif_alone": 0,
+      "ultra_alone": 0
+    }
+  },
+  "independent_refit_outer_fold_0_seed_11": {
+    "rules_only": {
+      "queries": 528,
+      "hit_mismatches": 0
+    },
+    "motif_rules": {
+      "queries": 528,
+      "hit_mismatches": 0
+    }
+  },
+  "evidence_policy_audit": {
+    "records_checked_for_deleted_count": 14920,
+    "records_with_wrong_deleted_count": 0,
+    "sampled": 150,
+    "list_equals_reduced_records": 150,
+    "rule_scores_equal_reduced_records": 150,
+    "list_differs_from_lenient": 147,
+    "held_out_records_in_reduced_matrix": 0
+  },
+  "passed": true
+}
