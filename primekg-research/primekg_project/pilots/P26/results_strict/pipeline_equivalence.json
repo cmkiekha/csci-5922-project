@@ -1,0 +1,19 @@
+{
+  "deletion": "off",
+  "backbone": "motif",
+  "held_out_fold": 0,
+  "seeds": [
+    11,
+    17,
+    31
+  ],
+  "rows_compared": 1584,
+  "hit_mismatches": 0,
+  "final_losses": [
+    0.2528998405528859,
+    0.25312488657508003,
+    0.25288995922533936
+  ],
+  "passed": true,
+  "seconds": 232
+}
