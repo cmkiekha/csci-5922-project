@@ -153,3 +153,22 @@ The rows repeat pathways across seeds and draws and are not independent trials.
 `EXPERIMENT_PLAN.md`, `protocol.json`, `p27a.py`, `recheck.py`, `figures.py`, `results/` (`decision.json`,
 `summary.csv`, `contrasts.csv`, `scores.csv.gz`, `comparator_scores.csv.gz`, `evidence_scores.csv.gz`,
 `selftest.json`, `comparator_gate.json`, `independent_recheck.json`), `figures/fig1_path_evidence.{png,svg}`.
+
+## Corrections after review (appended 21 November 2026)
+
+Nothing above has been edited. A review found three statements that say more than the experiment shows.
+
+1. **"It is the evidence, not the bigger model" is too absolute.** Correct reading: the improvement depends on
+   correctly assigning evidence to candidates in the tested model; the same architecture with scrambled
+   evidence did not reproduce it. This does not rule out every interaction between capacity, representation
+   and training.
+2. **"Keeping the source" is imprecise.** The module ignores the order of the supplied proteins by design, so
+   it cannot know which protein is which and does not identify the substituted one. Correct reading: keeping
+   the supplied proteins' contributions separate until after a learned transformation improves hard-input
+   ranking by about 0.26 points. It preserves the pattern of support across supplied proteins.
+3. **"Typed evidence" was not isolated.** No arm removed the distinction between path types, and the summed arm
+   differs from the baseline in more than one way. Correct reading: richer path evidence helps even when
+   contributions are summed. Addendum 1 (`ADDENDUM_1_PLAN.md`) tests the narrower questions.
+
+A one-point gain here is 2.3% in relative terms. It is an average over pathways, not a gain in every pathway,
+and the interval describes uncertainty in that average.
