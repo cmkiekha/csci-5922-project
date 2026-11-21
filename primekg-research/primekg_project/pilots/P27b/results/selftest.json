@@ -1,0 +1,79 @@
+{
+  "rows_match_saved_strict_records": {
+    "queries": 16,
+    "same_list_and_labels": 16,
+    "same_rule_features": 16,
+    "same_evidence": 16
+  },
+  "largest_score_difference_from_plain_at_initialisation": {
+    "joint_none": 0.0,
+    "joint_late": 0.0,
+    "joint_inside": 0.0,
+    "joint_scrambled": 0.0
+  },
+  "parameters": {
+    "plain": {
+      "network": 50049,
+      "new": 0
+    },
+    "joint_none": {
+      "network": 50049,
+      "new": 97
+    },
+    "joint_late": {
+      "network": 50049,
+      "new": 425
+    },
+    "joint_inside": {
+      "network": 50049,
+      "new": 1193
+    },
+    "joint_scrambled": {
+      "network": 50049,
+      "new": 1193
+    }
+  },
+  "gradient_reaches": {
+    "joint_none": {
+      "new_tensors": 4,
+      "new_tensors_with_gradient": 4,
+      "network_tensors_with_gradient": 19,
+      "network_tensors": 19,
+      "largest_gradient_of_final_score_bias": 0.0
+    },
+    "joint_late": {
+      "new_tensors": 6,
+      "new_tensors_with_gradient": 6,
+      "network_tensors_with_gradient": 19,
+      "network_tensors": 19,
+      "largest_gradient_of_final_score_bias": 7.450580596923828e-09
+    },
+    "joint_inside": {
+      "new_tensors": 7,
+      "new_tensors_with_gradient": 7,
+      "network_tensors_with_gradient": 19,
+      "network_tensors": 19,
+      "largest_gradient_of_final_score_bias": 9.313225746154785e-10
+    },
+    "joint_scrambled": {
+      "new_tensors": 7,
+      "new_tensors_with_gradient": 7,
+      "network_tensors_with_gradient": 19,
+      "network_tensors": 19,
+      "largest_gradient_of_final_score_bias": 9.313225746154785e-10
+    }
+  },
+  "one_candidates_evidence_changed": {
+    "joint_late": {
+      "own_score_moves": true,
+      "other_candidates_whose_score_moves": 0,
+      "candidates": 119
+    },
+    "joint_inside": {
+      "own_score_moves": true,
+      "other_candidates_whose_score_moves": 22,
+      "candidates": 119
+    }
+  },
+  "passed": true
+}
