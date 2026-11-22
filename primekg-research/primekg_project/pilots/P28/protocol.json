@@ -3,7 +3,7 @@
   "title": "Evidence deletion: does a prediction of the frozen P27a system depend on the records cited for it?",
   "date": "2026-11-21",
   "status_at_creation": "Written and committed before any code for this experiment exists and before anything is measured.",
-  "approval": "Plan prepared after external review of P27b on 21 November 2026. Measurement awaits Carol Kiekhaefer's go-ahead.",
+  "approval": "Plan prepared after external review of P27b. Carol Kiekhaefer asked on 21 November 2026 for the review of the plan to be assessed and the experiment implemented.",
   "scope": {
     "pathways": "746 training pathways in 436 overlap groups",
     "development_pathways_read": 0,
@@ -108,5 +108,53 @@
   "precedent": "Amara et al., GraphFramEx, Learning on Graphs Conference 2022 (PMLR 198): necessary and sufficient explanations for node classification; adapted here to ranking with matched controls",
   "budget": "about 1.5 hours on two CPU cores",
   "development_evaluation": "none",
-  "reserved_evaluation": "none; reserved pathways stay closed"
+  "reserved_evaluation": "none; reserved pathways stay closed",
+  "amendment_1": {
+    "date": "2026-11-21",
+    "status": "written before any P28 code was run and before any measurement; governs where it differs from the fields above",
+    "matched_sets": "same number of distinct records, same kind record for record, no overlap with the set matched to, random among the five nearest in endpoint degree; no other-kind fallback; predictions without such a set are left out of that comparison and counted; the six-record rule is dropped",
+    "weight_only_control": "the weight-only set gets its own matched on-path control",
+    "beats": "95% interval of the paired difference in drop above zero AND the 95% interval of the method's own drop above zero",
+    "decision_table_full_rescoring_k3": [
+      {
+        "if": "cited beats its control; weight-only does not beat its own",
+        "then": "carry the cited-record method forward; weight-only not validated"
+      },
+      {
+        "if": "both beat their controls and cited beats weight-only",
+        "then": "evidence favours the cited-record method"
+      },
+      {
+        "if": "both beat their controls and their difference is uncertain",
+        "then": "either is reasonable; preferring the simpler is a practical choice, not equivalence"
+      },
+      {
+        "if": "neither beats its control",
+        "then": "neither method is shown to pick out supporting records"
+      },
+      {
+        "if": "evidence-only passes and full rescoring does not",
+        "then": "limit every claim to the added scorer"
+      }
+    ],
+    "compactness": "thresholds 0.50 and 0.25 withdrawn; principal presentation is lead change and top-20 exits at k = 1, 3, 10 beside the matched control; ratio of total drops reported descriptively with both totals, and not at all if the denominator's interval includes zero; presentation of a short list is a labelled judgment",
+    "frozen_system": "P27a saved no per-candidate scores; reconstruction must reproduce all 17,904 committed hit counts, is then saved (weights, scalings, candidates, scores, cutoffs, selections, checksums) before any deletion; recheck recomputes scores with a separate forward pass within 1e-4 and identical top 20; zero-deletion full rescoring must reproduce saved scores within 1e-4 and the same top 20 for every query",
+    "selector_checks": {
+      "software_gate": "automatic differentiation agrees with finite differences",
+      "finding_not_gate": "first-order estimate against the effect of actual deletion"
+    },
+    "selector_note": "ranks by estimated change in the candidate's own score; the outcome is the lead over the cutoff",
+    "test_names": {
+      "evidence_only": "evidence only",
+      "full": "full rescoring with candidates fixed"
+    },
+    "uncertainty": "matched draws averaged within prediction; pathway value is the mean over its seeds with an eligible prediction; overlap groups resampled together, 5,000 resamples",
+    "scope": "applies to proteins promoted into the top 20 by the evidence scorer; a negative result does not block confirmation of P27a's predictive gain",
+    "matched_draws": {
+      "k3": 3,
+      "k1": 1,
+      "k10": 1,
+      "off_path": 1
+    }
+  }
 }

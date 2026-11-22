@@ -48,8 +48,8 @@ Each pathway was scored only by models trained without it and without the pathwa
 
 \textbf{The experiment.} A biological pathway is a recorded set of proteins that act together in a cell
 process. Pathway databases are incomplete, and the information a researcher starts from is sometimes wrong. We
-test that situation directly. A model receives five proteins said to belong to one pathway. Four do; the fifth
-is a deliberate impostor. From a list of about 115 candidate proteins, the model must rank the pathway's other
+test that situation directly. A model receives five proteins said to belong to one pathway. Four are
+recorded members; the fifth was added deliberately and is not recorded as a member. From a list of about 115 candidate proteins, the model must rank the pathway's other
 recorded members as high as it can. The score, Recall@20, is the share of those hidden members that appear in
 its top 20.
 
@@ -64,15 +64,14 @@ on the evidence being correct.
 \item A graph network pretrained on other knowledge graphs and fine-tuned for this task adds about six points
       to learned rules: \gainNetworkOverRules.
 \item Path evidence adds about one more point: \gainEvidence. A model of the same size, trained with each candidate given
-      another candidate's evidence, gains nothing: \gainScrambled. The gain is not an effect of the added parameters.
+      another candidate's evidence, did not reproduce the gain: \gainScrambled.
 \item Feeding the evidence into the network's own computation, instead of adding it to the finished scores,
       did not help: \insideMinusLate. The simpler design is carried forward.
 \end{enumerate}
 
-\textbf{What we infer.} Explicit path evidence carries information that the fine-tuned network does not
-already use. The information is specific to each candidate, and a simple way of adding it is enough. The gain
-is modest: it closes about \headroomShare\% of the gap between the system without it and the best result the
-candidate lists allow.
+\textbf{What we infer.} Explicit path evidence carries information that is not fully captured by the
+network's final score and the tested rules. The information is specific to each candidate, and a simple way of adding it is enough. The gain
+is modest: about \headroomShare\% of the gap to the best result the candidate lists allow.
 
 \section{The test}
 
@@ -90,7 +89,7 @@ correct but unrecorded prediction earns no credit.
   box/.style={draw=rule, line width=0.7pt, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=0.95cm},
   part/.style={box, fill=brand!10, draw=brand!45},
   flow/.style={->, line width=0.7pt, draw=ink2}]
-\node[box, text width=2.35cm] (clues) {\textbf{Five clues}\\four genuine members, one impostor};
+\node[box, text width=2.35cm] (clues) {\textbf{Five clues}\\four recorded members, one non-member};
 \node[box, text width=2.45cm, right=0.6cm of clues] (list) {\textbf{Candidate list}\\about 115 proteins from two retrieval rules};
 \node[part, text width=3.25cm, right=0.85cm of list] (gnn) {\textbf{Graph network}\\MOTIF, last two layers fine-tuned};
 \node[part, text width=3.25cm, above=0.14cm of gnn] (rules) {\textbf{Rules}\\pathway vote and network walk};
@@ -116,19 +115,20 @@ correct but unrecorded prediction earns no credit.
 \textbf{How to read the numbers.} Recall@20 is in percent. Differences are in percentage points and are
 paired: both systems rank the same candidate lists for the same queries. Each pathway is queried with four
 random draws of clues, and every model is trained with three random seeds. Brackets give 95\% intervals from
-bootstrap resampling of the 436 groups of overlapping pathways, so near-duplicate pathways count once. Results
-are for the hard input (with the impostor) unless stated; the clean input has five genuine clues.
+a bootstrap in which related pathways (436 overlap groups) are resampled together. Results
+are for the hard input (with the non-member) unless stated; the clean input has five genuine clues.
 
 \section{What each part adds}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/what_each_part_adds.pdf}
-\caption{Recall@20 as parts are added, hard input. White text gives the gain over the row above.}
+\caption{Recall@20 of four systems, hard input. The second row replaces the rules with the network; the third
+and fourth each add a part. White text is the difference from the row above.}
 \label{fig:parts}
 \end{figure}
 
-\Cref{fig:parts} builds the system one part at a time. Two rules combined by a small learned model reach
+\Cref{fig:parts} compares four systems. Two rules combined by a small learned model reach
 \recallRules\%. MOTIF~[3], a published pretrained graph network with its last two layers fine-tuned, reaches
 \recallNetwork\% without the rules. Network and rules together reach \recallBaseline\%, and path evidence
 raises this to \recallEvidence\%. No reordering of these candidate lists could exceed \ceiling\%, because only

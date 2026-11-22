@@ -14,7 +14,8 @@ pathway members when its inputs are incomplete or partly wrong?
 
 ## The test
 
-Given five proteins from a pathway, one of them a deliberate impostor, name the pathway's other recorded
+Given five proteins, four recorded members of a pathway and one deliberately added protein that is not
+recorded as a member, name the pathway's other recorded
 members. The score is Recall@20: the share of hidden members among the top 20 of about 115 candidates. All
 results below are on 746 training pathways, each scored by models that held out its fold, with every
 membership record of the held-out pathways deleted first. The 125 reserved pathways have not been scored.
