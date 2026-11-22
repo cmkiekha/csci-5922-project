@@ -1,0 +1,15 @@
+{
+  "frozen_system": {
+    "queries": 746,
+    "score_arrays": 4476,
+    "largest_score_difference": 1.4480459054055927e-06,
+    "same_top20": 2238,
+    "of": 2238,
+    "selections_recheck": 2211,
+    "selections_saved": 2211,
+    "same_selection": true,
+    "largest_lead_difference": 9.063915280549395e-07,
+    "passed": true
+  },
+  "passed_so_far": true
+}

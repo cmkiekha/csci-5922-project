@@ -115,3 +115,21 @@ and the experiment tests this selector as it is.
 ## What has been seen at the time of this amendment
 
 Nothing new. No P28 code has been run.
+
+## Gate results, recorded before any deletion was evaluated
+
+- **Eligible predictions** (the count the plan left open): 2,211 of 2,238 pathway-and-seed pairs have a
+  candidate that path evidence promoted into the top 20, in 745 of 746 pathways. By seed: 734, 738, 739. The
+  median query has three promoted candidates; one is taken.
+- **Gate 1** (`results/freeze.json`): the refitted scorers reproduce all 17,904 committed hit counts. The
+  frozen system is saved with checksums (`frozen_system.pt`, `frozen_scores.npz`, `selected.csv`).
+- **Recheck of the frozen system** (`results/independent_recheck.json`): a separately written forward pass
+  reproduces all 4,476 score arrays within 1.5e-6, the same top 20 in 2,238 of 2,238 cases, and the same
+  2,211 selections.
+- **Self-test** (`results/selftest.json`, 16 queries): evidence on the unchanged graph is identical; on a
+  changed graph matrix products and path-by-path enumeration agree to 4e-16; listed paths sum to the saved
+  evidence within 4e-8; the derivative agrees with finite differences (median relative difference 3e-9, 99.4%
+  of 363 entries within one in a thousand, the rest at kinks of the scorer); zero deletions reproduce the
+  saved scores exactly.
+
+No gate failed and no criterion was changed after seeing a gate result.
