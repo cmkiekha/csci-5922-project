@@ -1,0 +1,9 @@
+{
+  "queries": 30,
+  "rule_ranking_reproduces_saved_list": 30,
+  "universe_evidence_largest_difference_from_saved": 0,
+  "seconds_per_query_universe_features": 0.105,
+  "stage_c_largest_score_difference_one_query": 0.0,
+  "universe_size": 10843,
+  "passed": true
+}
