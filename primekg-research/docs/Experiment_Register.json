@@ -517,6 +517,17 @@
     "source": "primekg_project/pilots/P30/RESULTS_NOTE.md; P30/EXPERIMENT_PLAN.md; P30/REVIEW_ASSESSMENT.md; P30/results/*; P30/figures/*"
   },
   {
+    "experiment": "P31",
+    "track": "Pathway",
+    "status": "Completed; training pathways, strict evidence policy, hard and clean input; nothing confirmed",
+    "objective": "Test whether a 256-candidate rule list improves the complete procedure across all four clue draws and on clean input, and whether refitting the final scorer for the longer list adds anything.",
+    "implementation": "Plan committed before any code, code and gates before any measurement; developed from an external review's proposal (stored unedited). Three systems on 746 training pathways, nested strict folds, four clue draws, three seeds: A, frozen P27a on today's list (committed rows); B, the same frozen scorer on a 256-candidate rule list; C, the scorer (457 weights) refitted on 256-candidate lists with P27a's recipe. MOTIF weights unchanged throughout. Primary: C minus B on hard input. Clean safeguard for the system carried forward. A no-training diagnostic from P30's saved scores separates more candidates from changed graph context. Descriptive breakdown and a P32 timing probe written after the declared results.",
+    "result": "Recall@20 hard: A 45.68%, B 46.14%, C 46.13%; clean: 49.19%, 49.75%, 49.67%. C minus B −0.01 (−0.15,+0.13), primary not passed. B minus A +0.46 (+0.24,+0.71) hard, seeds +0.48, +0.45, +0.44; +0.57 (+0.26,+0.94) clean. By clue draw, hard: +0.77, +0.23, +0.27, +0.56. Diagnostic (draw 20): more candidates under identical scores +0.70 (+0.41,+1.02); changed context +0.08 (−0.18,+0.34). Hidden members on the list 72.92% against 63.35%; 9.9% of the newly listed members reach the top 20; +2,562 recovered from them, 1,880 no longer recovered from today's list. Independent recheck: 35,808 hit counts, 0 mismatches.",
+    "interpretation": "Keep the 256-candidate rule list with the original frozen scorer (declared rule, second row). The gain is about half a point with nothing retrained; P30's +0.77 was the most favourable of four clue draws. Refitting the final scorer is not shown to add anything, and a benefit above about 0.13 points is outside the interval. Of 33.2 points between the system and the most any system could score, 15.7 are lost because members are not on the list and 17.5 in ordering it; members added to the list by the rules convert to reported members at about 5%. Development evidence only.",
+    "next_step": "P32, the scheduled architectural experiment: a query-conditioned whole-graph network scored as rule score plus a learned correction starting at zero, with final Recall@20 as the primary measure, its score tested both for forming the list and as an input to ranking, and the 256-candidate system as reference. It needs a GPU or a many-core machine (1.0 to 1.4 s per training step on 2 cores). Interval calibration can proceed meanwhile. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P31/RESULTS_NOTE.md; P31/EXPERIMENT_PLAN.md; P31/review_sources/*; P31/results/*; P31/figures/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

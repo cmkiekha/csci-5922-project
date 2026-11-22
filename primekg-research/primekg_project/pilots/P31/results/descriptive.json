@@ -1,0 +1,43 @@
+{
+  "hard": {
+    "a_hits": 81343,
+    "b_hits": 82025,
+    "b_hits_from_newly_listed_members": 2562,
+    "a_hits_not_kept_by_b": 1880,
+    "members_on_todays_list": 132135,
+    "members_newly_listed": 25998,
+    "share_of_members_on_todays_list_in_a_top20": 0.6156052522041852,
+    "share_of_newly_listed_members_in_b_top20": 0.09854604200323101,
+    "share_of_newly_listed_members_in_b_top50": 0.3448726825140395,
+    "share_of_newly_listed_members_in_b_top100": 0.6828217555196554,
+    "median_position_of_newly_listed_members": 69.0
+  },
+  "clean": {
+    "a_hits": 87410,
+    "b_hits": 88269,
+    "b_hits_from_newly_listed_members": 2333,
+    "a_hits_not_kept_by_b": 1474,
+    "members_on_todays_list": 142755,
+    "members_newly_listed": 25710,
+    "share_of_members_on_todays_list_in_a_top20": 0.6123078000770551,
+    "share_of_newly_listed_members_in_b_top20": 0.09074290159471023,
+    "share_of_newly_listed_members_in_b_top50": 0.3176196032672112,
+    "share_of_newly_listed_members_in_b_top100": 0.6744846363282769,
+    "median_position_of_newly_listed_members": 72.0
+  },
+  "b_minus_a_by_clue_draw": {
+    "hard": {
+      "20": 0.007736488850004033,
+      "21": 0.00225813278788433,
+      "22": 0.0027138386481422006,
+      "23": 0.005583144423017855
+    },
+    "clean": {
+      "20": 0.005784057111731056,
+      "21": 0.0034347207602102242,
+      "22": 0.006778122228990338,
+      "23": 0.006678644117649941
+    }
+  },
+  "note": "Descriptive, computed after the declared results were read. Counts are summed over pathways, four clue draws and three seeds."
+}

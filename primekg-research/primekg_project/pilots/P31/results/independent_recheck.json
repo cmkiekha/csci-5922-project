@@ -1,0 +1,100 @@
+{
+  "hit_counts_recomputed": 35808,
+  "hit_mismatches": 0,
+  "system_a_rows_from_committed_p27a": {
+    "rows": 17904,
+    "expected": 17904
+  },
+  "contrasts": {
+    "hard: C minus B": {
+      "recheck": [
+        -0.01,
+        -0.139,
+        0.134
+      ],
+      "analysis": [
+        -0.01,
+        -0.146,
+        0.131
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "hard: B minus A": {
+      "recheck": [
+        0.457,
+        0.228,
+        0.697
+      ],
+      "analysis": [
+        0.457,
+        0.235,
+        0.707
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "hard: C minus A": {
+      "recheck": [
+        0.447,
+        0.219,
+        0.713
+      ],
+      "analysis": [
+        0.447,
+        0.224,
+        0.72
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: C minus B": {
+      "recheck": [
+        -0.08,
+        -0.206,
+        0.059
+      ],
+      "analysis": [
+        -0.08,
+        -0.208,
+        0.06
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: B minus A": {
+      "recheck": [
+        0.567,
+        0.258,
+        0.923
+      ],
+      "analysis": [
+        0.567,
+        0.263,
+        0.941
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: C minus A": {
+      "recheck": [
+        0.487,
+        0.169,
+        0.895
+      ],
+      "analysis": [
+        0.487,
+        0.166,
+        0.907
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    }
+  },
+  "decision": {
+    "from_recheck": "keep the wider list with the original frozen scorer",
+    "verdict_in_analysis": "keep the wider list with the original frozen scorer (B); the extra training is not shown to add anything",
+    "same": true
+  },
+  "passed": true
+}

@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "contrast": "C minus B, hard input, Recall@20",
+    "estimate": -0.00010175883073656372,
+    "low": -0.001456901154271495,
+    "high": 0.0013080206220119,
+    "passed": false
+  },
+  "b_beats_a_on_hard": true,
+  "clean_safeguard": {
+    "B": true,
+    "C": true
+  },
+  "verdict": "keep the wider list with the original frozen scorer (B); the extra training is not shown to add anything",
+  "note": "Training pathways, strict evidence policy, four clue draws, three seeds. Network weights unchanged. Development and reserved pathways were not read."
+}

@@ -197,3 +197,11 @@ written. No number changes.
    be told apart: many non-members have such paths too. Supported wording: most recorded answers have some
    graph evidence, and the difficulty is distinguishing it from the evidence of competing proteins.
 5. **45.11% on clue draw 20 is not a fall from 45.68%.** The two summarise different sets of clue draws.
+
+## Update after P31 (22 November 2026)
+
+P31 passed the 256-candidate rule list through the frozen ranker on all four clue draws and on clean input.
+The gain over today's list is +0.46 points of Recall@20 (95% interval 0.24 to 0.71) on hard input and +0.57
+(0.26 to 0.94) on clean input. The +0.77 reported above, on clue draw 20 alone, was the most favourable of
+the four draws (+0.77, +0.23, +0.27, +0.56). Refitting the final scorer on 256-candidate lists added nothing
+detectable. See `../P31/RESULTS_NOTE.md`.

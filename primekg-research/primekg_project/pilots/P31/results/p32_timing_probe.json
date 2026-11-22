@@ -1,0 +1,25 @@
+{
+  "machine": "2 CPU cores, no GPU",
+  "nodes": 15727,
+  "directed_edges": 487160,
+  "edge_sets": [
+    171815,
+    22928,
+    48837
+  ],
+  "timings": {
+    "hidden32_layers4": {
+      "seconds_per_training_query": 1.054,
+      "weights": 9153
+    },
+    "hidden32_layers6": {
+      "seconds_per_training_query": 1.444,
+      "weights": 13697
+    },
+    "hidden64_layers6": {
+      "seconds_per_training_query": 3.251,
+      "weights": 51969
+    }
+  },
+  "note": "Random supplied proteins and random targets; time only. Not P32's gate."
+}
