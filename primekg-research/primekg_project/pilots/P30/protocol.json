@@ -1,0 +1,110 @@
+{
+  "experiment": "P30",
+  "title": "Can a learned retriever find pathway members that the rule retriever never considers?",
+  "date": "2026-11-22",
+  "status_at_creation": "Written and committed before any P30 code exists and before anything is measured.",
+  "authorship": "Plan by Claude (Anthropic) at Carol Kiekhaefer's request, developed from an external review's proposal (OpenAI assistant; review_sources/).",
+  "scope": {
+    "pathways": "746 training pathways in 436 overlap groups, five outer folds",
+    "evidence_policy": "strict-v1, nested: folds j and o deleted for training features, fold o for evaluation",
+    "input": "hard",
+    "retrieval_evaluation_draws": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "training_draws": [
+      20,
+      21
+    ],
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "development_pathways_read": 0,
+    "reserved_pathways_read": 0,
+    "universe": "all proteins except the benchmark's excluded set for the query",
+    "hidden_members": "recorded members not excluded"
+  },
+  "retrievers": {
+    "rule": "ranking by the better of the two rule positions (vote, walk); reproduces today's list at matched size",
+    "learned_rules": "MLP on standard score and rank position of each rule over the universe (97 weights)",
+    "learned_merged": "plus eight path-evidence types summed over supplied proteins (425 weights)",
+    "learned_by_clue": "plus eight path-evidence types by supplied protein, order-invariant pooling (425 weights)"
+  },
+  "training": {
+    "procedure": "P27a fitting functions unchanged: query-balanced pairwise loss, 15 passes, lr 0.003, 64 queries per step",
+    "candidates_per_training_query": "all hidden members, top 128 under each rule, 128 uniform random (fixed seed, no label)",
+    "evidence_scaling": "arcsinh(value / query mean over the universe)"
+  },
+  "sizes": {
+    "matched": "number of candidates on today's list for the query",
+    "fixed": [
+      128,
+      256
+    ],
+    "stage_a_extra": [
+      512
+    ]
+  },
+  "measures": {
+    "coverage": "hidden members on the list / hidden members",
+    "list_ceiling": "min(20, hidden members on the list) / hidden members",
+    "final_recall": "Recall@20 of the frozen ranker applied to the list (stage C)"
+  },
+  "stage_c": {
+    "draw": 20,
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "ranker": "frozen MOTIF, rules and P27a scorer; local graph, representations and features recomputed for the list",
+    "lists": [
+      "today (matched)",
+      "learned_by_clue (matched)",
+      "rule (256)",
+      "learned_by_clue (256)"
+    ],
+    "controlled_comparison": "rule against learned at the same size through the same frozen ranker"
+  },
+  "primary": {
+    "contrast": "coverage at matched size, learned_by_clue minus rule, hard input, all four draws",
+    "screen": "lower end of the 95% interval above zero"
+  },
+  "decision_table": [
+    {
+      "if": "primary passes and final Recall@20 at matched size, learned list minus today's list through the frozen ranker, has its interval above zero",
+      "then": "learned retriever with frozen ranker is a candidate complete procedure; run the conditional next stage"
+    },
+    {
+      "if": "primary passes and final Recall@20 does not improve",
+      "then": "one declared follow-up: refit the ranker on the new lists; no end-to-end claim"
+    },
+    {
+      "if": "primary does not pass",
+      "then": "keep the rule retriever; a graph-network retriever would need information these features lack"
+    }
+  ],
+  "reported_regardless": [
+    "learned_rules minus rule",
+    "learned_by_clue minus learned_rules",
+    "learned_by_clue minus learned_merged",
+    "all at matched, 128 and 256, with list ceilings",
+    "rule list at 128, 256, 512 (stage A)"
+  ],
+  "conditional_next_stage": "query-conditioned graph-network retriever (merged and clue-preserving), judged against the best learned retriever here at the same list size, after a real-data timing gate; then the complete procedure is chosen and the reserved-pathway protocol frozen; no further retrieval family",
+  "uncertainty": "pathway value = mean over clue draws and seeds; 95% intervals from 5,000 resamples of overlap groups",
+  "gates": [
+    "rule ranking reproduces today's list at matched size",
+    "universe-wide evidence equals saved P27a evidence on today's candidates",
+    "hidden-member count equals the benchmark's",
+    "no overlap group on both sides of a fold; nested deletion for training features",
+    "stage C with today's list reproduces saved P27a scores within 1e-4 and the same top 20",
+    "independent recheck written before results"
+  ],
+  "already_seen": "P26 to P29 results including coverage 63.35%, list ceiling 57.50%, all-members ceiling 79.35%; rule-score timing; no longer rule list, no universe-wide evidence, no trained retriever",
+  "budget": "about one hour on two CPU cores"
+}
