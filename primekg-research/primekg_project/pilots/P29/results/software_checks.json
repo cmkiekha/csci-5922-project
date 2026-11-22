@@ -27,8 +27,8 @@
   "summary_width": 51,
   "max_score_difference": 0.0,
   "max_gradient_difference": 0.0,
-  "seconds": 1.1832750710000255,
-  "torch_version": "2.15.0+cpu",
+  "seconds": 6.558959515999987,
+  "torch_version": "2.8.0+cu128",
   "scope": "Artificial software checks only. No PrimeKG architecture performance was measured.",
   "source_hashes": {
     "evidence_graph.py": "4dd166aac18f6440b7f4719a5098cf2d576361d20abdc340fd1c3f3fe35c65ec",
