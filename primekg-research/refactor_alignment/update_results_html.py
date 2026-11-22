@@ -105,6 +105,11 @@ m = re.search(r"const DATA = ", html)
 data, end = json.JSONDecoder().raw_decode(html[m.end():])
 assert json.dumps(data, ensure_ascii=False) == html[m.end():m.end() + end], "embedded data does not round-trip"
 assert data["register"][-1]["id"] == "NEXT" and data["forest"][-1]["id"] == "P26"
+scope_note = " Historical scope: cross-fitted training-pathway results used the query-group-only background mask; see P26 amendment 1 for the stricter rerun. Development memberships were excluded from the graph."
+for entry in data["register"]:
+    if entry["id"] in ("P24", "P25", "P26"):
+        assert entry["reading"] + scope_note == by_id[entry["id"]]["interpretation"], entry["id"]
+        entry["reading"] = by_id[entry["id"]]["interpretation"]
 data["forest"] += forest_new
 data["register"] = data["register"][:-1] + register_new + [register_next]
 data.update(data_new)
@@ -126,8 +131,8 @@ sections = f"""<section id="since">
       <p><b>The stricter test lowers every level by about one point and changes no conclusion.</b> MOTIF plus rules beats learned rules alone by 6.03 points [+5.23, +6.81], against 6.30 in section 3. The rules add 0.99 [+0.71, +1.28] to MOTIF, and MOTIF leads ULTRA by 0.77 [+0.50, +1.04] with rules.</p>
       <p><b>Path evidence adds about one point.</b> Degree-weighted counts of eight kinds of short path from each supplied protein to each candidate, given to a small scorer after the network: +1.03 [+0.72, +1.41] on hard input, +0.53 [+0.22, +0.88] on clean. With the evidence assigned to the wrong candidates the same scorer adds −0.01 [−0.09, +0.07].</p>
       <p><b>Placing the evidence inside the network did no better.</b> Fed to the last two graph layers instead of the final scorer: −0.08 [−0.20, +0.05]. Training network and scorer jointly was worse than the frozen system (−0.28 [−0.49, −0.09]).</p>
-      <p><b>A wider candidate list adds about half a point with nothing retrained.</b> 256 candidates ranked by the same two rules, instead of about 115: +0.46 [+0.24, +0.71] on hard input, +0.57 [+0.26, +0.94] on clean. Refitting the final scorer for the longer list added nothing (−0.01 [−0.15, +0.13]).</p>
-      <p class="note">Most of the path-evidence gain comes from molecular paths (+0.75 [+0.44, +1.09] on their own); eight kinds beat one merged count by 0.55 [+0.29, +0.84]. The development evaluation in section 2 was not rerun: development records were never in the graph, but its combiner learned from the original cross-fitted scores.</p>
+      <p><b>A wider candidate list adds about half a point with nothing retrained.</b> The 256 proteins ranked best by either rule, instead of about 115: +0.46 [+0.24, +0.71] on hard input, +0.57 [+0.26, +0.94] on clean. Refitting the final scorer for the longer list added nothing (−0.01 [−0.15, +0.13]).</p>
+      <p class="note">Most of the path-evidence gain comes from molecular paths (+0.75 [+0.44, +1.09] on their own); eight kinds beat one merged count by 0.55 [+0.29, +0.84]. The development evaluation in section 2 was not rerun: development records were never in the graph, but its combiner learned from the original cross-fitted scores. The 45.68% here and in section 3 are different systems under different masking; the match is chance. The 256-candidate list is the rules' ordering cut at a fixed length, which a larger <code>POOL_PER_RULE</code> does not reproduce.</p>
     </div>
   </div>
 </section>
@@ -175,7 +180,7 @@ assert (n["rules"], n["motif"], n["motif_rules"]) == (38.63, 43.66, 44.65)
 html = swap(html, '<section id="decisions">\n  <h2><span class="num">6</span>', sections + '<section id="decisions">\n  <h2><span class="num">9</span>')
 html = swap(html, '<h2><span class="num">7</span>Experiment register</h2>', '<h2><span class="num">10</span>Experiment register</h2>')
 html = swap(html, '<a href="#evidence">Missing evidence</a>', '<a href="#evidence">Missing evidence</a><a href="#since">Since version 1.0</a><a href="#depends">Deletion test</a><a href="#loss-now">Loss now</a>')
-html = swap(html, "  <nav class=\"toc\">", "  <p class=\"note\">Sections 6 to 8, and the matching rows of sections 9 and 10, were added on 22 November 2026. They report experiments run after version 1.0 under a stricter masking rule. Sections 1 to 5 keep their content; sections 3 and 4 gained one cross-reference each.</p>\n  <nav class=\"toc\">")
+html = swap(html, "  <nav class=\"toc\">", "  <p class=\"note\">Sections 6 to 8, and the matching rows of sections 9 and 10, were added on 22 November 2026. They report experiments run after version 1.0 under a stricter masking rule. Sections 1 to 5 keep their content; sections 3 and 4 gained one cross-reference each. The 48.85% above (134 development pathways) and the 46.14% of section 6 (746 cross-fitted training pathways, stricter masking) are different evaluations, not a decline.</p>\n  <nav class=\"toc\">")
 html = swap(html, "The combiner's training loss does not matter once everything else is fixed (pairwise minus pointwise −0.01).</p>",
             "The combiner's training loss does not matter once everything else is fixed (pairwise minus pointwise −0.01).</p>\n      <p class=\"note\">Section 6 repeats this comparison with every record of the scored fold removed: 6.03 points [+5.23, +6.81].</p>")
 html = swap(html, "More than half of the ranking misses sit at ranks 21 to 40.</p>",

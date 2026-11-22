@@ -68,11 +68,43 @@ sections 6 to 8 is in the project repository's pilot folders, not in this packag
 | Design §3 ③, CLAUDE.md guardrails | Group mask | See section 2 above |
 | README results table | Final system: MOTIF + combiner | On training pathways under the strict rule, path evidence and the wider list add about 1.5 points to it. Not yet scored on development pathways |
 
-## 5. Proposed next step for the code (needs a decision)
+## 5. Next step for the code (agreed with Carol on 22 November; your view is invited)
 
-Bring the package up to the current system instead of adding more pilot scripts: strict masking as the
-cross-fitting rule (`masked_membership(u, held)`), the path-evidence scorer and the 256-candidate list as new
-arms in `pipeline.py`, each held to the package's own standard of reproducing the recorded per-query hit
-counts. This needs one new module for the path counts and a longer pipeline, so it is not started.
-The next experiment (a query-conditioned graph network that learns a correction to the rule ordering) would
-then be built as arms in the package.
+Bring the package up to the current system instead of adding more pilot scripts:
+
+- strict masking as the cross-fitting rule (`masked_membership(u, held)`), with the original rule kept under
+  a named constant so that version 1.0's recorded rows still reproduce;
+- the path-evidence scorer (eight path kinds for each supplied protein) as a new arm;
+- the P31 candidate selector. It is the two rules' ordering (the better of a protein's two ranks) cut at 256,
+  which a larger `POOL_PER_RULE` does not reproduce;
+- acceptance: the recorded per-query hit counts of the strict rerun, P27a and P31 reproduce exactly, and
+  per-candidate scores agree with those saved for P31.
+
+Strict cross-fitting needs rows for 15 held-out sets, so the row cache has to be keyed by held-out set and
+kept small. The next experiment (a query-conditioned graph network that learns a correction to the rule
+ordering) would then be built as arms in the package.
+
+## 6. A second review, and what was merged from it
+
+An OpenAI assistant reviewed the same package independently and produced its own `Results.html` and an
+eight-page `Design.pdf`. Its text is stored unedited in the project repository
+(`refactor_alignment/review_sources/`). Both reviews found the masking difference and recommend the same
+order of work.
+
+| From the second review | Status |
+| --- | --- |
+| The 125 reserved pathways form 94 overlap groups; Design §6 says "125 groups" | Checked: 436 / 93 / 94 groups for 746 / 134 / 125 pathways |
+| A probe leaves 5,922 held-fold membership records visible to a query | Checked: that is the first training query. Over all 746 the figure runs from 2,342 to 6,582, median 4,115 |
+| 48.85% and 46.14% are different evaluations, not a decline | Added under the headline figures |
+| "Historical scope" sentence on the P24, P25 and P26 register entries | Added, and added to the project register |
+| P31's 1,880 is a net reduction, not a count of lost members | Added, with the identity-level audit |
+| A longer list is not a list-size setting | Added to section 6 of the page and to section 5 above |
+| New title, summary and headline figures (46.14%) | Not taken. The page leads with what the package reproduces until the port is done |
+| New sections placed after the register; P32 design table in the results page | Not taken. The design belongs in the design document |
+| Its change to the comparison function, two new JSON files, README edits | Not seen; only the two documents were supplied |
+
+Its `Design.pdf` keeps pages 1 to 5 and adds a three-page addendum. That addendum is suitable to adopt after
+three edits: the primary comparison of the next experiment is the complete procedure (network used for both
+selection and ordering), as agreed on 22 November; "checks not completed" should give way to the full rerun
+in section 1 above; and 5,922 should be stated as one query's value with the range. `Design.pdf` in this zip
+is still the original.
