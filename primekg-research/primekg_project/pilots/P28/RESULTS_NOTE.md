@@ -219,3 +219,35 @@ The estimate orders records usefully and loses accuracy as more records are remo
 (`decision.json`, `contrasts.csv`, `subgroups.csv`, `deletions.csv.gz`, `explanations.csv.gz`, `selected.csv`,
 `frozen_system.pt`, `frozen_scores.npz`, `freeze.json`, `selftest.json`, `run_checks.json`,
 `independent_recheck.json`), `figures/fig1_evidence_deletion.{png,svg}`.
+
+## Corrections after review
+
+Added 22 November 2026 after an external review of this note (`../P29/P28_REVIEW.md`, written with OpenAI Codex
+assistance). The text above is left as first written. No number changes.
+
+1. **The statement about database errors is withdrawn.** I wrote that a prediction one record can undo "is a
+   prediction that one database error can create or remove", and called the result a measure of fragility.
+   The experiment removed records chosen because they carry the most path weight. That measures sensitivity
+   to **targeted** removal. It does not estimate what a random or typical database error would do, and a
+   record that is correct and informative ought to matter. The supported statement is: these
+   evidence-promoted predictions often depend strongly on a small number of high-weight records.
+2. **"2,211 predictions" are prediction instances, not 2,211 proteins.** They are pathway-and-seed pairs:
+   745 pathways in 436 overlap groups, 1,547 distinct pathway-and-protein pairs, 1,115 distinct proteins. The
+   same protein is selected for all three seeds in 166 of the 745 pathways. The analysis already averages
+   seeds within a pathway and resamples overlap groups, so the intervals do not treat the rows as
+   independent.
+3. **The units are not recall.** The +1.07 is a difference in the fall of a candidate's lead, in units of
+   the spread of the query's scores. It is not 1.07 percentage points of Recall@20. P28 measured dependence
+   and did not change predictive accuracy. Because every score is recomputed, the fall includes movement of
+   competitors and of the cutoff, not only of the candidate.
+4. **Necessity is conditional on this test.** Removing a set of three records changed the ranking. That does
+   not show that each of the three is needed on its own, or that the set is a complete explanation.
+5. **The off-path control is not "does nothing".** Few proteins leave the top 20, but the mean lead rises
+   (by 0.04, 0.11 and 0.18 units at the three budgets), and only 1,155, 847 and 666 predictions have that
+   control. Population averages of conditions with different coverage should not be set side by side as if
+   every prediction had every condition.
+6. **The trained-sensitivity method was aimed at the added scorer.** Its slight disadvantage under full
+   rescoring is not evidence against learned explanation methods in general.
+7. **A limit of the checks, stated more plainly.** Zero-deletion rescoring reproduces the saved scores, and
+   changed-graph evidence was checked against path-by-path listing. The rule scores and the network's
+   representations after a deletion were not checked by a second implementation.
