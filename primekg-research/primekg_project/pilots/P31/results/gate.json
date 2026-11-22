@@ -1,0 +1,9 @@
+{
+  "original_list_hit_counts_checked": 312,
+  "mismatches_against_committed_p27a": 0,
+  "wide_lists_checked": 52,
+  "wide_lists_equal_to_p30": 52,
+  "network_checkpoints_loaded": 45,
+  "seconds": 26,
+  "passed": true
+}
