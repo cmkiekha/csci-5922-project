@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 21 November 2026, after P28.** This page states only what stands now. It
+**Last updated 22 November 2026, after P29 stage 1.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -57,6 +57,8 @@ still use the permitted pathway records.
 | Idea | Result | Experiment |
 | --- | --- | --- |
 | Evidence added to candidates' nodes before the last two graph layers, instead of at the end | −0.08 [−0.20, +0.05] | P27b |
+| A graph network over each candidate's evidence with every record as a node, added to the best system (reduced training budget) | +0.14 [−0.03, +0.31] | P29 stage 1 |
+| A same-sized summary model given concentration statistics of the same evidence (reduced training budget) | +0.15 [0.00, 0.32] hard; −0.12 [−0.29, +0.05] clean | P29 stage 1 |
 | Jointly training network and evidence scorer, against the frozen system | −0.28 [−0.49, −0.09] | P27b |
 | A learned gate on the network's messages | −0.07 [−0.20, +0.05] | P20 |
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
@@ -84,8 +86,13 @@ still use the permitted pathway records.
 
 ## Next
 
-1. **P29: an explicit-record graph architecture.** Compare a GNN that shares fact and intermediate-entity nodes across supporting paths with the same GNN on separate path copies, a capacity-matched summary model, exchanged evidence, and frozen P27a. See [the declared plan](primekg_project/pilots/P29/EXPERIMENT_PLAN.md) and [plain-language review](primekg_project/pilots/P29/P28_REVIEW.md).
-2. P29 code and artificial software checks are provided. **No PrimeKG P29 performance result has been measured.** The original strict caches and P28 frozen checkpoint are required for the real-query feasibility gate and fits. Reserved pathways remain closed.
-3. Settle interval calibration and select the final predictive system before freezing the single reserved-pathway confirmation. Prediction and explanation remain separate declared claims. P28's targeted deletion sensitivity is not a database-error rate.
-4. A future sufficiency check must preserve complete paths and explicitly handle competitor scores and renormalization.
-
+1. **Decide what P29 stage 1 means for the architecture work.** At a quarter of the declared training the
+   shared-record network showed no demonstrated gain and did not beat a same-sized summary model
+   (`primekg_project/pilots/P29/STAGE1_RESULTS.md`). The declared budget needs about two days of an 8-core
+   machine. Three attempts to get more from the same path evidence (P27b, the summary model, the
+   shared-record network) have stayed within about 0.15 points of the P27a scorer.
+2. Settle the interval's calibration, fix how many further development experiments precede confirmation,
+   then freeze the protocol for the single reserved-pathway confirmation. Prediction and explanation remain
+   separate declared claims. P28's targeted-deletion sensitivity is not a database-error rate.
+3. Not yet justified: a sufficiency test that keeps whole paths; a learned candidate retriever (only 63% of
+   hidden members reach the candidate list).

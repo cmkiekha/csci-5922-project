@@ -25,7 +25,10 @@ scorer only sees totals of path weight. P29 trains a small graph neural network 
 in which every record is an object of its own, so that the network can see which paths share which records.
 The question is whether that improves pathway completion.
 
-**Where P29 stands.** <!-- STATUS -->
+**Where P29 stands.** The first stage has been run on the real data. The shared-record network gained
++0.14 points of Recall@20 over our best system [−0.03, +0.31], which is not a demonstrated gain, and a plain
+summary model of the same size did equally well. Training was a quarter of what the plan declared, so this is
+not the last word. Details: `STAGE1_RESULTS.md`.
 
 ## 2. What P28 tells us
 
@@ -106,8 +109,8 @@ show that merging the nodes adds nothing beyond that number.
 
 **Limits built into the design.** The network sees at most four complete paths for each supplied protein and
 path type: the two heaviest and two more chosen by a fixed rule that does not look at answers. On real
-queries that is a median of 56 paths per candidate out of a median of 424, and they carry 91% of the total
-path weight **(checked)**. Each candidate has its own graph, so the network cannot compare candidates.
+queries that is an average of 66 paths per candidate out of 1,102, and they carry 85% of the total path
+weight **(checked over all 11,936 prepared queries; a 20-query sample had given 91%)**. Each candidate has its own graph, so the network cannot compare candidates.
 
 ## 5. What has been run, and what has not
 
@@ -117,8 +120,8 @@ path weight **(checked)**. Each candidate has its own graph, so the network cann
 | Real-data adapter | Convert the study's prepared questions and saved model outputs into the form the new network needs. | Run here on the real files. The rebuilt reference matches P27a's committed hit counts on every exported query **(checked)** |
 | Twenty-query timing check | Measure the cost on real questions before committing to the full run. | Run here: 0.32 s per query per training step |
 | Amendment | Adjust the plan to what this machine can run, before any accuracy is seen. | `AMENDMENT_1.md`, committed before any fit |
-| Stage 1 fits | Primary comparison and the summary control, five folds, three seeds. | <!-- STAGE1 --> |
-| Stage 2 fits | The two structure controls. | Not run. Needed only to attribute a gain to shared structure. |
+| Stage 1 fits | Primary comparison and the summary control, five folds, three seeds. | Run. Shared-record network minus best system: +0.14 [−0.03, +0.31]. Screen not passed at the reduced budget (`STAGE1_RESULTS.md`) |
+| Stage 2 fits | The two structure controls. | Not run. Needed only to attribute a gain to shared structure, and stage 1 showed no gain to attribute. |
 | Reserved-pathway confirmation | The final examination on 125 untouched pathways. | Deliberately not done. |
 
 The external review could not run the real-data steps because the prepared files exist only in the workspace
@@ -157,7 +160,7 @@ and uncertainty is computed by resampling groups of overlapping pathways.
 
 | Direction | What changes | Status |
 | --- | --- | --- |
-| P29, explicit-record network | How evidence is represented and processed. | Being run (section 5). |
+| P29, explicit-record network | How evidence is represented and processed. | Stage 1 run: no demonstrated gain (section 5). |
 | Flock | Learns from sequences of random walks on the graph instead of message passing. A published model (Kim et al., ICLR 2026) with released code. | Not implemented here. P29's separate-copies control is **not** Flock. Adapting it is a project of its own. |
 | JEPA-style training | A training objective: predict the representation of a hidden part of the graph from the visible part (Graph-JEPA, Skenderi et al.). | Proposed as a separate experiment on a fixed encoder, so that a change of objective is not confused with a change of architecture. |
 
@@ -179,8 +182,13 @@ imply that the model should learn to ignore influential records.
    those pathways. I would fix, now, how many more development experiments precede the reserved-pathway
    confirmation, and settle the interval's calibration first, which is still open from P26.
 5. **Order of the other directions.** I agree that Flock and a JEPA objective need not wait for P29 to
-   succeed. I would not start either before P29's stage 1 is read, because its result changes what a useful
-   comparator is.
+   succeed. I would not start either before deciding what P29's stage 1 means (item 6).
+6. **After stage 1.** Three different attempts to get more from the same path evidence (P27b, the summary
+   model, the shared-record network) have each stayed within about 0.15 points of the simple P27a scorer. I
+   read that as a sign that rescoring a fixed candidate list with these path counts is close to exhausted.
+   Only 63% of hidden members are on the candidate lists at all, which caps any rescoring method at 57.5%.
+   The larger unexplored quantity is which proteins reach the list, and a learned retriever would be an
+   architectural question in its own right.
 
 ## 9. What was changed relative to the originals
 

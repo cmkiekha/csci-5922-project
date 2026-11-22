@@ -1,0 +1,34 @@
+{
+  "stage": 1,
+  "primary_passed": false,
+  "clean_safeguard_passed": true,
+  "verdict": "screen not passed at the stage-1 budget; no claim of equivalence and no claim that more training could not help",
+  "confirmation": false,
+  "mean_training_loss_by_pass": {
+    "shared": {
+      "pass_1": 0.24227,
+      "pass_2": 0.23329,
+      "pass_3": 0.2307,
+      "pass_4": 0.22862,
+      "pass_5": 0.22683,
+      "pass_6": 0.22533,
+      "pass_7": 0.22386,
+      "pass_8": 0.22246
+    },
+    "summary": {
+      "pass_1": 0.24141,
+      "pass_2": 0.23031,
+      "pass_3": 0.22743,
+      "pass_4": 0.22519,
+      "pass_5": 0.22352,
+      "pass_6": 0.22219,
+      "pass_7": 0.22084,
+      "pass_8": 0.21954
+    }
+  },
+  "fit_seconds_by_arm": {
+    "shared": 963.0,
+    "summary": 13.0
+  },
+  "note": "Development evidence on 746 training pathways with held-out folds. Reduced training budget (amendment 1). Reserved pathways not read."
+}

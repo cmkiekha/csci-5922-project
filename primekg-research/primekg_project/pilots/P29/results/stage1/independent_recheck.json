@@ -1,0 +1,105 @@
+{
+  "stage": 1,
+  "hit_counts_recomputed": 53712,
+  "hit_mismatches": 0,
+  "baseline_rows_against_committed_p27a": {
+    "rows": 17904,
+    "expected": 17904,
+    "mismatches": 0
+  },
+  "contrasts": {
+    "hard: shared minus baseline": {
+      "recheck": [
+        0.141,
+        -0.022,
+        0.31
+      ],
+      "analysis": [
+        0.141,
+        -0.025,
+        0.312
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "hard: summary minus baseline": {
+      "recheck": [
+        0.152,
+        0.003,
+        0.313
+      ],
+      "analysis": [
+        0.152,
+        0.001,
+        0.316
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "hard: shared minus summary": {
+      "recheck": [
+        -0.011,
+        -0.154,
+        0.13
+      ],
+      "analysis": [
+        -0.011,
+        -0.154,
+        0.133
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: shared minus baseline": {
+      "recheck": [
+        0.021,
+        -0.135,
+        0.179
+      ],
+      "analysis": [
+        0.021,
+        -0.136,
+        0.174
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: summary minus baseline": {
+      "recheck": [
+        -0.118,
+        -0.286,
+        0.043
+      ],
+      "analysis": [
+        -0.118,
+        -0.29,
+        0.045
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "clean: shared minus summary": {
+      "recheck": [
+        0.14,
+        0.011,
+        0.276
+      ],
+      "analysis": [
+        0.14,
+        0.012,
+        0.278
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    }
+  },
+  "recall_by_arm_matches": true,
+  "decision": {
+    "primary_passed_recheck": false,
+    "clean_safeguard_passed_recheck": true,
+    "primary_passed_analysis": false,
+    "clean_safeguard_passed_analysis": true,
+    "same": true
+  },
+  "passed": true
+}
