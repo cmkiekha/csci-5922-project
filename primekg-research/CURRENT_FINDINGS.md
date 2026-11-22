@@ -37,7 +37,7 @@ membership record of the held-out pathways deleted first. The 125 reserved pathw
 | A promoted prediction depends on the records on its heaviest paths: deleting three of them lowers its lead far more than deleting three matched records | +1.07 [1.02, 1.13] units of the query's score spread; 94% leave the top 20 against 14% | P28 | `P28/results/contrasts.csv` |
 | One record is usually enough to undo a promoted prediction | 82% leave the top 20 against 13% for a matched record | P28 | `P28/results/contrasts.csv` |
 | Path weight alone picks those records as well as the trained scorer does | −0.04 [−0.07, −0.01], trained minus weight-only | P28 | `P28/results/contrasts.csv` |
-| Considering 256 candidates instead of about 115 adds about half a point, with nothing retrained, on hard and on clean input | +0.46 [0.24, 0.71] hard; +0.57 [0.26, 0.94] clean. Hidden members on the list: 72.9% against 63.4% | P31 | `P31/results/contrasts.csv` |
+| Considering 256 candidates instead of about 115 adds about half a point, with nothing retrained, on hard and on clean input | +0.46 [0.24, 0.71] hard; +0.57 [0.26, 0.94] clean. Hidden members on the list: 72.92% against 63.35% | P31 | `P31/results/contrasts.csv` |
 | On the one clue draw where it can be checked, most of that gain comes from the additional candidates; the rebuilt graph around them reorders individual proteins with no detectable net effect | +0.70 [0.41, 1.02] from more candidates competing under identical scores; +0.08 [−0.18, +0.34] from changed context | P31 diagnostic | `P31/results/diagnostic.json` |
 
 **The best system so far** is a frozen fine-tuned MOTIF, the two rules, and path evidence added at the end by
