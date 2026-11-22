@@ -1,0 +1,262 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,top=1.8cm,bottom=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[colorlinks=true,urlcolor=brand,linkcolor=black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\definecolor{brand}{HTML}{2A78D6}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{rule}{HTML}{C3C2B7}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt,leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{8pt}
+\setlength{\intextsep}{7pt}
+\pagestyle{plain}
+\input{numbers.tex}
+
+\begin{document}
+
+{\LARGE\bfseries Can traceable evidence help a graph neural network\\[2pt] complete biological pathways?}
+
+\vspace{4pt}
+{\large Findings brief: PrimeKG pathway completion}\hfill 21 November 2026
+
+Carol Kiekhaefer, CSCI 5922 Neural Networks and Deep Learning, University of Colorado Boulder
+
+\vspace{2pt}
+\fcolorbox{rule}{brand!6}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Status of the evidence.} Every result in this brief is development evidence from 746 training pathways.
+Each pathway was scored only by models trained without it and without the pathways that overlap it heavily. The
+125 reserved pathways have not been scored and stay closed for one planned confirmation.}}
+
+\section*{In plain language}
+
+\textbf{The experiment.} A biological pathway is a recorded set of proteins that act together in a cell
+process. Pathway databases are incomplete, and the information a researcher starts from is sometimes wrong. We
+test that situation directly. A model receives five proteins said to belong to one pathway. Four do; the fifth
+is a deliberate impostor. From a list of about 115 candidate proteins, the model must rank the pathway's other
+recorded members as high as it can. The score, Recall@20, is the share of those hidden members that appear in
+its top 20.
+
+\textbf{The objective.} A graph neural network learns to rank candidates from the pattern of connections
+around them, but it does not show its reasons. The same graph also holds relationships a person can trace by
+hand: this candidate binds two of the five proteins and shares a molecular function with a third. We ask
+whether supplying such traceable evidence improves the network's ranking, and whether the improvement depends
+on the evidence being correct.
+
+\textbf{What we found.}
+\begin{enumerate}
+\item A graph network pretrained on other knowledge graphs and fine-tuned for this task adds about six points
+      to learned rules: \gainNetworkOverRules.
+\item Path evidence adds about one more point: \gainEvidence. A model of the same size, trained with each candidate given
+      another candidate's evidence, gains nothing: \gainScrambled. The gain is not an effect of the added parameters.
+\item Feeding the evidence into the network's own computation, instead of adding it to the finished scores,
+      did not help: \insideMinusLate. The simpler design is carried forward.
+\end{enumerate}
+
+\textbf{What we infer.} Explicit path evidence carries information that the fine-tuned network does not
+already use. The information is specific to each candidate, and a simple way of adding it is enough. The gain
+is modest: it closes about \headroomShare\% of the gap between the system without it and the best result the
+candidate lists allow.
+
+\section{The test}
+
+
+The graph is PrimeKG~[1]. We use three kinds of record, all treated as undirected: protein--protein
+interactions (10,849 proteins, about 172,000 interacting pairs), Gene Ontology molecular-function annotations,
+and pathway memberships. The 1,005 pathways are split into 746 for training, 134 for development and 125
+reserved; pathways that overlap heavily stay in the same split. \Cref{fig:task} shows the system. A candidate
+that is not recorded as a member may still be a true member. Recall@20 counts recorded members only, so a
+correct but unrecorded prediction earns no credit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Latex[length=4.5pt]},
+  box/.style={draw=rule, line width=0.7pt, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=0.95cm},
+  part/.style={box, fill=brand!10, draw=brand!45},
+  flow/.style={->, line width=0.7pt, draw=ink2}]
+\node[box, text width=2.35cm] (clues) {\textbf{Five clues}\\four genuine members, one impostor};
+\node[box, text width=2.45cm, right=0.6cm of clues] (list) {\textbf{Candidate list}\\about 115 proteins from two retrieval rules};
+\node[part, text width=3.25cm, right=0.85cm of list] (gnn) {\textbf{Graph network}\\MOTIF, last two layers fine-tuned};
+\node[part, text width=3.25cm, above=0.14cm of gnn] (rules) {\textbf{Rules}\\pathway vote and network walk};
+\node[part, text width=3.25cm, below=0.14cm of gnn] (ev) {\textbf{Path evidence}\\8 path types $\times$ 5 clues\\for each candidate};
+\node[box, text width=2.1cm, right=0.75cm of gnn] (comb) {\textbf{Small scorer}\\trained on held-out scores};
+\node[box, text width=1.75cm, right=0.55cm of comb] (top) {\textbf{Top 20}\\scored by Recall@20};
+\draw[flow] (clues) -- (list);
+\draw[flow] (list.east) -- ++(0.3,0) |- (rules.west);
+\draw[flow] (list) -- (gnn);
+\draw[flow] (list.east) -- ++(0.3,0) |- (ev.west);
+\draw[flow] (rules.east) -- ++(0.3,0) |- ([yshift=5pt]comb.west);
+\draw[flow] (gnn) -- (comb);
+\draw[flow] (ev.east) -- ++(0.3,0) |- ([yshift=-5pt]comb.west);
+\draw[flow] (comb) -- (top);
+\node[draw=rule, dashed, line width=0.6pt, rounded corners=2pt, align=center, inner sep=4pt, text width=15.6cm, below=0.2cm of ev.south -| gnn.south, xshift=-0.35cm, text=ink2]
+  {Before anything is computed for a query, every membership record of the pathways held out from training, and of
+   the query's own overlap group, is deleted from the graph. Proteins, interactions and function annotations stay.};
+\end{tikzpicture}
+\caption{The task and the system. Three sources score each candidate and a small scorer combines them.}
+\label{fig:task}
+\end{figure}
+
+\textbf{How to read the numbers.} Recall@20 is in percent. Differences are in percentage points and are
+paired: both systems rank the same candidate lists for the same queries. Each pathway is queried with four
+random draws of clues, and every model is trained with three random seeds. Brackets give 95\% intervals from
+bootstrap resampling of the 436 groups of overlapping pathways, so near-duplicate pathways count once. Results
+are for the hard input (with the impostor) unless stated; the clean input has five genuine clues.
+
+\section{What each part adds}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/what_each_part_adds.pdf}
+\caption{Recall@20 as parts are added, hard input. White text gives the gain over the row above.}
+\label{fig:parts}
+\end{figure}
+
+\Cref{fig:parts} builds the system one part at a time. Two rules combined by a small learned model reach
+\recallRules\%. MOTIF~[3], a published pretrained graph network with its last two layers fine-tuned, reaches
+\recallNetwork\% without the rules. Network and rules together reach \recallBaseline\%, and path evidence
+raises this to \recallEvidence\%. No reordering of these candidate lists could exceed \ceiling\%, because only
+\coverage\% of hidden members are on the lists at all. MOTIF's advantage over its predecessor ULTRA~[2], each combined with the rules, is
+\gainMotifOverUltra: the choice of pretrained network is a small lever.
+
+\section{The evidence has to be the right evidence}
+
+For each candidate and each clue we count the paths that join them, by type: a direct interaction, a shared
+interaction partner, a shared molecular function, a shared pathway, and four two-step mixtures. Paths through
+highly connected nodes count for less. A small network (457 parameters) reads a candidate's five rows of
+counts, one per clue, and pools them without regard to their order. Counting typed paths~[4] and pooling an
+unordered set~[5] are established methods. What we test is their use for this task against matched controls (\cref{fig:evidence}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/evidence.pdf}
+\caption{Gain from path evidence over graph network + rules, hard input. Dots are estimates; lines are 95\% intervals.}
+\label{fig:evidence}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{The evidence helps.} The full model gains \gainEvidence{} on hard input and
+      \gainEvidenceClean{} on clean input.
+\item \textbf{The gain needs each candidate's own evidence.} When candidates of similar connectivity exchange
+      evidence, a model of the same size gains nothing.
+\item \textbf{The pattern across clues matters a little.} Keeping a candidate's evidence apart by clue beats
+      summing it over the five clues by \gainByClueOverSummed.
+\item \textbf{Most of the gain is molecular, and pathway paths still contribute.} Molecular paths alone give
+      \gainMolecular; pathway-membership paths alone give \gainPathway. Yet all eight types beat the molecular
+      types alone by \gainFullOverMolecular, so the full set is kept. ``Molecular only'' describes the added
+      evidence: the network and rules beneath it still use the permitted pathway records.
+\item \textbf{The kind of path matters.} Eight separate types beat one merged number by \gainFullOverUntyped.
+\end{itemize}
+
+\section{An architectural test, with a negative result}
+
+We then tested the architectural idea directly. In the \emph{inside} design, a candidate's pooled evidence is
+added to its node as a standing input to the network's two trainable layers, so it can also reach nodes one
+connection away. In the \emph{late} design the same evidence only adjusts the final score. Both designs train
+the network in the same way, so they differ only in where the evidence enters.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/inside_or_late.pdf}
+\caption{Evidence inside the network against evidence added at the end, hard input. The frozen system is the
+one in \cref{fig:parts}.}
+\label{fig:inside}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Inside is no better than late:} \insideMinusLate{} on hard input and \insideMinusLateClean{} on
+      clean input. The interval excludes an advantage of a quarter of a point.
+\item \textbf{The evidence is used in both designs.} It adds \lateMinusNoneEst{} when late and
+      \insideMinusNoneEst{} when inside, and the inside design with exchanged evidence gains nothing.
+\item \textbf{Training everything together trails the frozen system:} \jointLateMinusFrozen{} for the late
+      design and \jointInsideMinusFrozen{} for the inside design. The two kinds of system differ in several
+      ways, so the cause is not isolated.
+\end{itemize}
+
+The supported conclusion is narrow: this way of introducing evidence into the last two graph layers did not
+improve ranking over adding it at the end. Other integration designs were not tested.
+
+\begin{table}[H]
+\centering\small
+\caption{Declared comparisons, hard input, 746 training pathways. Differences in percentage points with 95\% intervals.}
+\label{tab:results}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Question & Comparison & Difference & Experiment \\
+\midrule
+What does the graph network add? & network + rules vs.\ rules & \gainNetworkOverRules & P26 \\
+Do the rules add to the network? & network + rules vs.\ network & \gainRulesOverNetwork & P26 \\
+Does the choice of network matter? & MOTIF vs.\ ULTRA, each with rules & \gainMotifOverUltra & P26 \\
+Does path evidence add? & with vs.\ without path evidence & \gainEvidence & P27a \\
+Is it the evidence or the parameters? & exchanged evidence vs.\ none & \gainScrambled & P27a \\
+Does the pattern across clues matter? & kept apart by clue vs.\ summed & \gainByClueOverSummed & P27a \\
+Does the kind of path matter? & eight types vs.\ one merged number & \gainFullOverUntyped & P27a add. \\
+Do pathway paths add to molecular ones? & eight types vs.\ molecular types & \gainFullOverMolecular & P27a add. \\
+Is evidence better inside the network? & inside vs.\ late, same training & \insideMinusLate & P27b \\
+Is joint training better than frozen? & joint, late vs.\ frozen system & \jointLateMinusFrozen & P27b \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What is not established}
+
+\begin{itemize}
+\item \textbf{Nothing is confirmed on untouched data.} The agreement between the two evidence experiments is
+      consistency across two modelling arrangements. They share pathways, graph, folds and clue draws, so
+      they are not independent replications.
+\item \textbf{A recorded connection is not a mechanism.} A path is a set of database records that a person can
+      check. It does not show that the proteins act together in a cell.
+\item \textbf{Whether a given prediction depends on the particular paths that could be cited for it.} This is
+      the next experiment.
+\item \textbf{Why joint training falls short of the frozen system,} and whether another way of integrating
+      evidence into the network would do better.
+\item \textbf{Statistical limits.} Intervals are not adjusted for the number of comparisons. In simulation the
+      decision rule gave false positives at 2.0\% to 3.8\% against a nominal 2.5\%. All computation ran on CPU.
+\end{itemize}
+
+\section{Next}
+
+\begin{enumerate}
+\item \textbf{Evidence-deletion test.} For proteins that the path evidence promotes into the top 20, delete
+      the graph records behind the paths the model relies on most, and measure how far the prediction falls,
+      against deleting the same number of matched records. The plan and its decision rule are written before
+      any measurement.
+\item \textbf{Confirmation.} Settle the calibration of the interval, freeze the protocol, and score the 125
+      reserved pathways once.
+\end{enumerate}
+
+\section*{Where the record is}
+
+Private repository \texttt{cmkiekha/csci-5922-project}, folder \texttt{primekg-research/}. The page
+\texttt{CURRENT\_FINDINGS.md} is rewritten after every experiment. Each experiment folder holds its plan
+(committed before the run), code, result tables and an independent recheck. Every number in this brief is
+derived from eight small result tables by \texttt{mentor\_brief/brief\_numbers.py}, which needs only Python
+with pandas.
+
+\section*{References}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=0pt]
+\item Chandak P, Huang K, Zitnik M. Building a knowledge graph to enable precision medicine. \emph{Scientific Data} 10, 67 (2023).
+\item Galkin M, Yuan X, Mostafa H, Tang J, Zhu Z. Towards foundation models for knowledge graph reasoning. \emph{ICLR} (2024).
+\item Huang X, Barcel\'o P, Bronstein MM, Ceylan \.I\.I, Galkin M, Reutter JL, Romero Orth M. How expressive are knowledge graph foundation models? \emph{ICML} (2025).
+\item Himmelstein DS, et al. Systematic integration of biomedical knowledge prioritizes drugs for repurposing. \emph{eLife} 6, e26726 (2017).
+\item Zaheer M, Kottur S, Ravanbakhsh S, P\'oczos B, Salakhutdinov R, Smola A. Deep sets. \emph{NeurIPS} (2017).
+\end{enumerate}}
+
+\end{document}
