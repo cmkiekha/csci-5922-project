@@ -64,6 +64,7 @@ class PrimeKG:
         self.mem_train = self.member[self.train].astype(np.float32)
         self.tie = np.random.default_rng(85511).random(len(self.cand))  # fixed tie-break for every ranking
         self.folds = self._folds()
+        self.train_fold = np.array([self.folds[int(u)] for u in self.train])
 
     def _folds(self):
         """Training pathway -> fold, assigning whole overlap groups by a fixed hash."""
@@ -71,9 +72,13 @@ class PrimeKG:
         fold_of_group = {int(g): i % C.FOLDS for i, g in enumerate(order)}
         return {int(u): fold_of_group[int(self.groups[u])] for u in self.train}
 
-    def masked_membership(self, u):
-        """Training memberships with the query's whole overlap group removed (no near-copy shortcut)."""
+    def masked_membership(self, u, held=()):
+        """Training memberships with the query's whole overlap group removed (no near-copy shortcut).
+
+        Under the strict rule every pathway in a held-out fold is removed as well."""
         allowed = self.groups[self.train] != self.groups[u]
+        if C.STRICT and held:
+            allowed &= ~np.isin(self.train_fold, held)
         m = self.mem_train.multiply(allowed[:, None]).tocsr()
         m.eliminate_zeros()
         return m

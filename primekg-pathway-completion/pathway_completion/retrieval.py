@@ -49,4 +49,13 @@ def retrieve(kg, clues, m, evidence="full"):
     rw = rv.copy()
     rv[by_vote], rw[by_walk] = np.arange(len(by_vote)), np.arange(len(by_walk))
     rrf = 1 / (C.RRF_K + rv) + 1 / (C.RRF_K + rw)
-    return dict(pool=pool, vote=vote, walk=walk, rrf=rrf)
+    return dict(pool=pool, vote=vote, walk=walk, rrf=rrf, best=np.minimum(rv, rw), by_vote=rv)
+
+
+def wide_pool(kg, r, excluded):
+    """The WIDE_LIST eligible proteins ranked best by either rule, ties by vote rank.
+
+    This is the ordering behind the union list, cut at a fixed length; a larger POOL_PER_RULE does not give it."""
+    eligible = np.setdiff1d(np.arange(len(kg.cand)), excluded)
+    key = r["best"][eligible].astype(np.int64) * (2 * len(kg.cand)) + r["by_vote"][eligible]
+    return np.sort(eligible[np.argsort(key, kind="stable")][:C.WIDE_LIST])

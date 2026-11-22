@@ -1,4 +1,4 @@
-"""python -m pathway_completion {prepare,fit,score,evaluate,all,demo}"""
+"""python -m pathway_completion {all,prepare,fit,crossfit,extend,score,evaluate,demo}"""
 import argparse
 
 import numpy as np
@@ -34,13 +34,14 @@ def demo(pathway=None, draw=C.DEV_DRAWS[0], seed=C.SEEDS[0]):
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m pathway_completion", description=pipeline.__doc__)
-    parser.add_argument("command", choices=["prepare", "fit", "score", "evaluate", "all", "demo"])
+    parser.add_argument("command", choices=["all", "prepare", "fit", "crossfit", "extend", "score", "evaluate", "demo"])
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--pathway", type=int, help="PrimeKG index of a development pathway (demo)")
     args = parser.parse_args()
     if args.command == "demo":
         return demo(args.pathway)
-    for step in ("prepare", "fit", "score", "evaluate") if args.command == "all" else (args.command,):
+    steps = ("crossfit", "extend", "evaluate") if C.STRICT else ("prepare", "fit", "crossfit", "score", "evaluate")
+    for step in steps if args.command == "all" else (args.command,):
         pipeline.log("step", step)
         getattr(pipeline, step)(args.workers)
 

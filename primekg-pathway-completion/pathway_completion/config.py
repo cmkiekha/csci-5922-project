@@ -20,6 +20,10 @@ PATHWAY_SIZE = (10, 100)      # eligible pathways have 10 to 100 recorded member
 OVERLAP = 0.5                 # Jaccard overlap that joins two pathways into one group
 SPLIT_SEEDS = (19, 23)        # train 70% / development 15% / reserved 15%, by overlap group
 FOLDS = 5                     # cross-fitting folds over training overlap groups
+# Cross-fitting rule. True: every membership record of the held-out fold(s) is deleted before retrieval,
+# query graphs and training, so a held-out pathway is invisible as well as unasked (all results after
+# version 1.0). False: only the query's overlap group is masked, which replays version 1.0.
+STRICT = True
 
 # Queries: five supplied proteins, one of them replaced by a degree- and annotation-matched non-member
 N_CLUES = 5
@@ -31,6 +35,7 @@ DEV_CONDITIONS = ("hard", "clean", "no_ppi", "no_functions")
 POOL_PER_RULE = 64            # candidate list: top 64 by vote union top 64 by walk
 WALK_RESTART, WALK_STEPS = 0.5, 20
 RRF_K = 61
+WIDE_LIST = 256               # the two rules' ordering cut at a fixed length (strict rule only)
 
 # Backbone fine-tuning (last two message-passing layers and the scoring head)
 FROZEN_LAYERS = 4
@@ -40,6 +45,10 @@ LR, WEIGHT_DECAY, CLIP = 1e-4, 1e-4, 1.0
 # Score combiner
 COMBINER = dict(hidden=16, lr=0.003, epochs=15, batch=64)
 LINEAR_LR = 0.01
+
+# Path evidence: degree-weighted counts of eight kinds of short path, read by a small scorer
+PATH_DAMPING = 0.5
+EVIDENCE = dict(width=8, hidden=16, lr=0.003, epochs=15, batch=64)
 
 TOP_K = 20
 BOOTSTRAP = dict(resamples=5000, seed=20261119)

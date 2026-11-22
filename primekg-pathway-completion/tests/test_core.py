@@ -7,7 +7,7 @@ import pytest
 import torch
 from torch_geometric.data import Data
 
-from pathway_completion import backbone as B, config as C, data, fusion, pipeline
+from pathway_completion import backbone as B, config as C, data, evidence, fusion, pipeline, retrieval
 
 
 def test_comparison_requires_all_archived_rows_once(tmp_path, monkeypatch):
@@ -53,6 +53,34 @@ def test_group_mask_removes_the_whole_overlap_group(kg):
     m = kg.masked_membership(u)
     same = kg.groups[kg.train] == kg.groups[u]
     assert same.sum() > 1 and m[same].nnz == 0 and m[~same].nnz == kg.mem_train[~same].nnz
+
+
+def test_strict_mask_also_removes_held_out_folds(kg):
+    u = int(sorted(kg.train)[0])
+    held = ((kg.folds[u] + 1) % C.FOLDS,)
+    m = kg.masked_membership(u, held)
+    gone = (kg.groups[kg.train] == kg.groups[u]) | np.isin(kg.train_fold, held)
+    assert C.STRICT and m[gone].nnz == 0 and m[~gone].nnz == kg.mem_train[~gone].nnz
+
+
+def test_wide_list_is_the_rule_ordering_cut_at_a_fixed_length(kg):
+    u = int(sorted(kg.train)[0])
+    q = data.make_query(kg, u, C.TRAIN_DRAWS[0])
+    r = retrieval.retrieve(kg, q.clues, kg.masked_membership(u))
+    wide = retrieval.wide_pool(kg, r, q.excluded)
+    assert len(wide) == C.WIDE_LIST and not set(wide) & set(q.excluded)
+    assert set(np.setdiff1d(r["pool"], q.excluded)) <= set(wide)
+
+
+def test_path_evidence_uses_only_the_membership_it_is_given(kg):
+    u = int(sorted(kg.train)[0])
+    q = data.make_query(kg, u, C.TRAIN_DRAWS[0])
+    cands = np.setdiff1d(np.arange(200), q.excluded)
+    m = kg.masked_membership(u)
+    full, none = evidence.counts(kg, q.clues, cands, m), evidence.counts(kg, q.clues, cands, m * 0)
+    pathway = [evidence.KINDS.index(k) for k in ("M", "PM", "MP")]
+    assert full.shape == (len(cands), C.N_CLUES, len(evidence.KINDS)) and (full >= 0).all() and full[..., pathway].any()
+    assert not none[..., pathway].any() and np.array_equal(np.delete(full, pathway, -1), np.delete(none, pathway, -1))
 
 
 def test_hard_query_substitutes_one_non_member(kg):
