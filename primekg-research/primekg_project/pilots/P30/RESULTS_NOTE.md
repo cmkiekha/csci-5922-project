@@ -176,3 +176,24 @@ and are labelled as untested.
 `figures.py`, `results/` (`summary.csv`, `contrasts.csv`, `decision.json`, `retrieval.csv.gz`,
 `stage_c.csv.gz`, `stage_c_scores.npz`, `stage_c_checks.json`, `gate.json`, `independent_recheck.json`),
 `figures/fig1_retrieval.{png,svg}`.
+
+## Corrections after review
+
+Added 22 November 2026 after an external review (`../P31/review_sources/`). The text above is left as first
+written. No number changes.
+
+1. **One of my explanations for the trained retrievers' loss was wrong.** I wrote that a rank given as a
+   fraction of 10,843 has "little resolution at the top". Dividing by a constant keeps the ordering, and the
+   features are standardised afterwards, which largely cancels the rescaling. It may affect optimisation;
+   loss of resolution is not demonstrated. Likewise a small network *can* represent "the better of two
+   ranks". What the result shows is that this training recipe did not learn it reliably.
+2. **The small retrievers' failure is not a reason to require them to succeed before a graph-network
+   retriever is tried.** They had 97 or 425 weights and learned from precomputed summaries; they did not
+   learn how information travels through the graph. The condition in the plan was a matter of cost.
+3. **The +0.77 belongs to the whole wider-list procedure.** A different list also rebuilds the local graph,
+   the candidate representations and the standardised features. It is not yet shown to come only from more
+   proteins being allowed to compete. Comparing lists of equal size controls size, not composition.
+4. **Reachable is not identifiable.** That 99.6% of hidden members have a counted path does not mean they can
+   be told apart: many non-members have such paths too. Supported wording: most recorded answers have some
+   graph evidence, and the difficulty is distinguishing it from the evidence of competing proteins.
+5. **45.11% on clue draw 20 is not a fall from 45.68%.** The two summarise different sets of clue draws.
