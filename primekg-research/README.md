@@ -4,8 +4,8 @@ Can a graph neural network recover missing pathway members from a few starting
 proteins and remain useful when biological evidence is incomplete?
 
 This working folder uses a reduced real PrimeKG graph and published graph-learning
-backbones. The current reader guide summarizes completed work through P30;
-P31 is reported as running and has no results in that guide. Earlier stages and
+backbones. The current reader guide summarizes completed work through P31 and
+outlines P32 as the proposed architectural experiment. Earlier stages and
 cold-drug experiments remain in their original locations. The 125 reserved
 pathways remain unscored.
 
@@ -21,7 +21,7 @@ experiment status may predate P30.
 
 - [Student guide](STUDENT_GUIDE.html): definitions, real inference, small training exercise and controlled model development.
 - [Student presentation](docs/PrimeKG_Student_Presentation.html): download/open locally to use its tabs.
-- [Experiment register](docs/PrimeKG_Experiment_Register.html): central 40-entry experiment history; editable CSV/JSON alongside it.
+- [Experiment register](docs/PrimeKG_Experiment_Register.html): detailed experiment history; editable CSV/JSON alongside it.
 - [Research proposal](docs/PrimeKG_Research_Proposal_and_Pilots.html).
 - [GitHub handoff](GITHUB_GUIDE.html): copy into an existing repository, share large assets and invite collaborators.
 - [Results notebook](docs/PrimeKG_P21_P22_Student_Notebook.ipynb): explore saved results without training.
