@@ -611,8 +611,7 @@ def analyze() -> None:
     result = dict(
         population=dict(selected=len(sel), recorded_members=int(sel.member.sum()), with_three_cited_records=int(eligible.cited.notna().sum()),
                         with_matched_control_for_cited=int(eligible.matched_cited.notna().sum()), with_matched_control_for_weight_only=int(eligible.matched_weight.notna().sum()),
-                        with_off_path_control=int(eligible.off_cited.notna().sum()), cited_and_weight_only_sets_identical_at_k3=int((d[(d.test == "full") & (d.k == PRIMARY_K) & (d.cond == "cited")].set_index(["path", "seed"]).lead_after
-                                                                                                                                 == d[(d.test == "full") & (d.k == PRIMARY_K) & (d.cond == "weight")].set_index(["path", "seed"]).lead_after).sum())),
+                        with_off_path_control=int(eligible.off_cited.notna().sum()), cited_and_weight_only_same_result_at_k3=int((lambda t: (t.lead_after_x == t.lead_after_y).sum())(d[(d.test == "full") & (d.k == PRIMARY_K) & (d.cond == "cited")][["path", "seed", "lead_after"]].merge(d[(d.test == "full") & (d.k == PRIMARY_K) & (d.cond == "weight")][["path", "seed", "lead_after"]], on=["path", "seed"])))),
         primary=dict(contrast="drop in lead, 3 cited records minus 3 matched records on other paths, full rescoring with candidates fixed", **num(get("drop", "full", PRIMARY_K, "cited", "matched_cited")),
                      own_drop=num(get("drop", "full", PRIMARY_K, "cited")), beats_control=cited),
         weight_only=dict(**num(get("drop", "full", PRIMARY_K, "weight", "matched_weight")), own_drop=num(get("drop", "full", PRIMARY_K, "weight")), beats_control=weight),

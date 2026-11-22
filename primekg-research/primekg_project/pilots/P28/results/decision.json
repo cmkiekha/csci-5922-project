@@ -1,0 +1,79 @@
+{
+  "population": {
+    "selected": 2211,
+    "recorded_members": 599,
+    "with_three_cited_records": 2211,
+    "with_matched_control_for_cited": 2182,
+    "with_matched_control_for_weight_only": 2184,
+    "with_off_path_control": 847,
+    "cited_and_weight_only_same_result_at_k3": 357
+  },
+  "primary": {
+    "contrast": "drop in lead, 3 cited records minus 3 matched records on other paths, full rescoring with candidates fixed",
+    "estimate": 1.0674447764978818,
+    "low": 1.015896058451569,
+    "high": 1.1284914263923478,
+    "predictions": 2182,
+    "pathways": 743,
+    "own_drop": {
+      "estimate": 1.129575922749153,
+      "low": 1.0704035021861527,
+      "high": 1.2014000284360227,
+      "predictions": 2211,
+      "pathways": 745
+    },
+    "beats_control": true
+  },
+  "weight_only": {
+    "estimate": 1.1238347614694193,
+    "low": 1.0696122761987321,
+    "high": 1.1897251265168542,
+    "predictions": 2184,
+    "pathways": 741,
+    "own_drop": {
+      "estimate": 1.1714128192688127,
+      "low": 1.1074437992013033,
+      "high": 1.2490262462774384,
+      "predictions": 2211,
+      "pathways": 745
+    },
+    "beats_control": true
+  },
+  "cited_minus_weight_only": {
+    "estimate": -0.04183689651965946,
+    "low": -0.07398853227732112,
+    "high": -0.010400056610903178,
+    "predictions": 2211,
+    "pathways": 745
+  },
+  "verdict": "both methods beat their matched controls; weight-only does better than cited; either is reasonable and preferring the simpler is a practical choice",
+  "scope": "no limitation to the added scorer is triggered",
+  "evidence_only_primary": {
+    "estimate": 0.6188512512761168,
+    "low": 0.5826167630897995,
+    "high": 0.6569980066186304,
+    "predictions": 2182,
+    "pathways": 743,
+    "beats_control": true
+  },
+  "ratio_of_total_drops_evidence_only": {
+    "1": 0.413416331540482,
+    "3": 0.5948213883088961,
+    "10": 0.8439465293674027
+  },
+  "first_order_estimate_against_actual_own_score_fall": {
+    "1": {
+      "spearman": 0.7055130508681814,
+      "predictions": 2211
+    },
+    "3": {
+      "spearman": 0.636819439104366,
+      "predictions": 2211
+    },
+    "10": {
+      "spearman": 0.4915141013248674,
+      "predictions": 2202
+    }
+  },
+  "note": "Training pathways, clue draw 20, strict evidence policy. Results apply to proteins the evidence scorer promoted into the top 20. No development or reserved pathway was read."
+}

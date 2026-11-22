@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 21 November 2026, after P27b and the review of it.** This page states only what stands now. It
+**Last updated 21 November 2026, after P28.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -33,11 +33,19 @@ membership record of the held-out pathways deleted first. The 125 reserved pathw
 | Pathway-membership paths still add to molecular ones, so all eight types are kept | +0.28 [0.11, 0.45] all eight over molecular only | P27a addendum 1 | `P27a/results/addendum1_contrasts.csv` |
 | The kind of path matters | +0.55 [0.29, 0.84] over one merged number | P27a addendum 1 | `P27a/results/addendum1_contrasts.csv` |
 | Adding the evidence inside the last two graph layers did no better than adding it at the end | −0.08 [−0.20, +0.05] | P27b | `P27b/results/contrasts.csv` |
+| A promoted prediction depends on the records on its heaviest paths: deleting three of them lowers its lead far more than deleting three matched records | +1.07 [1.02, 1.13] units of the query's score spread; 94% leave the top 20 against 14% | P28 | `P28/results/contrasts.csv` |
+| One record is usually enough to undo a promoted prediction | 82% leave the top 20 against 13% for a matched record | P28 | `P28/results/contrasts.csv` |
+| Path weight alone picks those records as well as the trained scorer does | −0.04 [−0.07, −0.01], trained minus weight-only | P28 | `P28/results/contrasts.csv` |
 
 **The best system so far** is a frozen fine-tuned MOTIF, the two rules, and path evidence added at the end by
 a small scorer trained on held-out scores. On hard input, step by step: learned rules 38.63%, MOTIF 43.66%,
 MOTIF with rules 44.65%, with path evidence 45.68%. The best any reordering of the candidate lists could
 reach is 57.50%.
+
+The P28 rows are in different units from the rows above them (falls in a candidate's lead, not Recall@20) and
+apply to one population: the 2,211 proteins that path evidence promoted into the top 20, on one clue draw.
+The explanation procedure carried forward is the simple one: list a prediction's on-path records with the
+greatest path weight, described as records the prediction depends on.
 
 P27a and P27b agree that correctly assigned evidence helps and scrambled evidence does not. That is
 consistency across two modelling arrangements on the same pathways, folds and clue draws. It is not an
@@ -59,7 +67,9 @@ still use the permitted pathway records.
 - Nothing has been confirmed on untouched data. The reserved pathways are closed and the development pathways
   have been used by several experiments.
 - These are recorded memberships in a database. A path is traceable evidence, not a biological mechanism.
-- Whether a prediction depends on the particular paths it could cite (the evidence-deletion test).
+- Whether the named records are sufficient for a prediction. P28 shows they are necessary; its sufficiency
+  check was not interpretable, because a single kept record usually carries no complete path.
+- Whether confidently ranked proteins, which P28 did not examine, depend on single records as promoted ones do.
 - Whether another way of integrating evidence into the network would do better. P27b tested one form, in
   which evidence reaches nodes one connection away.
 - Why joint training trails the frozen system.
@@ -74,6 +84,7 @@ still use the permitted pathway records.
 
 ## Next
 
-1. **P28, the evidence-deletion test** on the best system. The plan and its decision rule are written and
-   committed (`primekg_project/pilots/P28/EXPERIMENT_PLAN.md`). Nothing has been measured.
-2. Settle the interval's calibration, then freeze the protocol for the single reserved-pathway confirmation.
+1. Settle the interval's calibration, then freeze the protocol for the single reserved-pathway confirmation.
+   Prediction (P27a's gain) and explanation (P28's weight-only procedure) are separate claims and get
+   separate declared tests.
+2. Optional and not yet justified: a sufficiency test that keeps whole paths instead of single records.
