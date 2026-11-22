@@ -3,13 +3,21 @@
 Can a graph neural network recover missing pathway members from a few starting
 proteins and remain useful when biological evidence is incomplete?
 
-This working folder uses a reduced real PrimeKG graph and a published MOTIF
-backbone. It contains the audited P18–P22 implementation, saved result tables,
-current teaching material and short student exercises. Earlier stages and
-cold-drug experiments remain unchanged in the complete collection's archive.
-The 125 reserved pathways remain unscored.
+This working folder uses a reduced real PrimeKG graph and published graph-learning
+backbones. The current reader guide summarizes completed work through P30;
+P31 is reported as running and has no results in that guide. Earlier stages and
+cold-drug experiments remain in their original locations. The 125 reserved
+pathways remain unscored.
 
 ## Start here
+
+**New to the project? Read [one plain-language research guide](START_HERE_FOR_PEOPLE.md).**
+It explains the question, the key experiments and their implications, and includes
+the full presentation script. You do not need to read the pilot folders first.
+The linked visual deck uses diagrams and charts, with detailed speaking notes.
+
+The links below are technical resources or earlier teaching editions; their
+experiment status may predate P30.
 
 - [Student guide](STUDENT_GUIDE.html): definitions, real inference, small training exercise and controlled model development.
 - [Student presentation](docs/PrimeKG_Student_Presentation.html): download/open locally to use its tabs.
@@ -37,7 +45,7 @@ one prespecified development query, not a hand-picked successful pathway.
 ## Layout and provenance
 
 `motif_stage3/` retains the original P18–P20 code; `primekg_project/pilots/`
-contains P21/P22. `docs/` contains the latest saved standalone teaching editions,
+contains the subsequent experiments. `docs/` contains the latest saved standalone teaching editions,
 with local HTML links where a matching document is included. `tools/` provides
 the new teaching and packaging utilities. `templates/` supports planned
 experiments and plain-language result notes. `validation/` records the handoff's
@@ -59,10 +67,14 @@ and applicable source terms in `motif_stage3/THIRD_PARTY_NOTICES.md`.
 
 ## What the evidence currently supports
 
-Adapting graph layers helped compared with training the score calculator alone.
-Candidate retrieval can limit attainable recall. The tested message gate and
-JEPA-inspired objective did not establish improvements over their matched
-reference. Diagnose useful teacher information before making a larger latent
-model; use matched controls and keep reserved outcomes closed until the final
-protocol is fixed. These results concern recovery of recorded memberships,
-not proven drug efficacy or causal biology.
+Under the strict P26 evidence policy, MOTIF plus learned rules improved average
+Recall@20 by 6.03 points over learned rules alone. P27a's typed, input-specific
+path summaries added 1.03 points. The tested P27b and P29 architectural additions
+did not improve the strongest reference. In P30, a longer rule-selected candidate
+list improved final recall by 0.77 points on one input draw, while the tested small
+learned retrievers did not beat rules at the same list size.
+
+These are development findings, with different comparisons and evaluation
+conditions—not gains to add together. See the [reader guide](START_HERE_FOR_PEOPLE.md)
+for intervals, limitations and source reports. The work evaluates recovery of
+recorded pathway memberships, not proven drug efficacy or causal biology.
