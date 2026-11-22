@@ -1,0 +1,243 @@
+{
+  "retrieval_rows_recomputed": 92504,
+  "retrieval_mismatches": 0,
+  "stage_c_hit_counts_recomputed": 8952,
+  "stage_c_hit_mismatches": 0,
+  "todays_list_against_committed_p27a": {
+    "rows": 2238,
+    "expected": 2238,
+    "mismatches": 0
+  },
+  "contrasts": {
+    "B coverage matched: learned_by_clue minus rule": {
+      "recheck": [
+        -4.941,
+        -6.315,
+        -3.53
+      ],
+      "analysis": [
+        -4.941,
+        -6.296,
+        -3.544
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling matched: learned_by_clue minus rule": {
+      "recheck": [
+        -3.895,
+        -5.004,
+        -2.951
+      ],
+      "analysis": [
+        -3.895,
+        -4.997,
+        -2.969
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B coverage matched: learned_by_clue minus learned_rules": {
+      "recheck": [
+        1.3,
+        0.198,
+        2.341
+      ],
+      "analysis": [
+        1.3,
+        0.199,
+        2.346
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling matched: learned_by_clue minus learned_rules": {
+      "recheck": [
+        0.583,
+        -0.156,
+        1.301
+      ],
+      "analysis": [
+        0.583,
+        -0.139,
+        1.316
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B coverage matched: learned_by_clue minus learned_merged": {
+      "recheck": [
+        0.329,
+        -0.279,
+        0.941
+      ],
+      "analysis": [
+        0.329,
+        -0.274,
+        0.97
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling matched: learned_by_clue minus learned_merged": {
+      "recheck": [
+        0.399,
+        -0.177,
+        0.987
+      ],
+      "analysis": [
+        0.399,
+        -0.171,
+        1.008
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B coverage 256: learned_by_clue minus rule": {
+      "recheck": [
+        -7.588,
+        -8.78,
+        -6.46
+      ],
+      "analysis": [
+        -7.588,
+        -8.821,
+        -6.478
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling 256: learned_by_clue minus rule": {
+      "recheck": [
+        -5.315,
+        -6.513,
+        -4.262
+      ],
+      "analysis": [
+        -5.315,
+        -6.518,
+        -4.267
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B coverage 256: learned_by_clue minus learned_rules": {
+      "recheck": [
+        5.166,
+        3.92,
+        6.38
+      ],
+      "analysis": [
+        5.166,
+        3.94,
+        6.39
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling 256: learned_by_clue minus learned_rules": {
+      "recheck": [
+        3.256,
+        2.514,
+        4.065
+      ],
+      "analysis": [
+        3.256,
+        2.544,
+        4.075
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B coverage 256: learned_by_clue minus learned_merged": {
+      "recheck": [
+        0.682,
+        0.089,
+        1.254
+      ],
+      "analysis": [
+        0.682,
+        0.101,
+        1.276
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "B ceiling 256: learned_by_clue minus learned_merged": {
+      "recheck": [
+        0.629,
+        0.099,
+        1.176
+      ],
+      "analysis": [
+        0.629,
+        0.108,
+        1.199
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "C final_recall : learned_matched minus today": {
+      "recheck": [
+        0.014,
+        -0.52,
+        0.554
+      ],
+      "analysis": [
+        0.014,
+        -0.507,
+        0.574
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "C final_recall : learned_256 minus rule_256": {
+      "recheck": [
+        -0.567,
+        -1.062,
+        -0.084
+      ],
+      "analysis": [
+        -0.567,
+        -1.066,
+        -0.089
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "C final_recall : rule_256 minus today": {
+      "recheck": [
+        0.774,
+        0.38,
+        1.199
+      ],
+      "analysis": [
+        0.774,
+        0.381,
+        1.193
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    },
+    "C final_recall : learned_256 minus today": {
+      "recheck": [
+        0.207,
+        -0.353,
+        0.78
+      ],
+      "analysis": [
+        0.207,
+        -0.347,
+        0.777
+      ],
+      "estimate_matches": true,
+      "interval_within_0_05_points": true
+    }
+  },
+  "decision": {
+    "row_from_recheck": 3,
+    "verdict_in_analysis": "primary not passed: learning from these features does not beat the rules at equal list size; keep the rule retriever",
+    "same": true
+  },
+  "passed": true
+}
