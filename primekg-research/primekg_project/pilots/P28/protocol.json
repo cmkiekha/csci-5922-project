@@ -1,0 +1,112 @@
+{
+  "experiment": "P28",
+  "title": "Evidence deletion: does a prediction of the frozen P27a system depend on the records cited for it?",
+  "date": "2026-11-21",
+  "status_at_creation": "Written and committed before any code for this experiment exists and before anything is measured.",
+  "approval": "Plan prepared after external review of P27b on 21 November 2026. Measurement awaits Carol Kiekhaefer's go-ahead.",
+  "scope": {
+    "pathways": "746 training pathways in 436 overlap groups",
+    "development_pathways_read": 0,
+    "reserved_pathways_read": 0,
+    "evidence_policy": "strict-v1",
+    "input": "hard",
+    "clue_draws": [
+      20
+    ],
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "system": "frozen P27a (evidence_by_clue), outer-fold models; nothing is retrained",
+    "candidate_lists": "those of the original run; never rebuilt"
+  },
+  "selection": {
+    "rule": "per pathway and seed: candidates in the top 20 of frozen P27a and not in the top 20 of the baseline for the same seed; if several, the largest rank improvement; ties by the project tie-break",
+    "labels_consulted": false,
+    "includes": "recorded members and unrecorded candidates",
+    "eligible_count": "to be written here by gate 1 before any deletion is evaluated"
+  },
+  "record": {
+    "interaction": "one interacting protein pair, both stored directions",
+    "annotation": "one protein and one molecular-function term",
+    "membership": "one protein and one visible training pathway",
+    "on_path": "lies on at least one counted path of any of the eight types between any supplied protein and the candidate"
+  },
+  "budgets": [
+    1,
+    3,
+    10
+  ],
+  "primary_budget": 3,
+  "conditions": {
+    "cited": "on-path records ranked by first-order predicted fall in the candidate's score: sum over supplied protein and path type of (scorer sensitivity to the raw evidence value) x (path weight through the record)",
+    "weight_only": "on-path records ranked by path weight through them, each type divided by its query mean; no trained scorer",
+    "matched_on_path": "per cited record: same kind, on-path, not cited, random among the five nearest in log product of endpoint degrees; 3 draws",
+    "matched_off_path": "per cited record: same kind, shares a protein with it, on no counted path for the candidate, random among the five nearest in endpoint degree; 3 draws",
+    "all": "every on-path record; evidence-only test; reference for scale",
+    "keep_only_cited": "every on-path record except the k cited; evidence-only test; sufficiency"
+  },
+  "eligibility_for_primary": "candidate has at least 6 on-path records; others are counted and reported",
+  "tests": {
+    "evidence_only": "evidence table recomputed for every candidate on the reduced graph with degree weights recomputed; network and rule scores held fixed",
+    "whole_pipeline": "rule scores, local graph, network representations (weights unchanged), base features, evidence table and final score all recomputed on the reduced graph"
+  },
+  "measure": {
+    "lead": "candidate score minus the 20th-highest score among the other visible candidates, divided by the standard deviation of the query's scores before deletion",
+    "drop": "lead before deletion minus lead after, all scores in the query recomputed"
+  },
+  "primary": {
+    "contrast": "mean drop(cited, k=3) minus mean drop(matched_on_path, k=3), whole pipeline, paired by prediction, matched draws averaged within prediction",
+    "screen": "95% interval above zero"
+  },
+  "secondary": [
+    "share leaving the top 20 and rank places lost, cited against matched_on_path",
+    "cited against weight_only",
+    "cited against matched_off_path",
+    "budgets 1 and 10",
+    "every contrast in the evidence-only test",
+    "compactness: sum of drops for k cited over sum of drops for all on-path records (evidence only)",
+    "sufficiency: share of the all-records drop avoided when only the k cited are kept (evidence only)",
+    "results split by recorded member and unrecorded candidate, and by kind of record",
+    "software check: predicted against actual score change for single records"
+  ],
+  "decision_table_in_order": [
+    {
+      "if": "primary interval above zero and cited minus weight_only (whole pipeline, k=3) interval above zero",
+      "then": "carry the cited-record procedure into confirmation planning"
+    },
+    {
+      "if": "primary interval above zero and cited does not beat weight_only",
+      "then": "use the weight-only procedure"
+    },
+    {
+      "if": "primary interval includes zero or lies below it",
+      "then": "no claim that cited paths explain predictions"
+    },
+    {
+      "if": "the evidence-only version of the primary passes and the whole-pipeline version does not",
+      "then": "limit every claim to the added scorer"
+    }
+  ],
+  "compactness_reading_at_k3": {
+    "at_least_0.50": "a short list carries most of the support; a few records may be shown",
+    "between_0.25_and_0.50": "mixed; show records with the share they carry",
+    "at_most_0.25": "distributed support; do not present a short path as the explanation"
+  },
+  "uncertainty": "95% paired bootstrap over pathway overlap groups, 5,000 resamples; estimates by seed; spread across the three matched draws",
+  "software_gates": [
+    "scorers refitted with P27a's fitting function reproduce every committed hit of baseline and evidence_by_clue on hard input (17,904 rows); weights and scalings saved",
+    "graph-parameterised evidence equals P27a's on the unchanged graph and equals path enumeration after random deletions",
+    "whole pipeline with zero deletions reproduces saved lists, rule scores, network scores and top-20 hits",
+    "listed paths sum to each evidence value; cited records exist in the permitted graph; no held-out pathway record; deleting all on-path records leaves zero evidence",
+    "selection and explanation run on records with the label field removed",
+    "independent recheck written before results"
+  ],
+  "already_seen": "all results of P26, P27a, P27b and addenda; recomputation timings on six queries; no deletion outcome and no candidate's records",
+  "fixed_in_advance": "no budget other than 1, 3, 10; no advancement threshold other than the decision table",
+  "precedent": "Amara et al., GraphFramEx, Learning on Graphs Conference 2022 (PMLR 198): necessary and sufficient explanations for node classification; adapted here to ranking with matched controls",
+  "budget": "about 1.5 hours on two CPU cores",
+  "development_evaluation": "none",
+  "reserved_evaluation": "none; reserved pathways stay closed"
+}

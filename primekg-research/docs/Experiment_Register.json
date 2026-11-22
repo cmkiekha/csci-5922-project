@@ -484,6 +484,17 @@
     "source": "primekg_project/pilots/P27b/RESULTS_NOTE.md; P27b/results/*; P27b/figures/*; CURRENT_FINDINGS.md"
   },
   {
+    "experiment": "P28",
+    "track": "Pathway",
+    "status": "Declared; not started",
+    "objective": "Test whether a prediction of the frozen P27a system depends on the graph records that would be cited for it, more than on matched records.",
+    "implementation": "Plan and protocol committed before any code or measurement. For candidates that path evidence lifts into the top 20 (chosen without labels), delete 1, 3 or 10 cited records and compare with weight-only records and with matched records on and off the candidate's paths. Two tests: evidence table only, and the whole pipeline recomputed with unchanged weights. Six software gates precede any deletion. Training pathways, first clue draw, three seeds; nothing is retrained.",
+    "result": "Not yet run.",
+    "interpretation": "Dependence on a record is a statement about the model, not about biology. The decision table and the reading of compactness are fixed in the plan.",
+    "next_step": "Run after go-ahead. An explanation procedure advances to confirmation planning only if cited records lower the candidate's lead more than matched records in the whole pipeline. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P28/EXPERIMENT_PLAN.md; P28/protocol.json"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

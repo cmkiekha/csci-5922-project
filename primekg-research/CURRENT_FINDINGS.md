@@ -4,6 +4,9 @@
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
+For a reader new to the project there is a four-page brief with figures:
+`mentor_brief/PrimeKG_Findings_Brief.pdf`.
+
 ## The question
 
 Can explicit, traceable evidence from a biological knowledge graph help a neural network recover missing
@@ -70,6 +73,6 @@ still use the permitted pathway records.
 
 ## Next
 
-1. The evidence-deletion test on the best system (P28): delete the graph records a prediction rests on and
-   compare with deleting matched records. The plan is to be declared before any measurement.
+1. **P28, the evidence-deletion test** on the best system. The plan and its decision rule are written and
+   committed (`primekg_project/pilots/P28/EXPERIMENT_PLAN.md`). Nothing has been measured.
 2. Settle the interval's calibration, then freeze the protocol for the single reserved-pathway confirmation.
