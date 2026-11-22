@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-22T13:18:11.167545</dc:date>
+    <dc:date>2026-11-22T14:40:48.420229</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -42,7 +42,7 @@ z
    <g id="line2d_1">
     <path d="M 19.872 166.482581 
 L 285.109736 166.482581 
-" clip-path="url(#p53f4b7e531)" style="fill: none; stroke: #c3c2b7; stroke-width: 1.2; stroke-linecap: square"/>
+" clip-path="url(#pded22b51e7)" style="fill: none; stroke: #c3c2b7; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
     <path d="M 66.891417 166.482581 
@@ -50,7 +50,7 @@ L 117.527712 166.482581
 L 117.527712 99.837523 
 L 66.891417 99.837523 
 z
-" clip-path="url(#p53f4b7e531)" style="fill: #2a78d6"/>
+" clip-path="url(#pded22b51e7)" style="fill: #2a78d6"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="92.209564" y="95.312689" transform="rotate(-0 92.209564 95.312689)">+2,562</text>
@@ -65,14 +65,14 @@ L 238.090319 166.482581
 L 238.090319 215.386839 
 L 187.454024 215.386839 
 z
-" clip-path="url(#p53f4b7e531)" style="fill: #eb6834"/>
+" clip-path="url(#pded22b51e7)" style="fill: #eb6834"/>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="212.772172" y="225.706359" transform="rotate(-0 212.772172 225.706359)">−1,880</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(166.908734 150.630895)">No longer recovered</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(176.457172 160.708926)">from today's list</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(147.062328 150.630895)">Net change among members</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(163.087953 160.708926)">already on today's list</text>
    </g>
    <g id="text_5">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(19.872 59.442187)">Hidden members in the top 20: net +682</text>
@@ -86,7 +86,7 @@ L 352.760624 159.611586
 L 352.760624 112.896 
 L 321.745698 112.896 
 z
-" clip-path="url(#p4fd87f7c03)" style="fill: #1c5fb0"/>
+" clip-path="url(#p29c4924426)" style="fill: #1c5fb0"/>
    </g>
    <g id="text_6">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="337.253161" y="139.151137" transform="rotate(-0 337.253161 139.151137)">10%</text>
@@ -101,7 +101,7 @@ L 434.429524 159.611586
 L 434.429524 112.896 
 L 354.418359 112.896 
 z
-" clip-path="url(#p4fd87f7c03)" style="fill: #5b9be3"/>
+" clip-path="url(#p29c4924426)" style="fill: #5b9be3"/>
    </g>
    <g id="text_8">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="394.423942" y="139.151137" transform="rotate(-0 394.423942 139.151137)">25%</text>
@@ -115,7 +115,7 @@ L 546.475583 159.611586
 L 546.475583 112.896 
 L 436.08726 112.896 
 z
-" clip-path="url(#p4fd87f7c03)" style="fill: #a9c9f0"/>
+" clip-path="url(#p29c4924426)" style="fill: #a9c9f0"/>
    </g>
    <g id="text_10">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="491.281421" y="139.151137" transform="rotate(-0 491.281421 139.151137)">34%</text>
@@ -129,7 +129,7 @@ L 651.635132 159.611586
 L 651.635132 112.896 
 L 548.133319 112.896 
 z
-" clip-path="url(#p4fd87f7c03)" style="fill: #dbe8f8"/>
+" clip-path="url(#p29c4924426)" style="fill: #dbe8f8"/>
    </g>
    <g id="text_12">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="599.884225" y="139.151137" transform="rotate(-0 599.884225 139.151137)">32%</text>
@@ -150,10 +150,10 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p53f4b7e531">
+  <clipPath id="pded22b51e7">
    <rect x="19.872" y="80.64" width="265.237736" height="161.28"/>
   </clipPath>
-  <clipPath id="p4fd87f7c03">
+  <clipPath id="p29c4924426">
    <rect x="320.91683" y="80.64" width="331.54717" height="161.28"/>
   </clipPath>
  </defs>

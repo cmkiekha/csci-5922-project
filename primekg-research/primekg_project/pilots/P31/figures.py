@@ -63,7 +63,7 @@ ORANGE = "#eb6834"
 d = json.loads((P / "results" / "descriptive.json").read_text())["hard"]
 fig, (left, right) = plt.subplots(1, 2, figsize=(9.2, 3.5), gridspec_kw=dict(width_ratios=[1, 1.25]))
 gained, lost = d["b_hits_from_newly_listed_members"], d["a_hits_not_kept_by_b"]
-for x, value, colour, label in ((0, gained, BLUE, "Recovered from the\nnewly listed members"), (1, -lost, ORANGE, "No longer recovered\nfrom today's list")):
+for x, value, colour, label in ((0, gained, BLUE, "Recovered from the\nnewly listed members"), (1, -lost, ORANGE, "Net change among members\nalready on today's list")):
     left.bar(x, value, width=0.42, color=colour, zorder=3)
     left.text(x, value + (90 if value > 0 else -90), f"{value:+,}".replace("-", "−"), ha="center", va="bottom" if value > 0 else "top", fontsize=10.5, fontweight="bold", color=INK)
     left.text(x, -150 if value > 0 else 150, label, ha="center", va="top" if value > 0 else "bottom", fontsize=9, color=INK2)

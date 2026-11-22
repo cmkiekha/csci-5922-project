@@ -564,11 +564,11 @@
     "experiment": "NEXT",
     "track": "Next steps",
     "status": "Planned",
-    "objective": "Test informativeness before scaling a latent objective.",
-    "implementation": "Use training/inner-validation data to assess paired-target versus shuffled-target discrimination, representation diversity and rank/auxiliary gradient alignment. Then preregister at most one revised objective.",
+    "objective": "Test whether a learned whole-graph computation improves the complete procedure, and in which role: choosing the candidates, ordering them, or both.",
+    "implementation": "P32, to be declared before any code. A query-conditioned graph network over the whole graph whose score is the fixed rule score plus a learned correction that starts at zero. Arms against the 256-candidate reference (P31 system B), with one trained network used in every role: retrieval only, ranking only, and both; a same-sized summary-feature model without message passing as comparator; matched loss, sampling and training budget; strict masking and grouped folds; final Recall@20 as the outcome. Before it: time the exact architecture on the machine it will train on, settle the calibration of the bootstrap interval, and audit gained and lost predictions by identity.",
     "result": "Not yet run.",
-    "interpretation": "A model should not receive a new loss merely because the architecture is fashionable.",
-    "next_step": "Freeze the eventual primary contrast, compute budget, retrieval policy and ten clue draws before the 125 reserved pathways are evaluated.",
-    "source": "Current proposal; next-stage design"
+    "interpretation": "P31 leaves 15.7 points of Recall@20 lost because hidden members are not on the candidate list and 17.5 lost in ordering it. These are upper bounds, not gains a model is certain to reach. Query-conditioned propagation is an established approach (NBFNet, A*Net); the contribution would be the tested combination with rule-guided search under controlled evaluation.",
+    "next_step": "Choose the complete procedure, freeze the protocol and the interval method, then score the 125 reserved pathways once.",
+    "source": "primekg_project/pilots/P31/RESULTS_NOTE.md; P31/review_sources/*"
   }
 ]

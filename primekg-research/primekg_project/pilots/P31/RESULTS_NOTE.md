@@ -131,7 +131,8 @@ ends differ from P30's by 0.01 because the resampling seed differs.)
 ![Figure 2](figures/fig2_where_gain.png)
 
 **Figure 2.** Left: hidden members in the top 20, hard input. System B recovers 2,562 members that were not
-on today's list and no longer recovers 1,880 that system A did. Right: where the 25,998 newly listed members
+on today's list and recovers 1,880 fewer of the members on today's list (a net figure; see the corrections
+at the end). Right: where the 25,998 newly listed members
 finish in B's ranking of 256.
 
 | Quantity, hard input | Value |
@@ -142,11 +143,11 @@ finish in B's ranking of 256.
 | Median finishing position of a newly listed member | 69 of 256 |
 | For comparison: share of members on today's list that system A places in its top 20 | 61.6% |
 | Gain from newly listed members, in Recall@20 | +1.22 points |
-| Loss from members displaced, in Recall@20 | −0.76 points |
+| Net change among members on today's list, in Recall@20 | −0.76 points |
 | Pathways better / worse / unchanged under B | 351 / 255 / 140 |
 | B minus A by clue draw (20, 21, 22, 23) | +0.77, +0.23, +0.27, +0.56 |
 
-Clean input gives the same picture: +1.23 from newly listed members, −0.67 displaced; 364 pathways better,
+Clean input gives the same picture: +1.23 from newly listed members, −0.67 net among members on today's list; 364 pathways better,
 246 worse, 136 unchanged; by clue draw +0.58, +0.34, +0.68, +0.67. Source: `results/descriptive.json`,
 `results/descriptive_hits.csv.gz`.
 
@@ -166,13 +167,13 @@ above the middle. It does not recognise them strongly enough to place them in th
 
 **Inferred, not tested.**
 
-- *Both stages still lose a great deal, and members added by the rules convert poorly.* The most any system
+- *Both stages still lose a great deal, and few of the members added by the rules are reported.* The most any system
   could score on hard input is 79.35%, because many pathways have more than 20 hidden members. Of the 33.2
   points between that and system B's 46.14%, 15.7 are lost because hidden members are not on the
   256-candidate list (the best reordering of that list would score 63.68%; P30, `P30/results/summary.csv`)
   and 17.5 are lost in ordering the list. On today's list the ordering loss was 11.8 points (57.50% against
   45.68%). Widening the list added to what could be found much faster than to what was found: 9.6 points of
-  members listed, 0.46 points of final score, a conversion of about 5%.
+  members listed, 0.46 points of final score. The net gain in recall is about 5% of the gain in coverage.
 - *Why the refit did not help.* Two possibilities, neither tested: the scorer's inputs are standardised
   within each list (scores as z-values and rank fractions), which may already adapt them to a list of any
   length; and a 457-weight model fitted with a loss over all member and non-member pairs may have no
@@ -184,7 +185,7 @@ above the middle. It does not recognise them strongly enough to place them in th
   every experiment since P26 has also used.
 - Whether retraining the *graph network* on wider lists would help. Only the final scorer was refitted.
 - Whether 512 candidates would add more. P30 found 79.4% of hidden members on a 512-candidate rule list; that
-  list has not been passed through the ranker. The 5% conversion above suggests a small return.
+  list has not been passed through the ranker. The ratio above suggests a small return.
 - Whether the gain reflects biology. A longer list contains more recorded members of a database's pathways.
 
 ## What this means for the next experiment (P32)
@@ -194,7 +195,7 @@ starts at zero) regardless of P31's outcome. That stands. P31 adds three design 
 P32's own plan before any code:
 
 1. **The primary measure should be final Recall@20 of the complete procedure, not the share of members on
-   the list.** P31 shows that members added to the list convert to reported members at about 5%. A retriever
+   the list.** P31 shows that the net gain in final recall was about 5% of the gain in list coverage. A retriever
    could raise list coverage by several points and leave the final answer unchanged.
 2. **The whole-graph network's score should be tested in two roles, in matched arms:** forming the list, and
    as an additional input to the final ranking. Ordering the list loses as much as forming it, and a network
@@ -234,6 +235,54 @@ that gate.
 - **Reserved and development pathways** were not read by any P31 command; `analyze` asserts it.
 - **Written after the declared results were read:** `describe_gain.py` and the P32 timing probe. Both are
   labelled descriptive and decide nothing.
+
+## Corrections after review (22 November 2026)
+
+An external review of this note (stored unedited in
+`review_sources/2026-11-22_external_review_of_P31_with_P32_design.md`) asked for four refinements. All four are
+accepted. None changes the decision to keep system B.
+
+1. **"+0.46" is the four-draw estimate, not a true size.** It is better supported than P30's single-draw
+   +0.77 and it is still an estimate from these 746 pathways. Draw 20 happened to be the most favourable of
+   the four; it was not chosen for that.
+2. **The 9.9% and the "about 5%" are different quantities.** 9.9% is the share of newly listed
+   member occurrences that reach the top 20. The 5% is the net change in average Recall@20 (0.46 points)
+   divided by the increase in average list coverage (9.6 points). It includes offsetting losses and averages
+   by pathway, so it is not a fraction of proteins recovered. The note's wording has been corrected in place.
+3. **"1,880 no longer recovered" was a net figure, not a count of displaced members.** `describe_gain.py`
+   subtracts B's hits among members on today's list from A's hits. It does not compare identities. The
+   audit below does, on the one draw for which every candidate's score under A was saved.
+4. **The diagnostic supports a narrower statement.** On clue draw 20 the additional candidates account for
+   most of the gain. The estimate for changed context and scaling, +0.08 (−0.18 to +0.34), leaves a small
+   contribution uncertain, and the audit below shows that the changed context does reorder individual
+   proteins. It does not show that context never matters.
+
+### Identity-level audit (clue draw 20, hard input, three seeds)
+
+`audit_identities.py`, `results/identity_audit.json`. System A is today's list and system B the
+256-candidate list, both from the scores P30 saved; nothing is recomputed.
+
+| Hidden members in the top 20 | Count | Recall@20 (points) |
+| --- | --- | --- |
+| In A's top 20 | 20,220 | |
+| Kept by B | 19,189 | |
+| **Lost:** in A's top 20, not in B's | 1,031 | −1.60 |
+| **Gained from today's list:** on today's list, in B's top 20, not in A's | 613 | +1.03 |
+| **Gained from the newly listed proteins** | 651 | +1.34 |
+| In B's top 20 | 20,453 | net +0.77 |
+
+The net reduction among members on today's list is 418 on this draw (1,031 lost, 613 gained), so the gross
+movement is about two and a half times the net figure this note reported. Two further observations:
+
+- Members already on today's list move in both directions when the list is widened. That is the changed
+  graph context and feature scaling at work on individual proteins, even though its net effect on recall was
+  not distinguishable from zero.
+- Of B's top-20 places, 1.5% are taken by newly listed members and 5.2% by newly listed proteins that are
+  not recorded members. A newly listed protein that reaches the top 20 is a recorded member about one time
+  in five. Unrecorded is not the same as wrong.
+
+The same audit on all four clue draws needs system A's per-candidate scores, which were saved only for
+draw 20. Rebuilding them takes about ten minutes of computation and is listed as a follow-up.
 
 ## Limits
 

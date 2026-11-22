@@ -38,7 +38,7 @@ membership record of the held-out pathways deleted first. The 125 reserved pathw
 | One record is usually enough to undo a promoted prediction | 82% leave the top 20 against 13% for a matched record | P28 | `P28/results/contrasts.csv` |
 | Path weight alone picks those records as well as the trained scorer does | −0.04 [−0.07, −0.01], trained minus weight-only | P28 | `P28/results/contrasts.csv` |
 | Considering 256 candidates instead of about 115 adds about half a point, with nothing retrained, on hard and on clean input | +0.46 [0.24, 0.71] hard; +0.57 [0.26, 0.94] clean. Hidden members on the list: 72.9% against 63.4% | P31 | `P31/results/contrasts.csv` |
-| That gain comes from the additional candidates, not from the rebuilt graph around them (one clue draw) | +0.70 [0.41, 1.02] from more candidates competing under identical scores; +0.08 [−0.18, +0.34] from changed context | P31 diagnostic | `P31/results/diagnostic.json` |
+| On the one clue draw where it can be checked, most of that gain comes from the additional candidates; the rebuilt graph around them reorders individual proteins with no detectable net effect | +0.70 [0.41, 1.02] from more candidates competing under identical scores; +0.08 [−0.18, +0.34] from changed context | P31 diagnostic | `P31/results/diagnostic.json` |
 
 **The best system so far** is a frozen fine-tuned MOTIF, the two rules, and path evidence added at the end by
 a small scorer trained on held-out scores, applied to a 256-candidate rule list. On hard input, step by
@@ -50,8 +50,10 @@ retrained for the longer list.
 pathways have more than 20 hidden members. Of the 33.2 points between that and 46.14%, 15.7 are lost because
 hidden members are not on the 256-candidate list (the best reordering of that list would reach 63.68%) and
 17.5 are lost in ordering the list. Widening the list moved 9.6 points of hidden members onto it, and about
-one in ten of those reaches the reported 20 (`P31/results/descriptive.json`). Putting members on the list is
-not enough: the ranker must also be able to pick them out.
+one in ten of those reaches the reported 20 (`P31/results/descriptive.json`). On the one draw audited by
+identity, 1,031 previously recovered members left the top 20 while 613 other members from the same list and
+651 newly listed members entered it (`P31/results/identity_audit.json`). The two ceilings are upper bounds,
+not gains a model is certain to reach.
 
 The P28 rows are in different units from the rows above them (falls in a candidate's lead, not Recall@20) and
 apply to one population: 2,211 selected pathway-and-seed predictions on one clue draw: 1,547 distinct pathway–protein pairs and 1,115 distinct proteins across 745 pathways. The primary matched comparison includes 2,182 predictions in 743 pathways.
@@ -102,7 +104,7 @@ still use the permitted pathway records.
 1. **P32, the architectural experiment, is scheduled and does not depend on any further result.** A
    query-conditioned graph network over the whole graph, scored as fixed rule score plus a learned correction
    that starts at zero. P31 sets three points for its plan: the primary measure is final Recall@20, because
-   members added to the list convert to reported members at about 5%; the network's score is tested both for
+   the net gain in recall was about 5% of the gain in list coverage; the network's score is tested both for
    forming the list and as an input to the final ranking, in matched arms; and the reference is the
    256-candidate system above (`primekg_project/pilots/P31/RESULTS_NOTE.md`).
 2. **P32 needs a GPU or a many-core machine.** One training step on the real graph takes 1.0 to 1.4 seconds
