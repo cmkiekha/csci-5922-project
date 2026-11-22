@@ -1,0 +1,27 @@
+{
+  "selected_rows": 2211,
+  "unique_pathways": 745,
+  "overlap_groups": 436,
+  "unique_proteins": 1115,
+  "unique_pathway_protein_pairs": 1547,
+  "median_rank_1_based": 17.0,
+  "median_standardized_margin": 0.18247161917342566,
+  "primary_predictions": 2182,
+  "primary_pathways": 743,
+  "primary": {
+    "estimate": 1.0674447764978818,
+    "low": 1.015896058451569,
+    "high": 1.1284914263923478
+  },
+  "weight_vs_own_control": {
+    "estimate": 1.1238347614694193,
+    "low": 1.069612276198732,
+    "high": 1.1897251265168542
+  },
+  "cited_vs_weight": {
+    "estimate": -0.0418368965196594,
+    "low": -0.0739885322773211,
+    "high": -0.0104000566109031
+  },
+  "scope": "Population counts recalculated; contrasts cross-checked between committed summary files. No deletion pipeline refit or raw-data interval recheck."
+}

@@ -43,7 +43,7 @@ MOTIF with rules 44.65%, with path evidence 45.68%. The best any reordering of t
 reach is 57.50%.
 
 The P28 rows are in different units from the rows above them (falls in a candidate's lead, not Recall@20) and
-apply to one population: the 2,211 proteins that path evidence promoted into the top 20, on one clue draw.
+apply to one population: 2,211 selected pathway-and-seed predictions on one clue draw: 1,547 distinct pathway–protein pairs and 1,115 distinct proteins across 745 pathways. The primary matched comparison includes 2,182 predictions in 743 pathways.
 The explanation procedure carried forward is the simple one: list a prediction's on-path records with the
 greatest path weight, described as records the prediction depends on.
 
@@ -67,7 +67,7 @@ still use the permitted pathway records.
 - Nothing has been confirmed on untouched data. The reserved pathways are closed and the development pathways
   have been used by several experiments.
 - These are recorded memberships in a database. A path is traceable evidence, not a biological mechanism.
-- Whether the named records are sufficient for a prediction. P28 shows they are necessary; its sufficiency
+- Whether the named records are sufficient for a prediction. P28 shows conditional dependence under the specified deletions; its sufficiency
   check was not interpretable, because a single kept record usually carries no complete path.
 - Whether confidently ranked proteins, which P28 did not examine, depend on single records as promoted ones do.
 - Whether another way of integrating evidence into the network would do better. P27b tested one form, in
@@ -84,7 +84,8 @@ still use the permitted pathway records.
 
 ## Next
 
-1. Settle the interval's calibration, then freeze the protocol for the single reserved-pathway confirmation.
-   Prediction (P27a's gain) and explanation (P28's weight-only procedure) are separate claims and get
-   separate declared tests.
-2. Optional and not yet justified: a sufficiency test that keeps whole paths instead of single records.
+1. **P29: an explicit-record graph architecture.** Compare a GNN that shares fact and intermediate-entity nodes across supporting paths with the same GNN on separate path copies, a capacity-matched summary model, exchanged evidence, and frozen P27a. See [the declared plan](primekg_project/pilots/P29/EXPERIMENT_PLAN.md) and [plain-language review](primekg_project/pilots/P29/P28_REVIEW.md).
+2. P29 code and artificial software checks are provided. **No PrimeKG P29 performance result has been measured.** The original strict caches and P28 frozen checkpoint are required for the real-query feasibility gate and fits. Reserved pathways remain closed.
+3. Settle interval calibration and select the final predictive system before freezing the single reserved-pathway confirmation. Prediction and explanation remain separate declared claims. P28's targeted deletion sensitivity is not a database-error rate.
+4. A future sufficiency check must preserve complete paths and explicitly handle competitor scores and renormalization.
+

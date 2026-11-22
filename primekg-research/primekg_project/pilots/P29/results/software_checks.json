@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": {
+    "canonical_reciprocal_records": true,
+    "incomplete_path_rejected": true,
+    "forbidden_membership_rejected": true,
+    "unrolled_has_more_nodes": true,
+    "copied_nodes_keep_same_attributes": true,
+    "path_sampling_order_invariant": true,
+    "descriptor_clue_order_invariant": true,
+    "zero_initial_residual": true,
+    "edge_loop_score_agreement": true,
+    "edge_loop_gradient_agreement": true,
+    "clue_order_invariant": true,
+    "node_renumbering_invariant": true,
+    "sharing_changes_representation": true,
+    "empty_evidence_retained": true,
+    "capacity_within_ten_percent": true,
+    "encoder_receives_gradient": true,
+    "artificial_training_loss_decreases": true,
+    "baseline_affine_ranking_unchanged": true,
+    "self_donor_rejected": true,
+    "overlap_group_leak_rejected": true
+  },
+  "graph_parameters": 4657,
+  "summary_parameters": 4591,
+  "summary_width": 51,
+  "max_score_difference": 0.0,
+  "max_gradient_difference": 0.0,
+  "seconds": 1.1832750710000255,
+  "torch_version": "2.15.0+cpu",
+  "scope": "Artificial software checks only. No PrimeKG architecture performance was measured.",
+  "source_hashes": {
+    "evidence_graph.py": "4dd166aac18f6440b7f4719a5098cf2d576361d20abdc340fd1c3f3fe35c65ec",
+    "models.py": "afa4eb700a043dd7a01a9576914db51dd2deefebadb3bb1bc58ca76a994757af",
+    "run_p29.py": "0b3850df7079e44030e890abdfbcfc7eabe6f91f20eb9e2208aac66029be19bb",
+    "export_primekg.py": "68f7d7fa8f524b6167158398f16fa8a0dc8335e6a418d5bb24f955efa3a7c2c3",
+    "test_p29.py": "b0ede2c764479f5c51fa6a2055307ac74df57c85a19079045c8e0ac2404d008a",
+    "recheck.py": "5e4d237e1a092178157aab455798b85c1acc1882688331c1c10e04dd2bf98434",
+    "EXPERIMENT_PLAN.md": "7fcbfee1628d7ed638a14bf1b246be4575542be0c1285a331c59cfa4142584b8"
+  },
+  "not_run": [
+    "real-cache adapter end-to-end",
+    "20 real-query timing",
+    "full outer-fold fits",
+    "reserved-pathway confirmation"
+  ]
+}
