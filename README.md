@@ -1,4 +1,25 @@
-# EvidenceDrop Proposal
+# Learning missing biological knowledge with PrimeKG
+
+**New readers: [start with the plain-language research guide](primekg-research/START_HERE_FOR_PEOPLE.md).**
+
+The current project asks whether graph learning can recover hidden members of a
+biological pathway from a few supplied proteins and trace the records supporting
+its predictions. The guide explains the important experiments through P30, their
+limitations, and the next architectural question. It also contains a complete
+presentation script and a link to the visual slides. P31 is reported as running;
+its results are not yet included.
+
+- [Research folder and technical resources](primekg-research/README.md)
+- [Detailed current findings](primekg-research/CURRENT_FINDINGS.md)
+- [Plain-language overview, experiment guide and speaking script](primekg-research/START_HERE_FOR_PEOPLE.md)
+
+## Earlier proposal retained for context
+
+The EvidenceDrop drug-ranking proposal below describes an earlier task. Its
+objectives and performance measures should not be confused with the current
+pathway-completion experiments. Original content is retained for provenance.
+
+### EvidenceDrop proposal — historical
 
 ### Drug ranking when disease biology is incomplete
 
