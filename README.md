@@ -4,13 +4,13 @@
 
 The current project asks whether graph learning can recover hidden members of a
 biological pathway from a few supplied proteins and trace the records supporting
-its predictions. The guide explains the important experiments through P30, their
+its predictions. The guide explains the important experiments through P31, their
 limitations, and the next architectural question. It also contains a complete
-presentation script and a link to the visual slides. P31 is reported as running;
-its results are not yet included.
+presentation script and a link to the visual slides. P31 keeps the 256-candidate
+rule list with the original scorer. The P32 graph-retrieval experiment is proposed.
 
 - [Research folder and technical resources](primekg-research/README.md)
-- [Detailed current findings](primekg-research/CURRENT_FINDINGS.md)
+- [Detailed findings through P31](https://github.com/cmkiekha/csci-5922-project/blob/b7cf87fd588fc51556efc0a29afcd68d1e7acc88/primekg-research/CURRENT_FINDINGS.md)
 - [Plain-language overview, experiment guide and speaking script](primekg-research/START_HERE_FOR_PEOPLE.md)
 
 ## Earlier proposal retained for context
