@@ -1,6 +1,6 @@
 # Finding missing members of biological pathways
 
-> Reader guide • Reviewed through P30 at commit `6eb7da5` • P31 running, outcomes pending.
+> Reader guide • Reviewed through P31 at commit `b7cf87f` • P32 proposed.
 
 Start with the overview below. Use the experiment sections for the evidence, and expand the presentation script only when preparing to speak. Original plans, code and results remain in their existing locations.
 
@@ -8,7 +8,7 @@ Start with the overview below. Use the experiment sections for the evidence, and
 
 ## Finding missing members of biological pathways
 
-Carol Kiekhaefer and collaborators • 22 November 2026 • Results through P30. P31 is in progress.
+Carol Kiekhaefer and collaborators • 22 November 2026 • Reviewed results through P31. P32 is proposed.
 
 ### The research question
 
@@ -239,24 +239,25 @@ The intervals quantify uncertainty in paired development comparisons. They are n
 
 ### P28  Test whether the named records matter
 
-We selected predictions that path evidence had lifted into the first 20. We then removed three records selected as important to each prediction, rebuilt the evidence and rescored. Ninety-four percent left the first 20, versus fourteen percent when comparable records on other supporting routes were removed.
+For predictions that path evidence lifted into the first 20, deleting three named records removed 94% from the first 20, versus 14% after matched deletions on other supporting routes. This tests the model’s dependence on recorded evidence. The analysis covered 2,211 prediction instances involving 1,115 distinct proteins. The additional score drop of 1.07 uses standardized score units, not recall points.
 
-This makes the explanation testable: the named records affect the model’s decision. The analysis covered 2,211 prediction instances involving 1,115 distinct proteins. It measures dependence of these selected predictions on records; biological validation is a separate step. The +1.07 additional score-drop statistic uses standardized score units, not percentage points of recall.
+### P30  Establish the next comparison
 
-### P30  Select better candidates or consider more
+Small trained candidate selectors reached 58.41% coverage versus 63.35% for the rules at the same list size: −4.94 points [−6.30, −3.54]. These selectors were not GNN retrievers. A wider rule list showed a +0.77-point final-recall gain on one input draw. P31 then evaluated all four draws.
 
-| Comparison | Result | Decision |
+### P31  Keep 256 candidates with the original scorer
+
+| System | Hard input: four members + one unlisted protein | Clean input: five recorded members |
 | --- | --- | --- |
-| Small trained selectors versus rules at the same list size, four input draws | Coverage: 58.41% versus 63.35%; −4.94 points [−6.30, −3.54]. Coverage means the share of hidden members anywhere in the shortlist. | Keep the rule-based selector as the current reference. These small selectors were not GNN retrievers. |
-| Rule-selected list of 256 versus about 115, one input draw | Coverage: 63.06% → 73.06%. Final recall: 45.11% → 45.88%; +0.77 points [0.38, 1.19]. | A longer list offers a measured improvement and motivates training the scorer for that setting. |
+| A. About 115 candidates; original scorer | 45.68% Recall@20 | 49.19% Recall@20 |
+| B. 256 candidates; original scorer | 46.14% | 49.75% |
+| C. 256 candidates; refitted scorer | 46.13% | 49.67% |
 
-A larger list can contain more answers while still making their ordering difficult. For pathways with more than twenty hidden members, even a perfect top-20 list cannot recover all members. Coverage and the maximum attainable Recall@20 are therefore different quantities.
+The wider list improved hard-input recall by +0.46 points [0.24, 0.71] and clean-input recall by +0.57 [0.26, 0.94]. Refitting the final scorer added −0.01 [−0.15, +0.13] on hard input. System B is the new reference procedure. Each pathway’s result averages four input draws and three seeds; this remains development evidence.
 
-### P31  Adapt to the larger candidate list
+The wider list contains 72.92% of hidden members versus 63.35% previously. About 9.9% of newly listed member instances enter the reported 20. The net gain is smaller because recovery among members from the original list decreases. The roughly 5% ratio of net recall gain to coverage gain is a different measure; it is not the percentage of newly listed proteins recovered.
 
-P31 is in progress. A useful comparison distinguishes the original list with its existing scorer, the 256-candidate list with the existing scorer, and the 256-candidate list with a refitted scorer. The last two isolate the benefit of adapting to the wider list. The original and final procedures measure the total practical change.
-
-The P30 wider-list result used unchanged weights but rebuilt graphs and features. It supports a whole-procedure improvement. Keeping the surrounding graph and scores fixed in a separate answer-pool comparison can isolate the effect of allowing additional output candidates.
+On one input draw, allowing additional candidates under identical scores added +0.70 points [0.41, 1.02]. Changed graph context and feature scaling contributed +0.08 [−0.18, +0.34]. This diagnostic favors the larger answer pool as the main explanation on that draw; its small context effect remains uncertain.
 
 ## Earlier experiments and the next architectural question
 
@@ -270,13 +271,38 @@ The P30 wider-list result used unchanged weights but rebuilt graphs and features
 | P24–P25 | Examined input quality and combined graph-model scores with rule scores. The rules retained complementary information. A claim attributing the gain specifically to ranking loss was later corrected. |
 | P26 strict rerun onward | Removed held-out membership lists throughout candidate selection, graph construction and fitting. The graph network’s advantage persisted under this stronger comparison. |
 
-### The next architectural hypothesis
+### What P31 changes
 
-A graph retriever would learn which proteins enter the shortlist. One proposed design starts with the rule ordering and adds a learned graph-based correction. It passes information from the supplied proteins through permitted connections, scores eligible proteins and selects 256 for the final ranker.
+Both stages have substantial room to improve. With 256 candidates, ideal ordering of the available members would reach 63.68% Recall@20, compared with the actual 46.14%. The overall top-20 ceiling is 79.35%, because some pathways have more than twenty hidden members. These are calculated upper bounds, not scores achieved by a model.
 
-Training examples should include recorded members outside the old shortlist, so the model can learn to rescue answers that the current selector overlooks. Initialize the correction to zero to reproduce the rules at the start. Compare the trained graph correction with rules and a similarly sized model using summary features. Improvement must be measured after training; a good starting point does not guarantee a better final selector.
+Thus approximately 15.7 points separate the global ceiling from the list’s ceiling, and 17.5 points separate the list’s ceiling from the actual score. A new graph model should be tested both for choosing candidates and for using its information to order them. Improving list coverage alone is insufficient.
 
-This keeps architectural innovation focused on a measurable question: can learned graph computations choose a more useful set of candidate proteins under the same list-size limit? P31 provides the stronger downstream reference for that comparison.
+P31’s hard-input totals are 81,343 versus 82,025 recovered member instances, a net gain of 682 across repeated draws and seeds. These are not 682 distinct discoveries. In the descriptive code, the reported 1,880 “lost” is a net reduction in hits among proteins on the original list; individual gained and displaced identities need a separate set-based comparison.
+
+## P32: learn which proteins deserve consideration
+
+Proposed architectural pilot, not a completed experiment. Question: can a graph network improve the final twenty answers by learning which proteins to consider, which to prioritize, or both? The reference is P31 system B, with 256 rule-selected candidates and the original adapted MOTIF-plus-evidence scorer.
+
+### How the proposed model works
+
+Place an input signal at each supplied protein. Pass and transform those signals through allowed interactions, function links and training-pathway membership records. A small relation-aware GNN produces a score for every eligible protein. Add its learned correction to the existing rule ordering. Start the final correction at zero, while retaining nonzero internal parameters, so the initial candidate list exactly matches the rules. This starting condition does not guarantee that later training will improve it.
+
+| Arm | How candidates are selected | How the same 20 output places are assigned |
+| --- | --- | --- |
+| Reference | Existing rules select 256 | Original frozen final scorer |
+| Retrieval only: primary | Rules plus the learned graph correction select 256 | Original frozen final scorer |
+| Ranking only: secondary | Existing rules select the same 256 | Original score plus a learned use of the graph score |
+| Both: secondary | Rules plus the graph correction select 256 | Same graph-score addition used for ranking |
+
+Use the same trained graph model across roles. For the ranking addition, train only a small added component on predictions made outside the fitting data; retain the original scorer. Include a matched addition without the new score and a similarly sized summary-feature model without message passing. These controls test whether improvement comes from graph computation rather than an extra fitting opportunity.
+
+### Training, decision and feasibility
+
+Include recorded members beyond the old list in training. Compare them with unlisted candidates near the selection boundary and a sample from elsewhere. Hold the loss, sampling and fitting budget constant across graph and summary models. Use the strict grouped evidence policy, five folds, four input draws and three seeds. Any added ranking component requires nested out-of-fold scores.
+
+Primary outcome: final Recall@20 for retrieval-only versus system B, with a clean-input safeguard. Report coverage, attainable Recall@20, candidate turnover and runtime separately. A gain over the summary control is needed to attribute value specifically to message passing. Settle interval calibration and freeze the decision rule before scoring P32.
+
+First benchmark the exact implementation on the intended accelerator, including memory and full training cost. The existing CPU probe measures a generic family member only. NBFNet supplies precedent for query-conditioned propagation; A*Net motivates learned selective expansion if full-graph computation is too costly. The proposed application and controls require testing; no architectural priority claim is made.
 
 ## Interpretation, study value and responsible use
 
@@ -300,7 +326,7 @@ Suggested disclosure: “AI tools assisted with literature search, code developm
 
 The twenty-slide deck provides a longer presentation with a complete speaking script and a final metric-explanation slide for discussion. A future three-minute selection can focus on the knowledge-graph idea, the pathway task, the strongest graph-learning result, path evidence and the architectural next step. Rehearse the shorter script separately rather than speaking the longer notes faster.
 
-Keep measured findings and planned tests visually distinct. Update the P31 material when its complete results are available, and present a new architecture as an experimental hypothesis until its comparisons are complete.
+Keep measured findings and planned tests visually distinct. The P31 results now define the reference procedure. P32’s architectural comparisons remain proposed until the protocol, implementation and measurements are complete.
 
 ## Sources
 
@@ -312,13 +338,16 @@ Keep measured findings and planned tests visually distinct. Update the P31 mater
 - **MOTIF_weights:** [Official MOTIF repository, checkpoint documentation: motif_3g.pth and its three-graph pretraining mixture.](https://github.com/HxyScotthuang/MOTIF#checkpoints)
 - **P27a_code:** [P27a implementation: evidence(), TYPES and EvidenceRanker; eight weighted path patterns.](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P27a/p27a.py)
 - **P27a_plan:** [P27a declared experiment plan: eight path patterns and nested fitting procedure.](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P27a/EXPERIMENT_PLAN.md)
-- **Study:** [Study findings at the reviewed P30 repository snapshot; all claims remain development evidence.](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/CURRENT_FINDINGS.md)
+- **Study:** [Study findings through P31 at commit b7cf87f; development evidence.](https://github.com/cmkiekha/csci-5922-project/blob/b7cf87fd588fc51556efc0a29afcd68d1e7acc88/primekg-research/CURRENT_FINDINGS.md)
 - **P26:** [Study P26 protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P26)
 - **P27a:** [Study P27a protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P27a)
 - **P27b:** [Study P27b protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P27b)
 - **P28:** [Study P28 protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P28)
 - **P29:** [Study P29 protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P29)
 - **P30:** [Study P30 protocol, tables and results at the reviewed snapshot.](https://github.com/cmkiekha/csci-5922-project/tree/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P30)
+- **P31:** [P31 plan, code and result tables at the reviewed commit b7cf87f.](https://github.com/cmkiekha/csci-5922-project/tree/b7cf87fd588fc51556efc0a29afcd68d1e7acc88/primekg-research/primekg_project/pilots/P31)
+- **NBFNet:** [Zhu et al. Neural Bellman-Ford Networks. NeurIPS 2021.](https://arxiv.org/abs/2106.06935)
+- **AStarNet:** [Zhu et al. A*Net: A Scalable Path-based Reasoning Approach for Knowledge Graphs. NeurIPS 2023.](https://arxiv.org/abs/2206.04798)
 - [P23 results](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P23/RESULTS_NOTE.md)
 - [P24 results](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P24/RESULTS_NOTE.md)
 - [P25 results](https://github.com/cmkiekha/csci-5922-project/blob/6eb7da5e5da51e786125a3ee9974673015c23554/primekg-research/primekg_project/pilots/P25/RESULTS_NOTE.md)
@@ -408,9 +437,9 @@ Sources: P28
 
 ### Slide 14 — Considering 256 candidates improves final recall
 
-The rule list is the set of candidates selected by the two fixed graph calculations. P30 expanded it from about one hundred fifteen to two hundred fifty-six proteins. Coverage—the fraction of hidden members anywhere on that list—rose from sixty-three to seventy-three percent on this input draw. Recall at twenty rose from forty-five point one one to forty-five point eight eight percent, a gain of zero point seven seven points. The wider list made more answers available, but only some of that opportunity became better final predictions. The model weights stayed unchanged, although graphs and features were recomputed for the larger list. This is why the next experiment asks whether training the final scorer for wider lists makes better use of those additional candidates.
+The rule list contains the proteins chosen for detailed ranking. P31 considered two hundred fifty-six instead of about one hundred fifteen, across four selections of starting proteins and three training seeds. The share of hidden members available rose from sixty-three point three five to seventy-two point nine two percent. Final recall rose from forty-five point six eight to forty-six point one four percent, a gain of zero point four six percentage points. The ninety-five percent interval runs from zero point two four to zero point seven one. Clean input also improved. P30’s larger gain came from one of these four draws; this broader estimate now guides our decisions. The wider list helps, but most of its additional recorded members still finish below the first twenty.
 
-Sources: P30
+Sources: P31
 
 ### Slide 15 — The trained retrievers did not beat the rules
 
@@ -418,17 +447,17 @@ P30 also trained small models to select candidates. At the same list size, the t
 
 Sources: P30
 
-### Slide 16 — Can training make better use of the wider list?
+### Slide 16 — The wider list helps; refitting adds no clear gain
 
-P31 is in progress. Its purpose is to learn whether the scorer can make better use of a wider list. The explanatory comparison has three versions: the original candidate list with its existing scorer; two hundred fifty-six candidates with that same scorer; and two hundred fifty-six candidates with the scorer refitted for this setting. Refitting means adjusting the scorer's weights using training examples with the wider list. Comparing the last two versions tests that adaptation. Comparing the first and last measures the complete practical change. These are the comparisons to look for when the results are available. They establish the stronger reference for a later architecture that learns which proteins to select.
+These three versions separate the two proposed changes. A uses the original list and reaches forty-five point six eight percent recall. B considers two hundred fifty-six candidates with the original scorer and reaches forty-six point one four. C uses the same longer list but refits the final scoring component; it reaches forty-six point one three. The paired difference between C and B is minus zero point zero one points, with an interval from minus zero point one five to plus zero point one three. This gives little reason to retain that additional fitting step under this recipe. We keep B as the reference. The graph network itself was not retrained in P31. The next experiment tests a new graph computation that can help choose the list, and separately asks whether its score helps order that list.
 
-Sources: Planned
+Sources: P31
 
-### Slide 17 — A new architecture should improve the search
+### Slide 17 — Learning which proteins to consider
 
-The architectural proposal moves graph learning into candidate selection. Start with the ordering provided by our rules. Add a graph network that receives the supplied proteins and permitted connections and learns a correction to the retrieval scores. Initialize that correction to zero, so the initial system reproduces the rules. During training, include recorded hidden members beyond the original shortlist. When such a member is scored too low, the learning procedure adjusts the graph model's parameters to encourage better ordering across examples. Evaluation then checks whether that learning transfers to excluded pathway groups. Both selectors send two hundred fifty-six candidates to the same final ranker. A similarly sized summary-only correction tests whether graph message passing itself improves selection.
+The next proposed architecture receives the five supplied proteins and passes signals through the permitted graph to score all eligible proteins. It adds a learned correction to the rule ordering, starting with a correction of zero so the first list reproduces the rules. During training it includes hidden recorded members beyond the old list. The main comparison changes candidate selection and keeps the existing final scorer. A second comparison keeps the rule-selected list fixed and asks whether the same learned graph score helps final ranking. A third tests both uses. A similarly sized model receiving summary numbers, without message passing, tests whether the graph computation earns its added cost. Success means recovering more recorded members in the final twenty answers, not merely increasing the number somewhere on the candidate list.
 
-Sources: Proposed, BioPathNet
+Sources: Proposed, P31, NBFNet
 
 ### Slide 18 — Recover members and trace supporting records
 
@@ -438,9 +467,9 @@ Sources: PrimeKG, TxGNN, BioPathNet, ULTRA, MOTIF
 
 ### Slide 19 — Recover knowledge. Trace support. Test the next idea.
 
-Our work is developing a way to reconstruct incomplete pathway knowledge and give investigators a traceable basis for prioritizing proteins. The experiments show a substantial contribution from graph learning, an incremental benefit from detailed path evidence, and a measurable opportunity from widening the candidate list. They also provide useful decisions about which tested architectural components to retain. The next objective is to learn a better candidate-selection procedure and compare it with the strongest current reference. Scientific interpretation remains essential: database coverage favors well-studied proteins, and a protein absent from a membership list may still be biologically relevant. We will disclose AI assistance, verify the analysis, and use the reserved pathways for the final fixed evaluation.
+Our work is developing a way to reconstruct incomplete pathway knowledge and give investigators a traceable basis for prioritizing proteins. The experiments show a substantial contribution from graph learning, an incremental benefit from detailed path evidence, and a modest but consistent benefit from considering two hundred fifty-six candidates. They also provide useful decisions about which tested architectural components to retain. The next objective is to test a graph model for candidate selection and ranking against this stronger reference. Scientific interpretation remains essential: database coverage favors well-studied proteins, and a protein absent from a membership list may still be biologically relevant. We will disclose AI assistance, verify the analysis, and use the reserved pathways for the final fixed evaluation.
 
-Sources: Study
+Sources: Study, P31
 
 ### Slide 20 — Two numbers that are easy to misread
 
@@ -452,4 +481,4 @@ Sources: Study
 
 ## Updating this guide
 
-Add P31 only after its protocol, result table, cohort and comparison have been checked. Preserve unsuccessful experiments and distinguish proposed architectures from completed results. No experiment code or original result files were changed for this presentation.
+P31’s protocol, implementation and result tables were reviewed. Add P32 results only after the same checks. Preserve unsuccessful experiments and distinguish proposed architectures from completed results. No experiment code or original result files were changed for this presentation.
