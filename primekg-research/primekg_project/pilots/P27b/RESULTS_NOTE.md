@@ -2,6 +2,10 @@
 
 21 November 2026. Plan: `EXPERIMENT_PLAN.md`, committed before any arm was fitted.
 
+**Read with the section "Corrections and checks after review" at the end.** Three statements below were
+narrowed, one self-test criterion was corrected, and two checks of the training code were added. No number in
+the tables changed.
+
 ## In plain language
 
 **What this experiment was.** P27a showed that path evidence adds about a point when a small model uses it to
@@ -134,3 +138,82 @@ on 1,274, worse on 1,396 and the same on 6,282.
 `EXPERIMENT_PLAN.md`, `protocol.json`, `p27b.py`, `recheck.py`, `figures.py`, `results/` (`decision.json`,
 `summary.csv`, `contrasts.csv`, `scores.csv.gz`, `joint_scores.csv.gz`, `training.csv`, `selftest.json`,
 `pipeline_gate.json`, `independent_recheck.json`), `figures/fig1_inside_or_late.{png,svg}`.
+
+## Corrections and checks after review
+
+Added 21 November 2026 after an external review of this note. The text above is left as first written.
+
+### Three statements narrowed
+
+1. **"The location of the evidence is not the lever" is too general.** What the experiment supports is: this
+   particular way of introducing evidence into the last two graph layers did not improve ranking over adding
+   it at the end. Other ways of integrating evidence were not tested.
+2. **"Only two layers were trainable, so evidence could spread one step" gives the wrong reason.** The reach
+   is one connection because of how the evidence enters, not because of the number of layers. It is added as
+   a standing input to both trainable layers. The first layer folds it into the candidate's own state; the
+   second passes that state to the candidate's neighbours. A candidate's score can therefore reflect the
+   evidence of candidates directly connected to it, and no further. Evidence written into the node state
+   before the first trainable layer would travel two connections with the same two layers.
+3. **"This repeats P27a's control in a second setting" should not be read as independent replication.** P27a
+   and P27b use the same pathways, graph, folds, clue draws and evidence tables. The agreement is consistency
+   across two modelling arrangements. Independent confirmation needs the reserved pathways.
+
+The comparison with frozen P27a does not isolate why joint training did worse. The note already says so; the
+"over-trusting" explanation stays a hypothesis.
+
+### One self-test criterion corrected
+
+The self-test required every new tensor to receive gradient. One new tensor cannot: the final bias of the rule
+scorer adds the same constant to every compared score, and a ranking loss ignores such a constant. This is
+the same property already recorded for the final bias of the scoring head. The test had passed that tensor
+on rounding noise (gradients of 2e-9 to 7e-9, against 2e-4 or more for the tensors that matter). The
+criterion now excludes it and reports its gradient (`results/selftest.json`, rerun; still passes). This is a
+correction to a check and does not touch any fitted model.
+
+### Two checks of the added training code
+
+The pipeline gate verifies the training loop with nothing added. It does not verify the added parts. Two
+checks were added for the late and inside arms, on fold 0 and seed 11, chosen before running.
+
+**Check 1: a free-running refit** (`refit_check.py`, `results/refit_check.json`). A second implementation,
+written separately (modules, message passing edge by edge, loss, training loop, top-20 count), was trained
+from the same starting point and compared with the committed result. Criteria set before running: equal hit
+counts in at least 98% of rows, fold Recall@20 within 0.10 points, and inside minus late within 0.10 points.
+
+| Arm | Rows with equal hits | Recall@20, refit | Recall@20, committed |
+| --- | ---: | ---: | ---: |
+| Late | 1,038 of 1,056 (98.3%) | 44.83% | 44.86% |
+| Inside | 998 of 1,056 (94.5%) | 45.09% | 45.07% |
+
+Inside minus late on this fold and seed: +0.27 refit, +0.21 committed. No hit count differed by more than
+one. **The 98% criterion failed for the inside arm.** The two recall criteria passed.
+
+**Check 2: a step-by-step comparison** (`refit_lockstep.py`, `results/refit_lockstep.json`), written to find
+out why. It repeats the committed training run and, at each of the 2,436 steps, gives the second
+implementation the same parameters and the same query, then compares the loss and every gradient. Rounding
+cannot accumulate, because the second implementation never takes a step of its own. Criteria set before
+running, all met in both arms:
+
+| Quantity | Late | Inside | Criterion |
+| --- | ---: | ---: | ---: |
+| Repeated run against the committed scores | 0 | 0 | below 1e-5 |
+| Largest loss difference at any step | 3.6e-7 | 6.0e-7 | below 1e-5 |
+| Largest gradient difference at any step | 4.8e-7 | 8.9e-7 | below 1e-5 |
+| Score difference with the final parameters | 3.8e-6 | 7.5e-6 | below 1e-4 |
+| Rows with equal hits, final parameters | 1,056 of 1,056 | 1,056 of 1,056 | all |
+
+**Reading.** The two implementations compute the same scores and the same gradients. The committed run is
+exactly repeatable with its own code. The free-running refit differs because rounding differences of about
+1e-7 per step grow over 2,436 optimiser steps. A likely contributor, not tested: the optimiser scales each
+update by the recent size of that parameter's gradient, so a parameter whose gradient is near zero can take a
+full-sized step in a direction set by rounding. Parameters that start at zero are in that position early in
+training; the inside arm has 1,041 of them and the late arm 17.
+
+**What it changes.** Nothing in the tables or the verdict. It adds one caution: an equivalent implementation
+moved a fold's Recall@20 by about 0.03 points and the fold's inside-minus-late difference by 0.05 points.
+Differences of a few hundredths of a point between these jointly trained systems should not be interpreted.
+The primary result, −0.08 [−0.20, +0.05], and its reading (no advantage within half a point) do not rest on
+differences of that size.
+
+**Still not done.** The refit covers one fold and one seed of two arms. The other arms and folds, and the
+P27a addendum, rest on the gates and on the shared code.

@@ -108,6 +108,11 @@ the system carried forward is separate.
    Recorded in full: the first run of the self-test failed because it required gradient on that final bias
    too. Its gradient was exactly zero in one arm and rounding noise in the others. The check was corrected to
    exclude that one tensor and now reports its gradient.
+
+   Recorded after the results (21 November 2026, from an external review): the corrected check still required
+   gradient on the final bias of the rule scorer, which adds a constant to every compared score in the same
+   way and cannot receive gradient from a ranking loss. It had passed on rounding noise (2e-9 to 7e-9). The
+   check now excludes that tensor as well and reports its gradient. No fitted model is affected.
 2. **Pipeline gate** (`results/pipeline_gate.json`). With nothing added, the new rows and training loop
    reproduce the committed strict MOTIF hits on all 1,584 rows of fold 0.
 

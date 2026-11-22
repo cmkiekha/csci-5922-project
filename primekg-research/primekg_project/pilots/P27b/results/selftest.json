@@ -35,32 +35,40 @@
   },
   "gradient_reaches": {
     "joint_none": {
-      "new_tensors": 4,
-      "new_tensors_with_gradient": 4,
+      "new_tensors": 3,
+      "new_tensors_with_gradient": 3,
       "network_tensors_with_gradient": 19,
       "network_tensors": 19,
-      "largest_gradient_of_final_score_bias": 0.0
+      "largest_gradient_of_final_score_bias": 0.0,
+      "largest_gradient_of_final_rule_scorer_bias": 1.862645149230957e-09,
+      "smallest_largest_gradient_of_required_new_tensors": 0.0006286657298915088
     },
     "joint_late": {
+      "new_tensors": 5,
+      "new_tensors_with_gradient": 5,
+      "network_tensors_with_gradient": 19,
+      "network_tensors": 19,
+      "largest_gradient_of_final_score_bias": 7.450580596923828e-09,
+      "largest_gradient_of_final_rule_scorer_bias": 4.6566128730773926e-09,
+      "smallest_largest_gradient_of_required_new_tensors": 0.00018983583140652627
+    },
+    "joint_inside": {
       "new_tensors": 6,
       "new_tensors_with_gradient": 6,
       "network_tensors_with_gradient": 19,
       "network_tensors": 19,
-      "largest_gradient_of_final_score_bias": 7.450580596923828e-09
-    },
-    "joint_inside": {
-      "new_tensors": 7,
-      "new_tensors_with_gradient": 7,
-      "network_tensors_with_gradient": 19,
-      "network_tensors": 19,
-      "largest_gradient_of_final_score_bias": 9.313225746154785e-10
+      "largest_gradient_of_final_score_bias": 9.313225746154785e-10,
+      "largest_gradient_of_final_rule_scorer_bias": 6.51925802230835e-09,
+      "smallest_largest_gradient_of_required_new_tensors": 0.0003315382928121835
     },
     "joint_scrambled": {
-      "new_tensors": 7,
-      "new_tensors_with_gradient": 7,
+      "new_tensors": 6,
+      "new_tensors_with_gradient": 6,
       "network_tensors_with_gradient": 19,
       "network_tensors": 19,
-      "largest_gradient_of_final_score_bias": 9.313225746154785e-10
+      "largest_gradient_of_final_score_bias": 9.313225746154785e-10,
+      "largest_gradient_of_final_rule_scorer_bias": 2.7939677238464355e-09,
+      "smallest_largest_gradient_of_required_new_tensors": 0.0003442021261435002
     }
   },
   "one_candidates_evidence_changed": {

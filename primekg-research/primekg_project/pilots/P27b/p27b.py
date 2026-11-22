@@ -357,11 +357,15 @@ def selftest():
             opt.step()
         opt.zero_grad()
         c.loss_fn(model(rows_[5]), rows_[5]).backward()
-        head_bias = list(model.net.model.entity_model.mlp.parameters())[-1]  # a ranking loss ignores a constant added to every score
+        # A ranking loss ignores a constant added to every compared score. Two tensors add such a constant: the final
+        # bias of the scoring head and the final bias of the rule scorer. Neither is required to receive gradient.
+        head_bias, rule_bias = list(model.net.model.entity_model.mlp.parameters())[-1], model.rho[-1].bias
         others = [p for p in model.network_parameters() if p is not head_bias]
-        reached[arm] = dict(new_tensors=len(model.new_parameters()), new_tensors_with_gradient=int(sum(p.grad is not None and float(p.grad.abs().max()) > 0 for p in model.new_parameters())),
+        new = [p for p in model.new_parameters() if p is not rule_bias]
+        reached[arm] = dict(new_tensors=len(new), new_tensors_with_gradient=int(sum(p.grad is not None and float(p.grad.abs().max()) > 0 for p in new)),
                             network_tensors_with_gradient=int(sum(p.grad is not None and float(p.grad.abs().max()) > 0 for p in others)), network_tensors=len(others),
-                            largest_gradient_of_final_score_bias=float(head_bias.grad.abs().max()))
+                            largest_gradient_of_final_score_bias=float(head_bias.grad.abs().max()), largest_gradient_of_final_rule_scorer_bias=float(rule_bias.grad.abs().max()),
+                            smallest_largest_gradient_of_required_new_tensors=float(min(p.grad.abs().max() for p in new)))
     out["gradient_reaches"] = reached
 
     # what "inside" can do that "late" cannot: one candidate's evidence moves other candidates' scores
