@@ -77,8 +77,10 @@ resampled means and the table above uses interpolated percentiles.
 - No adoption decision since P26 rested on an upper end. The two adopted changes (path evidence, the wider
   list) passed on their lower ends, where the method is close to nominal. The narrowest case was the P31
   wider list on hard input, lower end +0.24.
-- The upper-end shortfall means the differences have a longer right tail than a symmetric interval allows:
-  a few pathways gain a great deal.
+- The shortfall is larger at the upper end than at the lower end. The calibration does not identify the
+  cause; a right-skewed distribution of pathway differences is one candidate. (Corrected 22 November 2026
+  after external review. An earlier version attributed the shortfall to "a symmetric interval"; percentile
+  intervals need not be symmetric.)
 
 ## Limits
 

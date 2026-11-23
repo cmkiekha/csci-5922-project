@@ -1,0 +1,35 @@
+[
+ {
+  "reference": "base",
+  "compared": "learned",
+  "input": "hard",
+  "reference_hits": 82025,
+  "kept": 78869,
+  "lost": 3156,
+  "gained": 2951,
+  "compared_hits": 81820,
+  "net": -205
+ },
+ {
+  "reference": "base",
+  "compared": "learned",
+  "input": "clean",
+  "reference_hits": 88269,
+  "kept": 85228,
+  "lost": 3041,
+  "gained": 1757,
+  "compared_hits": 86985,
+  "net": -1284
+ },
+ {
+  "reference": "base",
+  "compared": "oracle_all",
+  "input": "hard",
+  "reference_hits": 82025,
+  "kept": 78845,
+  "lost": 3180,
+  "gained": 5475,
+  "compared_hits": 84320,
+  "net": 2295
+ }
+]

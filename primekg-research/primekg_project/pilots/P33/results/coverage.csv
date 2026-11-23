@@ -1,0 +1,13 @@
+condition,arm,coverage,list_ceiling
+clean,base,76.81,66.18
+clean,learned,75.64,65.36
+clean,removal,75.89,65.54
+clean,shuffled,76.74,66.13
+hard,base,72.92,63.68
+hard,learned,72.46,63.26
+hard,oracle_all,74.0,64.36
+hard,oracle_evidence,72.92,63.68
+hard,oracle_graph,72.92,63.68
+hard,oracle_rules,74.0,64.36
+hard,removal,72.73,63.46
+hard,shuffled,72.34,63.3

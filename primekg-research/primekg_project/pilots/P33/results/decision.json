@@ -1,0 +1,23 @@
+{
+ "primary": {
+  "contrast": "learned minus base, hard input",
+  "estimate": -0.286,
+  "low": -0.454,
+  "high": -0.14,
+  "passed": false
+ },
+ "clean_safeguard": {
+  "contrast": "learned minus base, clean input",
+  "estimate": -0.854,
+  "low": -1.041,
+  "high": -0.693,
+  "passed": false
+ },
+ "oracle_room": {
+  "estimate": 1.113,
+  "low": 0.919,
+  "high": 1.342
+ },
+ "share_of_oracle_gain_attained": -0.257,
+ "base_reproduces_record": true
+}

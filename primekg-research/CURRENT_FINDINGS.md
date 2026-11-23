@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 22 November 2026, after the package port and CAL1.** This page states only what stands now. It
+**Last updated 22 November 2026, after P33 (learned input reliability).** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -83,6 +83,17 @@ still use the permitted pathway records.
 | A learned gate on the network's messages | −0.07 [−0.20, +0.05] | P20 |
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
 | Rules that detect and remove the wrong clue | Gain on hard input, loss on clean input | P25 |
+| A learned estimate of each supplied protein's reliability, used as a weight in the rules, the network's query links and the evidence pooling; nothing retrained | −0.29 [−0.45, −0.14] hard; −0.85 [−1.04, −0.69] clean | P33 |
+
+## What the wrong input costs (P33)
+
+Telling the current system which supplied protein is wrong and giving it zero weight gains +1.11 points
+[+0.92, +1.34] on hard input. This is an upper bound on any handling of the wrong input. Doing so in the graph
+network alone gains +0.91, in the rules alone +0.87, in the path evidence alone +0.61: the stages carry the
+same damage redundantly. The other 2.50 points between hard input (46.14%) and clean input (49.75%) are the
+missing fifth member. A trained estimator separates substitutes from genuine inputs with an area under the
+curve of 0.93, but the substitutes it catches do little damage and the ones it misses do the most
+(`primekg_project/pilots/P33/RESULTS_NOTE.md`; the last statement is from an undeclared breakdown).
 
 ## Not yet established
 
@@ -111,13 +122,17 @@ still use the permitted pathway records.
    in `../primekg-pathway-completion/`. Primary comparison: the complete procedure (the network used both to
    choose the 256 candidates and as an input to the final ordering) against the current system. Declared
    secondaries: selection only and ordering only. Comparator: a non-graph model given the rule scores and
-   the path counts.
+   the path counts. Added after external review: an arm that keeps the five supplied proteins' signals
+   separate against a matched arm that merges them at the start, and a refit control run alongside. From
+   P33: the combination of sources is to be learned from the ranking loss, with no genuineness label.
 2. **P32 needs a GPU or a many-core machine.** One training step on the real graph takes 1.0 to 1.4 seconds
    on two cores (`primekg_project/pilots/P31/results/p32_timing_probe.json`).
-3. **The interval has been checked (CAL1).** The percentile interval contains the truth 92.4% to 94.8% of the
-   time and its lower end is above the truth 2.1% to 3.2% of the time, so the adoption rule behaves as
-   intended. Proposed for P32 and the confirmation, to be fixed before either is scored: two-sided intervals
-   at nominal 98%, adoption rule unchanged (`primekg_project/pilots/CAL1/RESULTS_NOTE.md`).
+3. **The interval has been checked (CAL1), and the procedure is not yet fixed.** The percentile interval
+   contains the truth 92.4% to 94.8% of the time and its lower end is above the truth 2.1% to 3.2% of the
+   time; no method met CAL1's full rule. An external review (stored in
+   `primekg_project/pilots/P32/review_sources/`) proposes a second calibration for the 94-group confirmation
+   design and one primary procedure in place of CAL1's two-level proposal. To be fixed before P32's outer
+   folds are read (`primekg_project/pilots/P32/REVIEW_ASSESSMENT.md`).
 4. Not yet run: one evaluation of the current system on the development pathways under a rule declared in
    advance. Then choose the complete procedure and score the 125 reserved pathways once.
 5. P29's declared training budget remains unrun; stage 1 gave no reason to prioritise it.
