@@ -1,0 +1,31 @@
+{
+ "separate_minus_merged_hard": {
+  "mean of 5, 10, 15": [
+   0.134,
+   0.053,
+   0.213
+  ],
+  "5": [
+   0.069,
+   -0.007,
+   0.148
+  ],
+  "10": [
+   0.135,
+   0.032,
+   0.233
+  ],
+  "15": [
+   0.196,
+   0.08,
+   0.315
+  ]
+ },
+ "largest_difference_from_saved_points": 0.0005,
+ "rows": 268560,
+ "pathways": 746,
+ "groups": 436,
+ "rows_per_fitted_arm_input_and_length": [
+  8952
+ ]
+}
