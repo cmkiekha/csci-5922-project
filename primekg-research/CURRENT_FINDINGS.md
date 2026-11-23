@@ -1,8 +1,12 @@
 # Current findings
 
-**Last updated 22 November 2026, after P31.** This page states only what stands now. It
+**Last updated 22 November 2026, after the package port and CAL1.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
+
+The runnable code for the current system is `../primekg-pathway-completion/` (the mentor's refactored package,
+extended). Refitted from scratch it reproduces every per-query result of the strict rerun, P27a and P31
+(107,424 of 107,424 rows). `../alsayed_original/` is version 1.0 of that package, unchanged.
 
 For a reader new to the project there is a four-page brief with figures:
 `mentor_brief/PrimeKG_Findings_Brief.pdf`. It describes the position after P27b; this page is more recent.
@@ -50,9 +54,10 @@ retrained for the longer list.
 pathways have more than 20 hidden members. Of the 33.2 points between that and 46.14%, 15.7 are lost because
 hidden members are not on the 256-candidate list (the best reordering of that list would reach 63.68%) and
 17.5 are lost in ordering the list. Widening the list moved 9.6 points of hidden members onto it, and about
-one in ten of those reaches the reported 20 (`P31/results/descriptive.json`). On the one draw audited by
-identity, 1,031 previously recovered members left the top 20 while 613 other members from the same list and
-651 newly listed members entered it (`P31/results/identity_audit.json`). The two ceilings are upper bounds,
+one in ten of those reaches the reported 20 (`P31/results/descriptive.json`). Audited by identity over all four
+draws, 4,204 previously recovered members left the top 20 while 2,324 other members from the same list and
+2,562 newly listed members entered it; of the newly listed proteins that reach the top 20, about one in
+five is a recorded member (`P31/results/identity_audit_all_draws.json`). The two ceilings are upper bounds,
 not gains a model is certain to reach.
 
 The P28 rows are in different units from the rows above them (falls in a candidate's lead, not Recall@20) and
@@ -101,17 +106,18 @@ still use the permitted pathway records.
 
 ## Next
 
-1. **P32, the architectural experiment, is scheduled and does not depend on any further result.** A
-   query-conditioned graph network over the whole graph, scored as fixed rule score plus a learned correction
-   that starts at zero. P31 sets three points for its plan: the primary measure is final Recall@20, because
-   the net gain in recall was about 5% of the gain in list coverage; the network's score is tested both for
-   forming the list and as an input to the final ranking, in matched arms; and the reference is the
-   256-candidate system above (`primekg_project/pilots/P31/RESULTS_NOTE.md`).
+1. **P32, the architectural experiment, is designed and not run.** A query-conditioned graph network over
+   the whole graph, scored as fixed rule score plus a learned correction that starts at zero, built as arms
+   in `../primekg-pathway-completion/`. Primary comparison: the complete procedure (the network used both to
+   choose the 256 candidates and as an input to the final ordering) against the current system. Declared
+   secondaries: selection only and ordering only. Comparator: a non-graph model given the rule scores and
+   the path counts.
 2. **P32 needs a GPU or a many-core machine.** One training step on the real graph takes 1.0 to 1.4 seconds
-   on this project's 2-core machine, which puts one retriever at about 5.6 hours and the 15 to 45 the design
-   needs at 3.5 to 10.5 days (`primekg_project/pilots/P31/results/p32_timing_probe.json`).
-3. Settle the interval's calibration. This needs no new model and can proceed on the present machine while
-   P32's compute is arranged. Then choose the complete procedure and freeze the protocol for the single
-   reserved-pathway confirmation. Prediction and explanation remain separate declared claims.
-4. P29's declared training budget (about two days of an 8-core machine) remains unrun; stage 1 gave no
-   reason to prioritise it.
+   on two cores (`primekg_project/pilots/P31/results/p32_timing_probe.json`).
+3. **The interval has been checked (CAL1).** The percentile interval contains the truth 92.4% to 94.8% of the
+   time and its lower end is above the truth 2.1% to 3.2% of the time, so the adoption rule behaves as
+   intended. Proposed for P32 and the confirmation, to be fixed before either is scored: two-sided intervals
+   at nominal 98%, adoption rule unchanged (`primekg_project/pilots/CAL1/RESULTS_NOTE.md`).
+4. Not yet run: one evaluation of the current system on the development pathways under a rule declared in
+   advance. Then choose the complete procedure and score the 125 reserved pathways once.
+5. P29's declared training budget remains unrun; stage 1 gave no reason to prioritise it.

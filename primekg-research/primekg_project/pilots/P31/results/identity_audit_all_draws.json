@@ -1,0 +1,106 @@
+{
+  "scope": "746 training pathways, four clue draws, three seeds; A = today's list, B = 256-candidate rule list, same path-evidence scorer; scores from the refactored package's strict run",
+  "rows": 17904,
+  "hit_counts_equal_to_recorded": {
+    "system_a": 17904,
+    "system_b": 17904
+  },
+  "clean": {
+    "counts": {
+      "hidden": 230376,
+      "hits_a": 87410,
+      "hits_b": 88269,
+      "kept": 83378,
+      "lost": 4032,
+      "gained_from_todays_list": 2558,
+      "gained_from_newly_listed": 2333,
+      "top20_b_newly_listed_nonmembers": 6487
+    },
+    "net_change_in_hits": 859,
+    "recall_points": {
+      "lost": -1.6215786987535785,
+      "gained_from_todays_list": 0.9560398535993402,
+      "gained_from_newly_listed": 1.2324274506187776,
+      "net": 0.5668886054645412
+    },
+    "by_draw": {
+      "20": {
+        "lost": 966,
+        "gained_from_todays_list": 613,
+        "gained_from_newly_listed": 593,
+        "net": 240
+      },
+      "21": {
+        "lost": 1139,
+        "gained_from_todays_list": 696,
+        "gained_from_newly_listed": 584,
+        "net": 141
+      },
+      "22": {
+        "lost": 984,
+        "gained_from_todays_list": 614,
+        "gained_from_newly_listed": 633,
+        "net": 263
+      },
+      "23": {
+        "lost": 943,
+        "gained_from_todays_list": 635,
+        "gained_from_newly_listed": 523,
+        "net": 215
+      }
+    },
+    "newly_listed_proteins_in_b_top20": {
+      "members": 2333,
+      "nonmembers": 6487
+    }
+  },
+  "hard": {
+    "counts": {
+      "hidden": 230376,
+      "hits_a": 81343,
+      "hits_b": 82025,
+      "kept": 77139,
+      "lost": 4204,
+      "gained_from_todays_list": 2324,
+      "gained_from_newly_listed": 2562,
+      "top20_b_newly_listed_nonmembers": 9395
+    },
+    "net_change_in_hits": 682,
+    "recall_points": {
+      "lost": -1.685002997233001,
+      "gained_from_todays_list": 0.9259829876713569,
+      "gained_from_newly_listed": 1.2163101272878543,
+      "net": 0.45729011772621675
+    },
+    "by_draw": {
+      "20": {
+        "lost": 1031,
+        "gained_from_todays_list": 613,
+        "gained_from_newly_listed": 651,
+        "net": 233
+      },
+      "21": {
+        "lost": 1032,
+        "gained_from_todays_list": 581,
+        "gained_from_newly_listed": 585,
+        "net": 134
+      },
+      "22": {
+        "lost": 1059,
+        "gained_from_todays_list": 527,
+        "gained_from_newly_listed": 661,
+        "net": 129
+      },
+      "23": {
+        "lost": 1082,
+        "gained_from_todays_list": 603,
+        "gained_from_newly_listed": 665,
+        "net": 186
+      }
+    },
+    "newly_listed_proteins_in_b_top20": {
+      "members": 2562,
+      "nonmembers": 9395
+    }
+  }
+}
