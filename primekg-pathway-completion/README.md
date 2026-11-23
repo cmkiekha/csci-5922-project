@@ -62,7 +62,7 @@ python -m pathway_completion all            # about 85 minutes; writes cache/ an
 | `extend` | path evidence for every scored query; for single folds also clean input and the 256-candidate list |
 | `evaluate` | nested cross-fitted arms on training pathways; summaries, paired contrasts, and a per-query comparison with `results/recorded/` |
 
-**Version 1.0 replay.** Set `STRICT = False` in `config.py`. `all` then runs `prepare`, `fit`, `crossfit`, `score`, `evaluate` under the original rule (only the query's overlap group masked) in about 21 minutes, including the development evaluation and `python -m pathway_completion demo`.
+**Version 1.0 replay.** Set `STRICT = False` in `config.py`. `all` then runs `prepare`, `fit`, `crossfit`, `score`, `evaluate` under the original rule (only the query's overlap group masked) in about 25 minutes, including the development evaluation; `python -m pathway_completion demo` then works as before.
 
 ## Reproducibility
 

@@ -38,7 +38,7 @@ To see exactly what changed in the package: `git diff --no-index alsayed_origina
 | Version 1.0 as received: tests; recorded rows against the project's committed rows; whole pipeline from scratch | 8 of 8; 62,664 of 62,664 training rows and 7,236 of 7,236 comparable development rows identical; all 62,664 training hit counts reproduced in 25 minutes |
 | Revised package, stricter rule, everything refitted from scratch (90 fine-tuning runs, 15 held-out sets, 15 evidence scorers) | 107,424 of 107,424 recorded per-query hit counts; no mismatch in twelve arm-and-input cells |
 | First fold: refitted network scores against the originals | Identical on 528 queries, hard and clean input |
-| Revised package with `STRICT = False` | 62,664 of 62,664 version 1.0 training rows; development as in version 1.0 |
+| Revised package with `STRICT = False`, from scratch from the packaged zip | 62,664 of 62,664 version 1.0 training rows in 25 minutes; development as in version 1.0 |
 | Tests | 12 of 12 |
 | Run time | About 85 minutes on two cores (version 1.0: 21) |
 
