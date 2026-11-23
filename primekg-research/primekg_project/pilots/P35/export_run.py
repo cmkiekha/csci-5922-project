@@ -1,9 +1,10 @@
 """Archive local reference deltas, fitted weights, score audit and reproducibility metadata."""
 import hashlib
+import io
 import json
 import platform
 import sys
-from zipfile import ZipFile,ZIP_DEFLATED
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import numpy
 import pandas as pd
 import scipy
@@ -16,7 +17,8 @@ from train import OUT
 def archive(dest,paths):
     with ZipFile(dest,'w',compression=ZIP_DEFLATED,compresslevel=6) as z:
         for path in paths:
-            z.write(path,arcname=path.name)
+            info=ZipInfo(path.name,date_time=(1980,1,1,0,0,0))
+            z.writestr(info,path.read_bytes(),compress_type=ZIP_DEFLATED,compresslevel=6)
 
 
 def main():
@@ -33,12 +35,18 @@ def main():
         expected={k for k,p in model.named_parameters() if p.requires_grad}
         assert set(delta)<=expected
         compact=CACHE/f'outer0_motif_changed_{s}.pt'
-        save(delta,compact)
+        buffer=io.BytesIO()
+        torch.save(delta,buffer)
+        compact.write_bytes(buffer.getvalue())
         archive(files/f'reference_seed{s}.zip',[compact,CACHE/f'scorer_{s}.pt'])
+        if '--references-only' in sys.argv[2:]:
+            continue
         for h in [0,1]:
             names=[CACHE/f'h{h}_s{s}_{arm}_{mode}_last.pt' for arm in ['separate','nongraph'] for mode in ['ordinary','paired']]
             if s==11: names += [CACHE/f'six_h{h}_{mode}_last.pt' for mode in ['full','uniform','learned']]
             archive(files/f'corrections_seed{s}_half{h}.zip',names)
+    if '--references-only' in sys.argv[2:]:
+        return
     rows=pd.concat([pd.read_csv(CACHE/'audit'/f'baseline_half{h}.csv.gz') for h in [0,1]],ignore_index=True)
     raw=pd.read_csv(OUT/'ordinary_predictions.csv.gz')
     ref=raw[raw.arm=='base']
