@@ -13,6 +13,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('package',type=Path)
     p.add_argument('--workers',type=int,default=2)
+    p.add_argument('--local-reference',action='store_true',help='Run the separately documented sensitivity study against a reconstructed baseline.')
     args=p.parse_args()
     if args.workers<1: p.error('--workers must be positive')
     package=args.package.resolve()
@@ -20,6 +21,10 @@ def main():
     logs=cache/'logs'
     logs.mkdir(exist_ok=True,parents=True)
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
+    if args.local_reference:
+        env['P35_LOCAL_REFERENCE']='1'
+    else:
+        env.pop('P35_LOCAL_REFERENCE',None)
     def job(task):
         script,argv,marker=task
         if marker.exists(): return
@@ -34,6 +39,11 @@ def main():
     parallel([('reference.py',[f],cache/(f'scorer_inputs_{f}.pt' if f else 'net_0_31.pt')) for f in range(5)])
     job(('reference.py',['scorer'],cache/'scorer_31.pt'))
     parallel([('queries.py',[h],cache/f'half{h}.pt') for h in (0,1)])
+    import pandas as pd
+    for h in (0,1):
+        audit=pd.read_csv(cache/'audit'/f'baseline_half{h}.csv.gz')
+        if (audit.hits_x!=audit.hits_y).any() and not args.local_reference:
+            raise RuntimeError('The earlier prepared cache differs from the archive. See reference audit.')
     jobs=[]
     for seed in (11,17,31):
         for arm,mode in [('base','frozen'),('separate','ordinary'),('separate','paired'),('nongraph','ordinary'),('nongraph','paired')]:
@@ -42,6 +52,7 @@ def main():
                 jobs.append(('train.py',[half,seed,arm,mode],HERE/'results'/'runs'/(key+'.json')))
     parallel(jobs)
     subprocess.run([sys.executable,str(HERE/'analyse.py')],check=True,env=env)
+    subprocess.run([sys.executable,str(HERE/'opportunity.py'),str(package)],check=True,env=env)
 
 
 if __name__=='__main__':

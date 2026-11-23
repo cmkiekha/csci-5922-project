@@ -1,5 +1,5 @@
 """Create the two strictly disjoint training/evaluation halves and their paired episodes."""
-from dataclasses import replace
+import os
 import numpy as np
 import torch
 from reference import B, C, CACHE, SEEDS, data, evidence, fusion, load_reference, p33, p34, save
@@ -90,7 +90,7 @@ def record(kg, clues, cand, m, r, u, omitted, reference):
     ix,val=p34.operator(graph)
     truth=kg.member[u].indices
     assert len(cand)==len(np.unique(cand))==256 and not np.intersect1d(cand,omitted).size
-    return dict(path=int(kg.ids[u]),group=int(kg.groups[u]),cand=cand.astype("int32"),target=np.isin(cand,truth),
+    return dict(path=int(kg.ids[u]),group=int(kg.groups[u]),clues=np.array(clues,copy=True),cand=cand.astype("int32"),target=np.isin(cand,truth),
                 den=len(np.setdiff1d(truth,omitted)),tie=tie,ev=ev,ref=ref,n=int(graph.num_nodes),
                 nodes=np.arange(6,6+len(cand),dtype=np.int64),op_idx=ix,op_val=val)
 
@@ -123,7 +123,12 @@ def prepare_half(which):
     matched=mine.merge(archive,on=['condition','path','draw','seed'],validate='one_to_one')
     mismatches=int((matched.hits_x!=matched.hits_y).sum())
     print('reference check, half',which,'matched',len(matched),'mismatches',mismatches,flush=True)
-    assert len(matched)==len(mine) and mismatches==0
+    assert len(matched)==len(mine)
+    audit_dir=CACHE/'audit'
+    audit_dir.mkdir(exist_ok=True)
+    matched.to_csv(audit_dir/f'baseline_half{which}.csv.gz',index=False)
+    if mismatches and os.environ.get('P35_LOCAL_REFERENCE')!='1':
+        raise RuntimeError('The rebuilt reference differs from the archive. See the per-query audit.')
     pairs=[]
     for spec in paired_specs(kg,part):
         u,v=spec['u'],spec['v']

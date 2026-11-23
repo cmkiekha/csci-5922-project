@@ -75,7 +75,9 @@ def main():
     raw.groupby(['condition','model','seed']).apply(lambda s:s.groupby('path').recall.mean().mean(),include_groups=False).rename('recall').to_csv(ROOT/'by_seed.csv')
     p.reset_index().to_csv(ROOT/'per_pathway.csv',index=False)
     for tag,frame in [('ordinary',raw),('paired',pair)]:
-        frame[~((frame.arm=='base') & (frame.passes!=5))].to_csv(ROOT/f'{tag}_predictions.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+        export=frame[~((frame.arm=='base') & (frame.passes!=5))].copy()
+        export.loc[export.arm=='base','passes']=0
+        export.to_csv(ROOT/f'{tag}_predictions.csv.gz',index=False,compression={'method':'gzip','mtime':0})
     timings=pd.DataFrame([json.loads(f.read_text()) for f in sorted((ROOT/'runs').glob('*.json'))])
     timings.to_csv(ROOT/'compute.csv',index=False)
     print('pathways',n_paths,'groups',raw.group.nunique())
