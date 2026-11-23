@@ -55,13 +55,17 @@ def analyse(work: Path, out: Path, C, summarize) -> None:
     fits.to_csv(out / "fits.csv", index=False)
     cost = fits.groupby("arm")[["seconds", "first_loss", "last_loss"]].mean().round(4)
 
+    complete = len(parts) == C.FOLDS and check["equal_hits"] == check["rows_recorded"] == check["rows_recomputed"]
+    verdict = lambda passed: bool(passed) if complete else None  # noqa: E731  no decision from incomplete folds
     c = contrasts.set_index(["condition", "left", "right"])
     claim, system, clean = c.loc[("hard", "separate", "merged")], c.loc[("hard", "separate", "base")], c.loc[("clean", "separate", "base")]
     decision = dict(
-        architectural_claim=dict(contrast="separate minus merged, hard input", estimate=claim.estimate, low=claim.low, high=claim.high, supported=bool(claim.low > 0)),
-        system_hard=dict(contrast="separate minus base, hard input", estimate=system.estimate, low=system.low, high=system.high, passed=bool(system.low > 0)),
-        system_clean=dict(contrast="separate minus base, clean input", estimate=clean.estimate, low=clean.low, high=clean.high, passed=bool(clean.low > -0.5)),
+        architectural_claim=dict(contrast="separate minus merged, hard input", estimate=claim.estimate, low=claim.low, high=claim.high, supported=verdict(claim.low > 0)),
+        system_hard=dict(contrast="separate minus base, hard input", estimate=system.estimate, low=system.low, high=system.high, passed=verdict(system.low > 0)),
+        system_clean=dict(contrast="separate minus base, clean input", estimate=clean.estimate, low=clean.low, high=clean.high, passed=verdict(clean.low > -0.5)),
+        complete=bool(complete), folds=len(parts),
         base_reproduces_record=bool(check["equal_hits"] == check["rows_recorded"] == check["rows_recomputed"]),
+        folds_taken_from_p34b_checkpoints=[i for i, p in enumerate(parts) if "source" in p],
         near_fallbacks=[int(sum(p["fallbacks"] for p in parts)), int(sum(p["near"] for p in parts))],
         passes=json.load(open(out / "selection.json"))["passes"])
     json.dump(decision, open(out / "decision.json", "w"), indent=1)
