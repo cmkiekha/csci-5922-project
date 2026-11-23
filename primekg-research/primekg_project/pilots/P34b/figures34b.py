@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import pandas as pd
 
 P = Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ for ax, (kind, name) in zip(axes, (("hard", "One input wrong"), ("clean", "All i
     style(ax)
     base = levels.loc[(kind, "base", PASSES[0])].estimate
     ax.axhline(base, color=INK2, linewidth=1.2, linestyle=(0, (4, 3)), zorder=2)
-    ax.text(15.25, base, "current\nsystem", va="center", ha="left", fontsize=8.4, color=INK2)
+    ax.text(17.5, base, "current system", va="bottom", ha="right", fontsize=8.4, color=INK2)
     for arm, color, label in (("separate", BLUE, "five separate signals"), ("merged", ORANGE, "one merged signal"), ("nongraph", MUTED, "no graph")):
         y = [levels.loc[(kind, arm, p)].estimate for p in PASSES]
         ax.plot(PASSES, y, color=color, linewidth=2, marker="o", markersize=6.5, markeredgecolor=SURFACE, markeredgewidth=1.5, zorder=3, label=label)
@@ -41,16 +42,19 @@ for ax, (kind, name) in zip(axes, (("hard", "One input wrong"), ("clean", "All i
     ax.set_xlim(4, 17.6)
     ax.set_xlabel("Passes through the training queries", color=INK2)
     ax.set_title(name, fontsize=9.8, color=INK, loc="left")
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.1))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%.1f"))
+    ax.set_ylim(base - 0.2, base + 0.42)
 axes[0].set_ylabel("Recall@20 (%)", color=INK2)
 axes[0].legend(frameon=False, fontsize=8.6, loc="best")
 fig.subplots_adjust(top=0.76, left=0.075, right=0.955, bottom=0.14, wspace=0.26)
 fig.text(0.012, 0.975, titles[0], fontsize=11.5, fontweight="bold", va="top", ha="left")
-fig.text(0.012, 0.905, "Every model trained identically for 15 passes and scored on the held-out fold after 5, 10 and 15. 746 training pathways, three seeds.", fontsize=8.8, color=INK2, va="top", ha="left")
+fig.text(0.012, 0.905, "Every model trained identically for 15 passes and scored on the held-out fold after 5, 10 and 15. Note the scale: each panel spans 0.6 points.", fontsize=8.8, color=INK2, va="top", ha="left")
 fig.savefig(P / "figures" / "fig1_recall_by_training_length.png", dpi=200)
 fig.savefig(P / "figures" / "fig1_recall_by_training_length.svg")
 
 # Figure 2: separate minus merged at matched training
-rows = [("Mean of the three lengths (primary)", "mean of 5, 10, 15", INK)] + [(f"After {p} passes", str(p), BLUE) for p in PASSES]
+rows = [("Mean of three lengths (primary)", "mean of 5, 10, 15", INK)] + [(f"After {p} passes", str(p), BLUE) for p in PASSES]
 fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.1), facecolor=SURFACE, sharey=True)
 for ax, (kind, name) in zip(axes, (("hard", "One input wrong"), ("clean", "All inputs genuine"))):
     style(ax, "x")
@@ -67,14 +71,14 @@ for ax, (kind, name) in zip(axes, (("hard", "One input wrong"), ("clean", "All i
     ax.tick_params(axis="y", labelcolor=INK)
     ax.set_title(name, fontsize=9.8, color=INK, loc="left")
     ax.set_xlabel("Separate minus merged, Recall@20 (points)", color=INK2)
-fig.subplots_adjust(top=0.72, left=0.25, right=0.985, bottom=0.17, wspace=0.08)
+fig.subplots_adjust(top=0.72, left=0.245, right=0.985, bottom=0.17, wspace=0.08)
 fig.text(0.012, 0.97, titles[1], fontsize=11.5, fontweight="bold", va="top", ha="left")
-fig.text(0.012, 0.885, "Same network, same weights count, same training; the only difference is whether the five inputs' signals are kept apart. 95% intervals.", fontsize=8.8, color=INK2, va="top", ha="left")
+fig.text(0.012, 0.885, "Same network, same number of weights, same training; the only difference is whether the five inputs' signals are kept apart. 95% intervals.", fontsize=8.8, color=INK2, va="top", ha="left")
 fig.savefig(P / "figures" / "fig2_matched_training.png", dpi=200)
 fig.savefig(P / "figures" / "fig2_matched_training.svg")
 
 # Figure 3: every combination of lengths, hard input
-fig, ax = plt.subplots(figsize=(6.4, 3.9), facecolor=SURFACE)
+fig, ax = plt.subplots(figsize=(7.4, 3.9), facecolor=SURFACE)
 ax.set_facecolor(SURFACE)
 g = grid.set_index(["separate_passes", "merged_passes"])
 top = max(abs(grid.estimate).max(), 0.01)

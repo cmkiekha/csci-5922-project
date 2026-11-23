@@ -1,0 +1,54 @@
+{
+ "complete": true,
+ "folds": 5,
+ "pathways": 746,
+ "gate2_rows_equal_to_p34": [
+  43200,
+  43200
+ ],
+ "primary": {
+  "contrast": "separate minus merged, hard input, mean of three matched lengths",
+  "estimate": 0.134,
+  "low": 0.053,
+  "high": 0.213,
+  "supported": true
+ },
+ "matched_lengths_hard": {
+  "5": [
+   0.069,
+   -0.007,
+   0.148
+  ],
+  "10": [
+   0.135,
+   0.032,
+   0.233
+  ],
+  "15": [
+   0.196,
+   0.08,
+   0.315
+  ]
+ },
+ "grid_hard": {
+  "smallest": 0.022,
+  "largest": 0.235,
+  "intervals_above_zero": 6,
+  "of": 9
+ },
+ "identity_audit": {
+  "reference": "base",
+  "compared": "separate after 15 passes",
+  "input": "hard",
+  "reference_hits": 82025,
+  "kept": 78121,
+  "lost": 3904,
+  "gained": 4670,
+  "net": 766
+ },
+ "mean_fit_seconds_15_passes": {
+  "merged": 305.5,
+  "nongraph": 145.4,
+  "separate": 873.9
+ }
+}

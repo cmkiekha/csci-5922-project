@@ -572,6 +572,17 @@
     "source": "primekg_project/pilots/P34/RESULTS_NOTE.md; P34/EXPERIMENT_PLAN.md; P34/REVIEW_ASSESSMENT.md; P34/review_sources/*; P34/results/*; P34/figures/*"
   },
   {
+    "experiment": "P34b",
+    "track": "Pathway",
+    "status": "Completed; training pathways, strict evidence policy, 256 candidates fixed; controlled comparison, no selection; not an adoption test",
+    "objective": "Test whether keeping the five supplied proteins' signals separate still improves ordering when the separate and merged networks receive identical training and no training length is selected.",
+    "implementation": "Plan committed before any code and before P34's last two folds. Models, weights, loss, optimiser and data are P34's; every arm fitted by P34's code for 15 passes in every fold and seed, with the test fold scored after 5, 10 and 15. Primary: separate minus merged on hard input, each arm averaged over the three lengths. Secondary: each matched length; all nine pairs of lengths; the no-graph model; each arm against the current system. Gates: a 5-pass checkpoint is bit-identical to a 5-pass fit; P34's saved rows for folds 0 to 2 reproduced in 43,200 of 43,200 cases.",
+    "result": "Primary, hard input: +0.13 points (+0.05,+0.21); seeds +0.25, +0.06, +0.09. Matched lengths: +0.07 (−0.01,+0.15) after 5 passes, +0.14 (+0.03,+0.23) after 10, +0.20 (+0.08,+0.32) after 15. All nine pairs of lengths positive, +0.02 to +0.23; six intervals above zero; the largest is the pair P34 used. Clean input: +0.07 (−0.03,+0.17). Separate minus the no-graph model: +0.15 (−0.11,+0.44). Recall on hard input after 5, 10, 15 passes: separate 46.32, 46.43, 46.49; merged 46.25, 46.30, 46.29; current system 46.14. One 15-pass fit: separate 874 s, merged 306 s.",
+    "interpretation": "Keeping sources separate has an isolated, small effect on ordering when one input is wrong: an eighth of a point at equal training, with every seed and every pair of lengths positive. P34 overstated its size (the matched average is 57% of P34's tuned contrast), not its direction. The advantage grows with training and had not stopped growing at 15 passes. No difference is shown on clean input, and no advantage over the no-graph model is shown (a low-power comparison, not evidence of equivalence). The lower end of the primary interval is +0.05, unadjusted; the consistent pattern carries the result. No system change follows.",
+    "next_step": "Wider context at fixed outputs: signals allowed through permitted proteins outside the 256 candidates, separate against merged at matched and longer training. Needs more compute than the two-core workspace. Adoption would need nested selection of training length and CAL2.",
+    "source": "primekg_project/pilots/P34b/RESULTS_NOTE.md; P34b/EXPERIMENT_PLAN.md; P34b/results/*; P34b/figures/*; P34/REVIEW_ASSESSMENT.md"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

@@ -1,0 +1,10 @@
+file,arm,passes,rows,equal
+fold0.pt,separate,15,4752,4752
+fold0.pt,merged,5,4752,4752
+fold0.pt,nongraph,5,4752,4752
+fold1.pt,separate,15,5400,5400
+fold1.pt,merged,5,5400,5400
+fold1.pt,nongraph,5,5400,5400
+fold2.pt,separate,15,4248,4248
+fold2.pt,merged,5,4248,4248
+fold2.pt,nongraph,5,4248,4248
