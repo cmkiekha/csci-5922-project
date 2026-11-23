@@ -1,0 +1,14 @@
+{
+ "gate1_rows_equal_to_record": [
+  3168,
+  3168
+ ],
+ "gate2_largest_vote_difference": 0.0,
+ "gate2_largest_relative_walk_difference": 0.0,
+ "gate4_largest_score_change_under_permutation": 0.0005826056003570557,
+ "gate4_largest_feature_change_under_permutation": 0.0,
+ "gate3_masking": "asserted on every query",
+ "gate4_estimator_equivariance": 5.960464477539063e-08,
+ "estimator_weights": 609,
+ "passed": false
+}
