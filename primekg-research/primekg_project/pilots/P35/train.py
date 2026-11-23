@@ -1,8 +1,22 @@
 """Matched four-arm P35 fits. Each job evaluates the other half's unseen overlap groups."""
+import fcntl
 import os
 import sys
 import time
 from pathlib import Path
+# A repeated launch of the same output waits without allocating a second PyTorch runtime.
+if __name__=='__main__':
+    half,seed,arm,mode=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4],sys.argv[5]
+    key=f'h{half}_s{seed}_{arm}_{mode}'
+    plugin_dir=Path(__file__).resolve().parent
+    output_dir=Path(os.environ.get('P35_RESULTS_DIR',plugin_dir/'results')).resolve()
+    lock_dir=output_dir/'runs'/'.locks'
+    lock_dir.mkdir(exist_ok=True,parents=True)
+    job_lock=(lock_dir/f'{key}.lock').open('a')
+    fcntl.flock(job_lock,fcntl.LOCK_EX)
+    if (output_dir/'runs'/f'{key}.json').exists():
+        sys.exit(0)
+
 import numpy as np
 import pandas as pd
 import torch
@@ -134,4 +148,4 @@ def run(which,seed,arm,mode):
 
 
 if __name__=='__main__':
-    run(int(sys.argv[2]),int(sys.argv[3]),sys.argv[4],sys.argv[5])
+    run(half,seed,arm,mode)
