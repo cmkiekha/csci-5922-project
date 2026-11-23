@@ -36,3 +36,5 @@ python primekg-research/primekg_project/pilots/P35/export_run.py primekg-pathway
 ```
 
 The zip files in `results/checkpoints/` store the weights of final P35 fits. A reference zip contains the outer-fold score combiner with its standardization constants and all changed MOTIF parameters. To restore the fold backbone, initialize `B.Ranker("motif",seed)` using the released checkpoint, replace its state dictionary entries with the saved changed entries, and load the resulting complete state dictionary. The unchanged entries were tested for byte equality before export. Correction checkpoints identify the training half, seed, and readout or supervision. Held-out groups are always in the opposite half.
+
+`omission.py <package>` evaluates the frozen models with five, four and three genuine clues after the six-view weights are available. `protein_changes.py <package>` labels all gained and lost recorded proteins at the specified endpoints with their PrimeKG names. `verify_reference.py <package>` audits the standalone MOTIF stage before the final score combiner.

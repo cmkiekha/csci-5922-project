@@ -1,4 +1,6 @@
 """Localize numerical drift by scoring the narrow MOTIF-only arm against the historical archive."""
+import json
+import sys
 import pandas as pd
 import torch
 from reference import B,C,CACHE,P,SEEDS,data,nets,p34
@@ -28,6 +30,14 @@ def main():
     OUT.mkdir(exist_ok=True,parents=True)
     new.to_csv(OUT/'backbone_audit.csv.gz',index=False,compression={'method':'gzip','mtime':0})
     print(new.groupby('seed').mismatch.agg(['sum','size']))
+    if '--check-fit' in sys.argv[2:]:
+        paths=sorted(u for u in kg.train if kg.folds[u]!=0)
+        with torch.enable_grad():
+            canonical,_=B.fine_tune('motif',11,lambda draw:[
+                P.build_row(kg,{'motif':motif},u,draw,'hard',(0,)) for u in paths])
+        reference=models[11].state_dict()
+        difference=max(float((value-reference[key]).abs().max()) for key,value in canonical.state_dict().items() if value.numel())
+        (OUT/'canonical_refit.json').write_text(json.dumps({'seed':11,'fold':0,'max_parameter_difference':difference})+'\n')
 
 
 if __name__=='__main__':
