@@ -1,0 +1,7 @@
+condition,readout,recall
+clean,full,49.342364229755695
+clean,learned,49.334800109288345
+clean,uniform,49.334800109288345
+hard,full,45.85429699674723
+hard,learned,45.83945230860709
+hard,uniform,45.83945230860709
