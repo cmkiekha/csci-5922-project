@@ -35,12 +35,13 @@ td b { font-weight: 650; }
 .q { color: #52514e; display: block; }
 .note { font-size: 8pt; color: #52514e; }
 code { font: 8.4pt ui-monospace, "DejaVu Sans Mono", monospace; background: #f3f2ef; padding: 0 2pt; border-radius: 2pt; }
+.tight { font-size: 8.9pt; } .tight table { font-size: 8.3pt; margin: 4pt 0 6pt; } .tight td { padding: 4pt 8pt 4pt 0; }
 .foot { position: absolute; bottom: 0; left: 0; right: 0; font-size: 7.4pt; color: #8a8984; display: flex; justify-content: space-between; border-top: .6pt solid #e6e5e0; padding-top: 4pt; }
 """
 
 
-def page(number: int, body: str) -> str:
-    return (f'<div class="page"><div class="strip">Update · 22 November 2026 · after version 1.0</div>{body}'
+def page(number: int, body: str, tight: bool = False) -> str:
+    return (f'<div class="page{" tight" if tight else ""}"><div class="strip">Update · 22 November 2026 · after version 1.0</div>{body}'
             f'<div class="foot"><span>PrimeKG Pathway Completion · additions to the version 1.0 design</span><span>{number}</span></div></div>')
 
 
@@ -69,8 +70,8 @@ alignment = f"""
 <table>
 <tr><th style="width:17%">Topic</th><th style="width:35%">Version 1.0</th><th>This package</th></tr>
 <tr><td><b>Membership masking</b></td><td>The query's overlap group is removed. Other pathways of a held-out fold stay in the graph during training and scoring: 2,342 to 6,582 records per query, median 4,115.</td><td><code>config.STRICT</code> (default): every pathway of the held-out fold or folds is removed as well, before retrieval, query graphs, path evidence and training. Rows are rebuilt for each of 15 held-out sets. <code>STRICT = False</code> replays version 1.0.</td></tr>
-<tr><td><b>Final scorer</b></td><td>Combiner over the MOTIF, vote and walk scores (⑦).</td><td>Arm <code>motif_rules_evidence</code>: the same inputs plus eight kinds of path for each supplied protein (<code>evidence.py</code>), fitted with the combiner's recipe and nesting.</td></tr>
-<tr><td><b>Candidate list</b></td><td>Union of two top-64 lists, about 115 candidates (④).</td><td>Arm <code>motif_rules_evidence_256</code>: the rules' ordering (the better of a protein's two ranks) cut at 256 (<code>retrieval.wide_pool</code>). A larger <code>POOL_PER_RULE</code> does not give this list.</td></tr>
+<tr><td><b>Final scorer</b></td><td>Combiner over the MOTIF, vote and walk scores.</td><td>Arm <code>motif_rules_evidence</code>: the same inputs plus eight kinds of path for each supplied protein (<code>evidence.py</code>), fitted with the combiner's recipe and nesting.</td></tr>
+<tr><td><b>Candidate list</b></td><td>Union of two top-64 lists, about 115 candidates.</td><td>Arm <code>motif_rules_evidence_256</code>: the rules' ordering (the better of a protein's two ranks) cut at 256 (<code>retrieval.wide_pool</code>). A larger <code>POOL_PER_RULE</code> does not give this list.</td></tr>
 <tr><td><b>Comparison with recorded results</b></td><td>Rows present in both tables were compared.</td><td>Every recorded query must be present exactly once; missing or duplicated rows fail.</td></tr>
 <tr><td><b>Development evaluation</b></td><td>Part of <code>all</code>.</td><td>Part of the version 1.0 replay only. The current system has not been scored on development pathways.</td></tr>
 <tr><td><b>Reserved set</b></td><td>125 pathways, never scored.</td><td>Unchanged. They form 94 overlap groups (page 5 said "125 groups"). Splits are 746 / 134 / 125 pathways in 436 / 93 / 94 groups.</td></tr>
@@ -79,12 +80,11 @@ alignment = f"""
 <table>
 <tr><th style="width:52%">Check</th><th>Result</th></tr>
 <tr><td>Version 1.0 as received: tests, recorded rows against the project's committed rows, and the whole pipeline from scratch on a separate machine</td><td>8 of 8 tests; 62,664 of 62,664 training rows and 7,236 of 7,236 comparable development rows identical; from scratch, all 62,664 training hit counts reproduced</td></tr>
-<tr><td>This package, strict rule, everything refitted from scratch (90 fine-tuning runs, 15 held-out sets), against the per-query results of the original experiments</td><td>{o['strict_sentence']}</td></tr>
+<tr><td>This package, strict rule, everything refitted from scratch (90 fine-tuning runs, 15 held-out sets), against the per-query results of the original experiments</td><td>{o['strict_sentence']} Run time about {o['minutes']} minutes on two cores, against 21 for version 1.0.</td></tr>
 <tr><td>This package with <code>STRICT = False</code>, against the version 1.0 recorded rows</td><td>{o['replay_sentence']}</td></tr>
 <tr><td>Software tests</td><td>{o['tests']}</td></tr>
 </table>
-<p><b>Not done.</b> No development or reserved pathway was scored for this update. The experiments that were not adopted (P27b, P29, P30, the P31 refit) and the deletion test (P28) were not moved into the package; their code and per-query results stay in the project repository under <code>primekg-research/primekg_project/pilots/</code>.</p>
-<p class="note">Run time of <code>python -m pathway_completion all</code> under the strict rule: about {o['minutes']} minutes on two cores, against 21 for version 1.0. The row cache is built and discarded one held-out set at a time, so it stays near one gigabyte.</p>
+<p><b>Not done.</b> No development or reserved pathway was scored for this update. The experiments that were not adopted (P27b, P29, P30, the P31 refit) and the deletion test (P28) were not moved into the package; their code and results stay in the project repository under <code>primekg-research/primekg_project/pilots/</code>.</p>
 """
 
 p32 = """
@@ -107,7 +107,7 @@ p32 = """
 <p class="note">Sources: the project repository's CURRENT_FINDINGS.md, experiment register and P26–P31 result notes; per-query rows in results/recorded/. Pages 6–8 were drafted by an OpenAI assistant and by Claude (Anthropic) for Carol Kiekhaefer and revised after the checks on page 7; the research team is responsible for the scientific claims.</p>
 """
 
-html = f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PrimeKG Pathway Completion — Design, additions</title><style>{CSS}</style></head><body>{page(6, findings)}{page(7, alignment)}{page(8, p32)}</body></html>'
+html = f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PrimeKG Pathway Completion — Design, additions</title><style>{CSS}</style></head><body>{page(6, findings)}{page(7, alignment, tight=True)}{page(8, p32)}</body></html>'
 with tempfile.TemporaryDirectory() as tmp:
     src, add = Path(tmp) / "addendum.html", Path(tmp) / "addendum.pdf"
     src.write_text(html, encoding="utf-8")

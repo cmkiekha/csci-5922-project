@@ -1,0 +1,13 @@
+condition,arm,rows,hit_mismatches
+clean,motif_alone,1206,29
+clean,motif_head_only,1206,0
+clean,motif_rules,1206,30
+clean,rules_rrf,1206,0
+hard,motif_alone,1206,43
+hard,motif_head_only,1206,0
+hard,motif_rules,1206,27
+hard,rules_rrf,1206,0
+no_functions,motif_alone,1206,47
+no_functions,rules_rrf,1206,0
+no_ppi,motif_alone,1206,28
+no_ppi,rules_rrf,1206,0

@@ -1,7 +1,8 @@
 """Add the results obtained after version 1.0 to docs/Results.html, in the page's own format.
 
 Reads the pristine page, the project's experiment register and committed result tables; writes the updated page.
-Usage: python update_results_html.py PRISTINE_HTML REPO_ROOT OUT_HTML
+Usage: python update_results_html.py PRISTINE_HTML REPO_ROOT OUT_HTML OUTCOME_JSON
+REPO_ROOT is primekg-research/. OUTCOME_JSON holds the checks of the revised package (key "page_sentence").
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 src, repo, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+outcome = json.loads(Path(sys.argv[4]).read_text())
 pilots = repo / "primekg_project" / "pilots"
 html = src.read_text(encoding="utf-8")
 
@@ -95,7 +97,7 @@ by_id = {r["experiment"]: r for r in register}
 status = {"P29 stage 1": "Stage 1 completed at a reduced training budget; stage 2 not run"}
 register_new = [{"id": k, "track": by_id[k]["track"], "status": status.get(k, "Completed"), "question": by_id[k]["objective"], "method": by_id[k]["implementation"],
                  "result": by_id[k]["result"], "reading": by_id[k]["interpretation"], "next": by_id[k]["next_step"]}
-                for k in ("P26 amendment 1", "P27a", "P27a addendum 1", "P27b", "P28", "P29 stage 1", "P30", "P31")]
+                for k in ("P26 amendment 1", "P27a", "P27a addendum 1", "P27b", "P28", "P29 stage 1", "P30", "P31", "CAL1", "TECH-PORT")]
 nxt = by_id["NEXT"]
 register_next = {"id": "NEXT", "track": nxt["track"], "status": nxt["status"], "question": nxt["objective"], "method": nxt["implementation"], "result": nxt["result"],
                  "reading": nxt["interpretation"], "next": nxt["next_step"]}
@@ -119,7 +121,7 @@ html = html[:m.end()] + json.dumps(data, ensure_ascii=False) + html[m.end() + en
 n = {k: v for k, v in zip(("rules", "motif", "motif_rules"), (pct(strict.recall[a]) for a in ("rules_only", "motif_alone", "motif_rules")))}
 sections = f"""<section id="since">
   <h2><span class="num">6</span>A stricter test, path evidence and a wider list</h2>
-  <p class="lede">Experiments run after version 1.0, on the 746 training pathways with nested cross-fitting. Before a fold is scored, every membership record of its pathways is now removed, not only the query's own overlap group, so a held-out pathway is invisible as well as unasked. The code for these results is not yet part of this package.</p>
+  <p class="lede">Experiments run after version 1.0, on the 746 training pathways with nested cross-fitting. Before a fold is scored, every membership record of its pathways is now removed, not only the query's own overlap group, so a held-out pathway is invisible as well as unasked. The stricter rule, the path-evidence scorer and the 256-candidate list are now part of this package: {outcome['page_sentence']} The other experiments in sections 6 to 8 were run in the project repository.</p>
   <div class="grid">
     <div class="card">
       <h3>Recall@20, stage by stage</h3>
@@ -180,7 +182,7 @@ assert (n["rules"], n["motif"], n["motif_rules"]) == (38.63, 43.66, 44.65)
 html = swap(html, '<section id="decisions">\n  <h2><span class="num">6</span>', sections + '<section id="decisions">\n  <h2><span class="num">9</span>')
 html = swap(html, '<h2><span class="num">7</span>Experiment register</h2>', '<h2><span class="num">10</span>Experiment register</h2>')
 html = swap(html, '<a href="#evidence">Missing evidence</a>', '<a href="#evidence">Missing evidence</a><a href="#since">Since version 1.0</a><a href="#depends">Deletion test</a><a href="#loss-now">Loss now</a>')
-html = swap(html, "  <nav class=\"toc\">", "  <p class=\"note\">Sections 6 to 8, and the matching rows of sections 9 and 10, were added on 22 November 2026. They report experiments run after version 1.0 under a stricter masking rule. Sections 1 to 5 keep their content; sections 3 and 4 gained one cross-reference each. The 48.85% above (134 development pathways) and the 46.14% of section 6 (746 cross-fitted training pathways, stricter masking) are different evaluations, not a decline.</p>\n  <nav class=\"toc\">")
+html = swap(html, "  <nav class=\"toc\">", "  <p class=\"note\">Sections 6 to 8, and the matching rows of sections 9 and 10, were added on 22 November 2026. They report experiments run after version 1.0 under a stricter masking rule, now this package's default. Sections 1 to 5 keep their content; sections 3 and 4 gained one cross-reference each. The 48.85% above (134 development pathways) and the 46.14% of section 6 (746 cross-fitted training pathways, stricter masking) are different evaluations, not a decline.</p>\n  <nav class=\"toc\">")
 html = swap(html, "The combiner's training loss does not matter once everything else is fixed (pairwise minus pointwise −0.01).</p>",
             "The combiner's training loss does not matter once everything else is fixed (pairwise minus pointwise −0.01).</p>\n      <p class=\"note\">Section 6 repeats this comparison with every record of the scored fold removed: 6.03 points [+5.23, +6.81].</p>")
 html = swap(html, "More than half of the ranking misses sit at ranks 21 to 40.</p>",
@@ -188,7 +190,7 @@ html = swap(html, "More than half of the ranking misses sit at ranks 21 to 40.</
 html = swap(html, "A change was adopted only if it gained at least one point with the interval above zero; diagnostics measure a gap rather than test a change.",
             "Through P26 a change was adopted only if it gained at least one point with the interval above zero; from P27a the rule declared in advance was an interval above zero and no loss beyond half a point on clean input. Diagnostics measure a gap rather than test a change.")
 html = swap(html, "dashed line: one-point adoption threshold</span>", "dashed line: one-point adoption threshold, used through P26</span>")
-html = swap(html, "Training-pathway results are out of fold.", "Training-pathway results are out of fold. Sections 6 to 8 also remove every membership record of the scored fold before retrieval, graph building and training; their numbers come from each experiment's committed tables.")
+html = swap(html, "Training-pathway results are out of fold.", "Training-pathway results are out of fold. Sections 6 to 8 also remove every membership record of the scored fold before retrieval, graph building and training; their numbers come from each experiment's committed tables, and the per-query rows this package reproduces are in results/recorded/crossval_strict_rows.csv.gz.")
 
 # ---- charts ----------------------------------------------------------------------------------------------
 html = swap(html, "hover(hit, `<b>${row.label}</b> · ${d.name}<br>Recall@20 ${fmt(d.v, 2)}%`", "hover(hit, `<b>${row.label}</b> · ${d.name}<br>${d.tip || `Recall@20 ${fmt(d.v, 2)}%`}`")

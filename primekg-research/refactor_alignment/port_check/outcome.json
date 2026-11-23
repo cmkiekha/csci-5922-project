@@ -1,0 +1,7 @@
+{
+ "tests": "12 of 12 pass",
+ "strict_sentence": "All 107,424 recorded per-query hit counts reproduced, with no mismatch: twelve cells of 8,952 rows (the strict rerun's seven arms; MOTIF plus rules on clean input; path evidence on hard and clean input; the 256-candidate list on hard and clean input). On the first fold the refitted networks' scores equal the originals exactly.",
+ "replay_sentence": "All 62,664 version 1.0 training-pathway hit counts reproduced through the revised code. Development as in version 1.0: head-only and rule arms exact, 47.78% and 48.84% for the retrained network and final system.",
+ "minutes": "85",
+ "page_sentence": "refitted from scratch, the package reproduces all 107,424 recorded per-query hit counts of the strict rerun, P27a and P31."
+}

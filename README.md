@@ -1,5 +1,12 @@
 # EvidenceDrop Proposal
 
+> **Where the current work is (22 November 2026).** This README is the original course proposal.
+> The pathway-completion project that grew out of it lives in three folders:
+> [`primekg-pathway-completion/`](primekg-pathway-completion/) is the current, runnable package (start with its README);
+> [`alsayed_original/`](alsayed_original/) is version 1.0 of that package exactly as the mentor wrote it;
+> [`primekg-research/`](primekg-research/) holds every experiment's plan, code, results and notes, the
+> [current findings](primekg-research/CURRENT_FINDINGS.md) and the experiment register.
+
 ### Drug ranking when disease biology is incomplete
 
 **Question:** Can a relational GNN recover known drug indications for unseen diseases when protein associations or phenotype annotations are missing?
