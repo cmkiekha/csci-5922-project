@@ -1,0 +1,13 @@
+condition,arm,estimate,low,high
+clean,base,49.754,45.655,53.937
+clean,merged,49.743,45.627,53.911
+clean,nongraph,49.715,45.687,53.774
+clean,separate,49.808,45.719,53.97
+hard,base,46.142,42.236,50.309
+hard,merged,46.252,42.327,50.427
+hard,nongraph,46.279,42.446,50.275
+hard,separate,46.487,42.566,50.616
+near,base,46.56,42.552,50.767
+near,merged,46.726,42.723,50.894
+near,nongraph,46.672,42.736,50.737
+near,separate,46.767,42.782,50.919

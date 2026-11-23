@@ -561,6 +561,17 @@
     "source": "primekg_project/pilots/P33/RESULTS_NOTE.md; P33/EXPERIMENT_PLAN.md; P33/AMENDMENT_1.md; P33/results/*; P33/figures/*; P33/review_sources/*"
   },
   {
+    "experiment": "P34",
+    "track": "Pathway",
+    "status": "Completed; training pathways, strict evidence policy, 256 candidates fixed; exploratory, not adopted (training lengths differ between arms and were not selected inside each outer fold); controlled follow-up P34b",
+    "objective": "Test whether a small graph network trained from scratch, added as a correction to the frozen current system on the fixed candidate list, improves ordering, and whether keeping the five supplied proteins' signals separate during propagation matters.",
+    "implementation": "Plan before code; code and gates before selection; selection before the outer run. Correction = final score minus frozen P31-B score, last layer zero at the start (zero correction reproduces all 17,904 recorded rows). Three arms trained identically with the pairwise loss on hard input: separate (three message-passing layers, 32 numbers per node, one signal per supplied protein with shared weights, pooled by mean and maximum; 23,745 weights), merged (same network, one signal from all five), nongraph (same-sized reader of the existing path counts; 24,033 weights). Training length chosen on one inner split of outer fold 0: 15, 5 and 5 passes. Test inputs: hard, clean and a graph-near substitute (an interaction partner of the replaced member that is not a recorded member). 746 pathways, four clue draws, three seeds.",
+    "result": "Hard input: separate minus merged +0.23 points (+0.10,+0.38), seeds +0.33, +0.18, +0.19; separate minus current system +0.34 (+0.18,+0.51); merged minus current +0.11 (−0.00,+0.22); nongraph minus current +0.14 (−0.12,+0.38); separate minus nongraph +0.21 (−0.01,+0.43). Clean input: separate minus current +0.05 (−0.15,+0.27). Graph-near input: separate minus current +0.21 (+0.02,+0.39). Current system on the graph-near substitute against the random one: +0.42 (+0.17,+0.69); P33's estimator detects the graph-near substitute with area under the curve 0.782 against 0.926.",
+    "interpretation": "By the declared rule the architectural claim and the system conditions pass, but the result is not acted on: separate was trained three times as long as merged on a validation margin of 0.009 points, and the lengths were selected on folds that were later tested. As tuned, the separate-signal correction adds a third of a point when one input is wrong and nothing measurable when all are genuine; no advantage over the no-graph model is shown. A graph-near substitute is less damaging than a random one although harder to detect, so the inference from P33's breakdown does not hold for substitutes chosen this way.",
+    "next_step": "P34b: every arm trained for the same 15 passes with test predictions recorded after 5, 10 and 15, no selection; primary contrast averaged over the three matched lengths.",
+    "source": "primekg_project/pilots/P34/RESULTS_NOTE.md; P34/EXPERIMENT_PLAN.md; P34/REVIEW_ASSESSMENT.md; P34/review_sources/*; P34/results/*; P34/figures/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

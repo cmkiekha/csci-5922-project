@@ -1,0 +1,8 @@
+{
+ "near_queries": 2919,
+ "auc": 0.7824,
+ "lowest_is_substitute": 0.5012,
+ "mean_probability_substitute": 0.793,
+ "mean_probability_genuine": 0.9341,
+ "substitute_below_half": 0.1072
+}
