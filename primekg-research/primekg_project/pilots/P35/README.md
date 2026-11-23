@@ -24,3 +24,15 @@ export P35_RESULTS_DIR="$PWD/primekg-research/primekg_project/pilots/P35/archive
 python primekg-research/primekg_project/pilots/P35/import_reference.py primekg-pathway-completion /path/to/original/cache
 python primekg-research/primekg_project/pilots/P35/run_pilot.py primekg-pathway-completion --workers 2
 ```
+
+## Six-view experiment and saved outputs
+
+After preparing both halves and completing the four-arm comparisons, these commands reproduce the separate six-view feasibility study and export the weights and reference audit.
+
+```sh
+python primekg-research/primekg_project/pilots/P35/check_six_view.py
+python primekg-research/primekg_project/pilots/P35/run_six.py primekg-pathway-completion --workers 2
+python primekg-research/primekg_project/pilots/P35/export_run.py primekg-pathway-completion
+```
+
+The zip files in `results/checkpoints/` store the weights of final P35 fits. A reference zip contains the outer-fold score combiner with its standardization constants and all changed MOTIF parameters. To restore the fold backbone, initialize `B.Ranker("motif",seed)` using the released checkpoint, replace its state dictionary entries with the saved changed entries, and load the resulting complete state dictionary. The unchanged entries were tested for byte equality before export. Correction checkpoints identify the training half, seed, and readout or supervision. Held-out groups are always in the opposite half.
