@@ -55,8 +55,8 @@ planned or run here; its plan will be a separate file committed before any P32 c
    machine that will train it, with the inner-validation rule already in Design.pdf section 11.
 3. **Order of work.** The review does not consider input reliability. P33 tested it on the frozen system
    the same evening (`../P33/RESULTS_NOTE.md`) and it is not adopted. Two of its results bear on P32. Perfect
-   handling of the substituted input is worth +1.11 points [+0.92, +1.34], so that is the most a
-   source-preserving design can gain from this route on hard input. And weighting sources by how well they
+   handling of the substituted input is worth +1.11 points [+0.92, +1.34] in the frozen system (not a bound
+   on a retrained one). And weighting sources by how well they
    agree with each other lowered recall on both inputs, because the least typical genuine input is the most
    informative. The review's step 3 (pool the five source representations by mean and maximum) should
    therefore be trained by the ranking loss alone, with no genuineness label.

@@ -14,11 +14,11 @@ scheme could do, by telling the system which protein was wrong.
 
 **What we found.**
 
-1. If the system is told which protein is wrong and ignores it, Recall@20 rises by 1.1 points. That is the
-   whole prize. The rest of the difference between hard and clean input (2.5 points) is the cost of having
-   four genuine proteins instead of five, which no reliability scheme can recover.
-2. The estimator recognises substitutes well on average. It ranks a substitute below a genuine protein 93% of
-   the time.
+1. If this frozen system is told which protein is wrong and ignores it, Recall@20 rises by 1.1 points. About
+   2.5 points then remain between that and supplying five genuine proteins.
+2. The estimator recognises substitutes well on average. Take one substitute and one genuine protein at
+   random from all hard queries, and it scores the genuine one higher 93% of the time. Within a single query,
+   the substitute is its lowest-scored protein 74% of the time.
 3. Using its estimates made the answers worse: by 0.3 points when one input was wrong and by 0.9 points when
    all five were genuine.
 
@@ -29,9 +29,9 @@ one that looks least like the others is the most informative of the five, so dis
 Connection to the other inputs measures how typical a protein is. It does not measure whether listening to it
 helps.
 
-**What it means for the project.** Learned reliability in this form is not adopted. The result sets a ceiling
-(1.1 points) on anything that handles the wrong input, and it says what the next network should not do:
-it should not be taught to trust inputs by how much they agree with each other.
+**What it means for the project.** Learned reliability in this form is not adopted. The result measures what
+correctly ignoring the wrong input is worth in the current system (1.1 points), and it cautions against
+teaching the next network to trust inputs by how much they agree with each other.
 
 ## Objectives
 
@@ -68,16 +68,17 @@ The current system (`base`), recomputed through the weighted code, equals the re
 
 ### Stage A: where the substituted input does its damage (hard input; upper bounds)
 
-| Substitute given zero weight in | Recall@20 | Gain over current system | Share of the total |
+| Substitute given zero weight in | Recall@20 | Gain over current system | Relative to all three |
 | --- | --- | --- | --- |
 | Rules, graph network and path evidence | 47.26% | +1.11 [+0.92, +1.34] | 100% |
 | The two rules only | 47.01% | +0.87 [+0.72, +1.05] | 78% |
 | The graph network only | 47.05% | +0.91 [+0.77, +1.07] | 82% |
 | The path evidence only | 46.75% | +0.61 [+0.50, +0.74] | 55% |
 
-By seed, the total is +1.16, +1.13, +1.04. With the substitute ignored by the rules, 74.0% of hidden members
+The last column is a ratio of gains, not a share of a mechanism: the three single-stage gains overlap and
+cannot be added. By seed, the gain for all three is +1.16, +1.13, +1.04. With the substitute ignored by the rules, 74.0% of hidden members
 are on the list instead of 72.9%. The gap between hard and clean input is 3.61 points; 1.11 of it is the
-damage done by the substitute and 2.50 is the missing fifth member (47.26% against 49.75%).
+recovered by ignoring the substitute and 2.50 remains (47.26% against 49.75%).
 
 P24 measured +1.88 [+1.63, +2.15] for the earlier system (original rule, union list, score combiner). The
 systems differ in three ways, so the two figures are not a measured decline.
@@ -86,7 +87,7 @@ systems differ in three ways, so the two figures are not a measured decline.
 
 | Measure | Value |
 | --- | --- |
-| Area under the ROC curve, hard queries | 0.926 |
+| Area under the ROC curve, hard queries (pooled over queries; not five-way accuracy) | 0.926 |
 | The lowest-probability input is the substitute | 73.8% of hard queries (chance 20%) |
 | Mean probability given to a substitute | 0.61 |
 | Mean probability given to a genuine input, hard queries | 0.94 |
@@ -139,12 +140,13 @@ weights moved to other inputs cost 0.24.
 
 ## Interpretation and inference
 
-1. **The prize is 1.1 points, and it is available at any one stage.** Ignoring the substitute in the graph
-   network alone recovers 82% of what ignoring it everywhere does. The stages do not add: each already
-   compensates for much of the damage once another is corrected. A mechanism for the wrong input therefore
-   needs to act in one place only.
-2. **Most of the hard-input penalty is lost information, not misinformation.** 2.5 of the 3.6 points
-   separating hard from clean input remain after the substitute is ignored perfectly.
+1. **Correctly ignoring the substitute is worth 1.1 points in this frozen system, and most of that is obtained
+   at any one stage.** Ignoring it in the graph network alone gains 0.91 against 1.11 for all three. The
+   single-stage gains overlap; selection, graph context, scaling and scoring interact, so they are not
+   independent shares.
+2. **About 2.5 of the 3.6 points separating hard from clean input remain after the substitute is ignored.**
+   In these procedures that remainder goes with having four genuine inputs instead of five. It is a contrast
+   between two procedures, not a bound on what another model could infer from four.
 3. **Detection is good on average and poor where it matters.** The estimator separates substitutes from
    genuine inputs with an area under the curve of 0.93. But the substitutes it catches are nearly harmless
    (+0.09 to +0.36 points if ignored), and the ones it passes as genuine are the damaging ones (+2.77). The
@@ -157,24 +159,25 @@ weights moved to other inputs cost 0.24.
    weights cost 0.85 points and the same weights on other inputs cost 0.05. The doubted protein is the one
    that reaches parts of the pathway the other four do not. This repeats P25's exploratory observation with a
    learned, soft weight and a control.
-5. **The frozen system can use weights; the weights were the problem.** The oracle arms gain, and removal
-   gains when it removes the substitute. This is not a case of a frozen network failing outside its training
-   conditions.
-6. **Inference for the next network.** "Is this input genuine?" is the wrong training target. The useful
-   question is "does listening to this input improve the ranking?", and only the ranking objective can teach
-   that. A network that keeps the five sources separate (the P32 proposal) should learn how to combine them
-   from the ranking loss, with no genuineness label and no pressure toward agreement among sources.
-7. **The random substitute understates the problem.** A realistic mistake, such as a protein from a related
-   pathway, would be better connected: more damaging and harder to detect. The current hard input averages
-   over many harmless substitutes.
+5. **The frozen system benefits from correct weights.** The oracle arms gain, and removal gains when it removes
+   the substitute. This does not rule out that fractional weights suit the frozen models less well than the
+   oracle's weights of 0 and 1; the control on clean input (−0.05 for the same weights on other inputs)
+   suggests that cost is small there.
+6. **Inference for the next network.** "Is this input genuine?" and "does listening to this input improve the
+   ranking?" are different targets, and P33 trained the first. The ranking objective is the cleanest primary
+   objective for the next comparison: a network that keeps the five sources separate should first be trained
+   to combine them from the ranking loss, with no genuineness label. Other objectives are untested.
+7. **A graph-near substitute is a plausible harder condition.** The breakdown suggests that substitutes
+   connected to the pathway do more damage and are harder to detect. That is a hypothesis from an undeclared
+   analysis; P34 declares a graph-near substitute as a test input.
 
 ## Decision
 
 By the declared table: the primary comparison fails (the interval lies below zero) and the clean safeguard
 fails. `oracle_all` shows room (+1.11). Detection is strong overall and weak for the substitutes that do
-damage, so the limit is detection, not the frozen system. **Learned input reliability in this form is not
-adopted.** Stage D is not proposed in its declared form: its condition was that the frozen system could not use
-the weights, and it can.
+damage. **This detector with direct probability weighting is not adopted.** Stage D is not proposed in its
+declared form: its condition was that the frozen system could not use the weights, and it benefits from
+correct ones. Input reliability in general is not settled: the jointly trained stage was not run.
 
 ## Checks
 
@@ -188,7 +191,8 @@ the weights, and it can.
 ## Limits
 
 - Nothing was retrained. Weights were used exactly as declared, with no threshold or sharpening; a tuned
-  transformation of the probabilities was not tried and would be a new hypothesis.
+  transformation of the probabilities was not tried and would be a new hypothesis. The probabilities were not
+  checked for calibration.
 - The estimator sees connections among the five inputs and their leave-one-out vote. Other features were not
   tested.
 - The breakdown by probability band was not declared. It explains the declared result; it is not a second
@@ -199,7 +203,17 @@ the weights, and it can.
 
 ## What follows
 
-1. P32 proceeds as the next architectural experiment, with this constraint on its design: source combination
-   learned from the ranking loss only.
+1. The next architectural experiment (P34, then P32) trains the combination of sources from the ranking loss
+   as its primary objective, with no genuineness label.
 2. A realistic-substitute input is worth declaring as an additional test condition before P32 is scored.
-3. No further work on connectivity-based input weighting.
+3. No further work on this detector with direct probability weighting.
+
+## Corrections after review (23 November 2026)
+
+An external review of pull request 14 (stored unedited in `review_sources/`) asked for seven statements to be
+narrowed. All were accepted and are applied above. The first version of this note called 1.11 points "the
+whole prize" and "a ceiling", said that "no reliability scheme can recover" the other 2.5 points, described
+single-stage gains as shares, said that "only the ranking objective can teach" usefulness, and stated that a
+realistic substitute "would be" more damaging. Each went beyond what a test of one detector on one frozen
+system can show. The review also notes that the area under the curve is not five-way identification accuracy
+and that the estimator's outputs were used as weights without a calibration check; both are now stated.
