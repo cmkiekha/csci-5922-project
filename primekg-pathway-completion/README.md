@@ -72,6 +72,8 @@ Execution is single-threaded and every order is seeded. Against the recorded run
 - **Version 1.0, training pathways:** every recorded hit count exactly (62,664 of 62,664 query–seed rows across seven arms).
 - **Version 1.0, development pathways:** with the archived fine-tuned checkpoints the pipeline reproduces every recorded hit count exactly. Retraining them from scratch gives 47.78% instead of 47.82% for MOTIF and 48.84% instead of 48.85% for the final system; this small retraining drift was already documented for the original checkpoints.
 
+Hit counts are compared, not intervals. `evaluate` prints paired intervals from this package's bootstrap seed; the original analysis of the wide list used a different seed, so docs/Results.html quotes +0.46 [+0.24, +0.71] where this package prints [+0.23, +0.70].
+
 ## What changed since version 1.0
 
 - **Strict rule** (`config.STRICT`). Version 1.0 masked a query's overlap group; the other pathways of a held-out fold stayed in the graph during training and scoring. Now they are deleted first. Levels fall by about one point; the network's advantage over learned rules goes from +6.30 to +6.03 points [+5.23, +6.81].
