@@ -9,7 +9,7 @@ import torch
 from torch.nn import functional as F
 from reference import CACHE, C, HERE, SEEDS, p34
 
-OUT = HERE / "results"
+OUT = Path(os.environ.get("P35_RESULTS_DIR",HERE / "results")).resolve()
 PASSES = (5, 10, 15)
 
 

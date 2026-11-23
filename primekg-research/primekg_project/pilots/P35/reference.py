@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent / "P34"))
 import p34
 from p34 import B, C, P, data, evidence, fusion, p33
 
-CACHE = p33.PACKAGE / "cache" / "p35_fold0_v1"
+CACHE = Path(os.environ.get("P35_CACHE_DIR",p33.PACKAGE / "cache" / "p35_fold0_v1")).resolve()
 SEEDS = tuple(C.SEEDS)
 
 

@@ -1,10 +1,11 @@
 """Pool paired out-of-half predictions and calculate group-clustered descriptive intervals."""
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT=Path(__file__).resolve().parent/"results"
+ROOT=Path(os.environ.get("P35_RESULTS_DIR",Path(__file__).resolve().parent/"results")).resolve()
 KEY=['train_half','path','group','draw','condition','seed','passes']
 ARMS=['separate_ordinary','separate_paired','nongraph_ordinary','nongraph_paired','base_frozen']
 CONTRASTS=[('separate_paired','separate_ordinary'),('nongraph_paired','nongraph_ordinary'),

@@ -13,3 +13,14 @@ Use the pinned CPU software and MOTIF revision described in the package. Interme
 Switch diagnostics credit an A-only versus B-only candidate pair when their order is correct in both matched views. The all-episode version counts missing comparisons as zero. The conditional version averages only episodes with candidates from both sides naturally retrieved. Stability is the Jaccard overlap of the two top-20 sets after changing the distractor. Both diagnostic rates are averaged by anchor pathway. Standard Recall@20 uses all eligible hidden members in the denominator. Overlap-group bootstrap intervals describe this selected outer fold conditional on fitted models. Repeated checkpoints, seeds and draws do not add independent pathways.
 
 The per-query outputs preserve pathway, group, draw, seed, checkpoint, correction and supervision. Recovered IDs are protein indices in the reduced graph's sorted candidate array. Totals of gained and lost hits count repeated prediction instances. Raw fit times include evaluations at the three checkpoints and depend on execution hardware and concurrency.
+
+The historical reproduction check and the study against locally rebuilt weights have distinct meanings. See [the reference amendment](REFERENCE_AMENDMENT.md). To reproduce the latter study, add `--local-reference` to the command above. This flag permits reported hit-count differences and preserves the paired per-query audit. The default command checks exact archived hit counts.
+
+With the original strict checkpoints, use independent cache and results directories. From the repository root, substitute the path to the original package cache containing `models/` and `p33/`.
+
+```sh
+export P35_CACHE_DIR="$PWD/primekg-pathway-completion/cache/p35_from_archive"
+export P35_RESULTS_DIR="$PWD/primekg-research/primekg_project/pilots/P35/archive_replay"
+python primekg-research/primekg_project/pilots/P35/import_reference.py primekg-pathway-completion /path/to/original/cache
+python primekg-research/primekg_project/pilots/P35/run_pilot.py primekg-pathway-completion --workers 2
+```

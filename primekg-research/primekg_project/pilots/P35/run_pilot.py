@@ -17,7 +17,8 @@ def main():
     args=p.parse_args()
     if args.workers<1: p.error('--workers must be positive')
     package=args.package.resolve()
-    cache=package/'cache'/'p35_fold0_v1'
+    cache=Path(os.environ.get('P35_CACHE_DIR',package/'cache'/'p35_fold0_v1')).resolve()
+    results=Path(os.environ.get('P35_RESULTS_DIR',HERE/'results')).resolve()
     logs=cache/'logs'
     logs.mkdir(exist_ok=True,parents=True)
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
@@ -36,8 +37,9 @@ def main():
     def parallel(items):
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
             list(ex.map(job,items))
-    parallel([('reference.py',[f],cache/(f'scorer_inputs_{f}.pt' if f else 'net_0_31.pt')) for f in range(5)])
-    job(('reference.py',['scorer'],cache/'scorer_31.pt'))
+    if not (cache/'imported_reference.json').exists():
+        parallel([('reference.py',[f],cache/(f'scorer_inputs_{f}.pt' if f else 'net_0_31.pt')) for f in range(5)])
+        job(('reference.py',['scorer'],cache/'scorer_31.pt'))
     parallel([('queries.py',[h],cache/f'half{h}.pt') for h in (0,1)])
     import pandas as pd
     for h in (0,1):
@@ -49,7 +51,7 @@ def main():
         for arm,mode in [('base','frozen'),('separate','ordinary'),('separate','paired'),('nongraph','ordinary'),('nongraph','paired')]:
             for half in (0,1):
                 key=f'h{half}_s{seed}_{arm}_{mode}'
-                jobs.append(('train.py',[half,seed,arm,mode],HERE/'results'/'runs'/(key+'.json')))
+                jobs.append(('train.py',[half,seed,arm,mode],results/'runs'/(key+'.json')))
     parallel(jobs)
     subprocess.run([sys.executable,str(HERE/'analyse.py')],check=True,env=env)
     subprocess.run([sys.executable,str(HERE/'opportunity.py'),str(package)],check=True,env=env)
