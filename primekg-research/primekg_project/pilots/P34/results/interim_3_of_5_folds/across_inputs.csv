@@ -1,0 +1,7 @@
+arm,left,right,estimate,low,high
+base,near,hard,0.303,-0.011,0.645
+base,clean,hard,3.395,2.669,4.245
+base,clean,near,3.092,2.465,3.863
+separate,near,hard,0.203,-0.133,0.568
+separate,clean,hard,3.267,2.526,4.117
+separate,clean,near,3.064,2.381,3.88

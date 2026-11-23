@@ -38,8 +38,9 @@ non-graph model of the same size.
    information reaches the correction, so the estimate is valid; the correction may be slightly conservative.
    Out-of-sample reference scores for training queries would need a third level of nesting. Stated as a limit
    in the plan.
-4. **It does not need the Mac.** The pilot fits on the two-core workspace in a few hours and was run there.
-   The Mac matters for P32.
+4. **It does not need the Mac.** The pilot runs on the two-core workspace in about three hours. Three of its
+   five folds were completed there on 23 November before a time limit (`../P34/STATUS.md`). The Mac matters
+   for P32.
 
 ## Local compute
 

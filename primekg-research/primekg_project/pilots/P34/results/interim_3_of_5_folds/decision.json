@@ -1,0 +1,33 @@
+{
+ "architectural_claim": {
+  "contrast": "separate minus merged, hard input",
+  "estimate": 0.226,
+  "low": 0.075,
+  "high": 0.392,
+  "supported": true
+ },
+ "system_hard": {
+  "contrast": "separate minus base, hard input",
+  "estimate": 0.358,
+  "low": 0.164,
+  "high": 0.543,
+  "passed": true
+ },
+ "system_clean": {
+  "contrast": "separate minus base, clean input",
+  "estimate": 0.23,
+  "low": -0.005,
+  "high": 0.478,
+  "passed": true
+ },
+ "base_reproduces_record": false,
+ "near_fallbacks": [
+  25,
+  1600
+ ],
+ "passes": {
+  "merged": 5,
+  "nongraph": 5,
+  "separate": 15
+ }
+}
