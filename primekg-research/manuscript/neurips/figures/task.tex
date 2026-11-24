@@ -56,7 +56,8 @@
 \node[sup] (c) at (6.15,1.8) {C};
 \node[sup] (d) at (6.15,1.1) {D};
 % the substitute sits apart from the four members
-\node[sub] (s) at (6.15,.2) {S};
+\node[sup] (s) at (6.15,.2) {E};
+\node[circle,draw=Slate,dashed,line width=.8pt,minimum size=7.8mm,inner sep=0pt] at (6.15,.2) {};
 \node[pro] (x) at (8.05,3.0) {};
 \node[fun,minimum size=6mm] (f) at (8.05,1.97) {};
 \node[pth,minimum size=5mm] (q) at (8.05,1.0) {};
@@ -73,7 +74,7 @@
 \draw[lk,Blue,line width=.8pt] (s)--(n);
 \draw[Blue,line width=.7pt] (5.68,3.5)--(5.58,3.5)--(5.58,.8)--(5.68,.8);
 \node[note,rotate=90] at (5.38,2.15) {4 recorded members};
-\node[note,anchor=west,align=left] at (5.55,-.3) {S is a substitute: not a member, and not flagged.};
+\node[note,anchor=west,align=left] at (6.72,-.3) {E is a substitute; the system is not told.};
 \draw[Amber,line width=.7pt] (10.42,3.3)--(10.52,3.3)--(10.52,.73)--(10.42,.73);
 \node[note,rotate=90,text=Amber!70!black] at (10.74,2.0) {hidden members};
 

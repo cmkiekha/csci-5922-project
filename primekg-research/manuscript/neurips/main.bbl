@@ -1,4 +1,4 @@
-\begin{thebibliography}{14}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -16,11 +16,32 @@ Kenza Amara, Zhitao Ying, Zitao Zhang, Zhichao Han, Yang Zhao, Yinan Shan,
   44:1--44:23, 2022.
 \newblock URL \url{https://proceedings.mlr.press/v198/amara22a.html}.
 
+\bibitem[Bri{\`e}re et~al.(2025)Bri{\`e}re, Stosskopf, Loire, and
+  Baudot]{kgleakage}
+Galadriel Bri{\`e}re, Thomas Stosskopf, Benjamin Loire, and Ana{\"i}s Baudot.
+\newblock Benchmarking the impact of data leakage on the performance of
+  knowledge graph embedding models for biomedical link prediction.
+\newblock \emph{bioRxiv}, 2025.
+\newblock \doi{10.1101/2025.01.23.634511}.
+
+\bibitem[Burkhart et~al.(2023)Burkhart, Wu, Song, Raimondi, McWeeney, Wong, and
+  Deng]{reactomegnn}
+Joshua~G. Burkhart, Guanming Wu, Xubo Song, Francesco Raimondi, Shannon
+  McWeeney, Melissa~H. Wong, and Youping Deng.
+\newblock Biology-inspired graph neural network encodes {Reactome} and reveals
+  biochemical reactions of disease.
+\newblock \emph{Patterns}, 4\penalty0 (7):\penalty0 100758, 2023.
+
 \bibitem[Chandak et~al.(2023)Chandak, Huang, and Zitnik]{primekg}
 Payal Chandak, Kexin Huang, and Marinka Zitnik.
 \newblock Building a knowledge graph to enable precision medicine.
 \newblock \emph{Scientific Data}, 10\penalty0 (1):\penalty0 67, 2023.
 \newblock \doi{10.1038/s41597-023-01960-3}.
+
+\bibitem[Cowen et~al.(2017)Cowen, Ideker, Raphael, and Sharan]{netprop}
+Lenore Cowen, Trey Ideker, Benjamin~J. Raphael, and Roded Sharan.
+\newblock Network propagation: a universal amplifier of genetic associations.
+\newblock \emph{Nature Reviews Genetics}, 18:\penalty0 551--562, 2017.
 
 \bibitem[Galkin et~al.(2024)Galkin, Yuan, Mostafa, Tang, and Zhu]{ultra}
 Mikhail Galkin, Xinyu Yuan, Hesham Mostafa, Jian Tang, and Zhaocheng Zhu.
@@ -45,6 +66,16 @@ Daniel~Scott Himmelstein, Antoine Lizee, Christine Hessler, Leo Brueggeman,
   repurposing.
 \newblock \emph{eLife}, 6:\penalty0 e26726, 2017.
 \newblock \doi{10.7554/eLife.26726}.
+
+\bibitem[Hu et~al.(2026)Hu, Oleshko, Firmani, Zhu, Cheng, Ulmer, Arnold,
+  Colom{\'e}-Tatch{\'e}, Tang, Xhonneux, and Marsico]{biopathnet}
+Yue Hu, Svitlana Oleshko, Samuele Firmani, Zhaocheng Zhu, Hui Cheng, Maria
+  Ulmer, Matthias Arnold, Maria Colom{\'e}-Tatch{\'e}, Jian Tang, Sophie
+  Xhonneux, and Annalisa Marsico.
+\newblock Enhancing link prediction in biomedical knowledge graphs with
+  {BioPathNet}.
+\newblock \emph{Nature Biomedical Engineering}, 2026.
+\newblock \doi{10.1038/s41551-025-01598-z}.
 
 \bibitem[Huang et~al.(2024)Huang, Chandak, Wang, Havaldar, Vaid, Leskovec,
   Nadkarni, Glicksberg, Gehlenborg, and Zitnik]{txgnn}
@@ -87,6 +118,14 @@ Carol~M. Kiekhaefer and collaborators.
   32ab6ba58b086a30dface2d47cf0be7e33dea1f5, 2026.
 \newblock URL \url{https://github.com/cmkiekha/csci-5922-project}.
 
+\bibitem[Li et~al.(2024)Li, Huang, Sumathipala, Liang, Valdeolivas,
+  Ananthakrishnan, Liao, Marbach, and Zitnik]{pinnacle}
+Michelle~M. Li, Yepeng Huang, Marissa Sumathipala, Man~Qing Liang, Alberto
+  Valdeolivas, Ashwin~N. Ananthakrishnan, Katherine Liao, Daniel Marbach, and
+  Marinka Zitnik.
+\newblock Contextual {AI} models for single-cell protein biology.
+\newblock \emph{Nature Methods}, 21:\penalty0 1546--1557, 2024.
+
 \bibitem[Skenderi et~al.(2025)Skenderi, Li, Tang, and Cristani]{graphjepa}
 Geri Skenderi, Hang Li, Jiliang Tang, and Marco Cristani.
 \newblock Graph-level representation learning with joint-embedding predictive
@@ -102,6 +141,14 @@ Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan
   volume~30, 2017.
 \newblock URL
   \url{https://papers.neurips.cc/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Bevilacqua, Galkin, and Ribeiro]{trix}
+Yucheng Zhang, Beatrice Bevilacqua, Mikhail Galkin, and Bruno Ribeiro.
+\newblock {TRIX}: A more expressive model for zero-shot domain transfer in
+  knowledge graphs.
+\newblock In \emph{Proceedings of the Third Learning on Graphs Conference},
+  volume 269 of \emph{Proceedings of Machine Learning Research}, pages
+  12:1--12:28, 2025.
 
 \bibitem[Zhu et~al.(2021)Zhu, Zhang, Xhonneux, and Tang]{nbfnet}
 Zhaocheng Zhu, Zuobai Zhang, Louis-Pascal Xhonneux, and Jian Tang.

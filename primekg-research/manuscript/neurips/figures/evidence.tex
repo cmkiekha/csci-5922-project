@@ -1,15 +1,51 @@
+% Figure 4. The record-deletion test: the same candidate under two deletions, with the measured result.
 \begin{tikzpicture}[x=1cm,y=1cm]
-\path[use as bounding box] (-.2,-.3) rectangle (8.2,4.15);
-\node[prot,fill=Teal,draw=Teal,text=white] (a) at (.65,3.65) {A};
-\node[prot,fill=Teal,draw=Teal,text=white] (b) at (.65,2) {B};
-\node[prot] (x) at (3,3.65) {X};
-\node[func] (f) at (3,2) {F};
-\node[prot,draw=Amber,fill=PaleAmber] (c) at (5.35,2.8) {C?};
-\draw[edge] (a)--node[figlabel,above=4pt] {interaction}(x)--(c);
-\draw[draw=Teal,line width=1pt] (b)--node[figlabel,below] {annotation}(f)--(c);
-\node[figlabel,anchor=west,text width=1.75cm] at (6,3.65) {A supports C\\through X};
-\node[figlabel,anchor=west,text width=1.75cm] at (6,1.9) {B supports C\\through F};
-\draw[draw=Amber,line width=1.8pt] (1.65,3.53)--(1.85,3.77);
-\draw[draw=Amber,line width=1.8pt] (1.65,3.77)--(1.85,3.53);
-\node[figlabel,anchor=north,text width=7.8cm,align=center] at (4,.95) {Delete a named record; recalculate the scores.\\Does C lose more support than after a matched deletion?};
+\tikzset{
+ sup/.style={circle,draw=Blue,line width=.9pt,fill=Blue,text=white,minimum size=5.6mm,inner sep=0pt,font=\sffamily\scriptsize\bfseries},
+ pro/.style={circle,draw=Blue,line width=.9pt,fill=white,minimum size=5.6mm,inner sep=0pt},
+ fun/.style={diamond,draw=Teal,line width=.9pt,fill=Teal,minimum size=5.4mm,inner sep=0pt},
+ cand/.style={circle,draw=Ink,line width=1.1pt,fill=white,text=Ink,minimum size=7.4mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
+ lk/.style={line width=1.1pt},
+ gone/.style={line width=.9pt,dashed,draw=Line},
+ cut/.style={font=\sffamily\small\bfseries,text=Ink,fill=white,inner sep=.6pt,circle},
+ head/.style={font=\sffamily\footnotesize\bfseries,text=Ink,anchor=west,inner sep=0pt},
+ note/.style={font=\sffamily\scriptsize,text=Slate,inner sep=1pt,align=left}}
+\newcommand{\arm}[2]{% #1 = x offset, #2 = name suffix
+ \node[sup] (a#2) at (#1+.4,3.0) {A}; \node[sup] (b#2) at (#1+.4,2.2) {B};
+ \node[sup] (c#2) at (#1+.4,1.4) {C}; \node[sup] (d#2) at (#1+.4,.6) {D};
+ \node[pro] (x#2) at (#1+2.7,3.0) {}; \node[fun] (f#2) at (#1+2.7,2.2) {};
+ \node[pro] (y#2) at (#1+2.7,1.4) {}; \node[fun] (g#2) at (#1+2.7,.6) {};
+ \node[cand] (p#2) at (#1+5.0,1.8) {p};}
+% ---- arm 1: cited records deleted
+\node[head] at (0,3.62) {Delete the three cited records};
+\arm{0}{L}
+\draw[gone] (aL)--(xL); \draw[gone] (xL)--(pL); \draw[gone] (bL)--(fL);
+\draw[lk,Teal] (fL)--(pL);
+\draw[lk,Blue] (cL)--(yL); \draw[lk,Blue] (yL)--(pL);
+\draw[lk,Teal] (dL)--(gL); \draw[lk,Teal] (gL)--(pL);
+\node[cut] at ($(aL)!.5!(xL)$) {$\times$}; \node[cut] at ($(xL)!.5!(pL)$) {$\times$}; \node[cut] at ($(bL)!.5!(fL)$) {$\times$};
+\node[note,anchor=west] at (0,-.02) {the records the attribution rule names for p};
+% ---- arm 2: matched records deleted
+\node[head] at (7.3,3.62) {Delete three matched records};
+\arm{7.3}{R}
+\draw[lk,Blue] (aR)--(xR); \draw[lk,Blue] (xR)--(pR); \draw[lk,Teal] (bR)--(fR);
+\draw[lk,Teal] (fR)--(pR);
+\draw[gone] (cR)--(yR); \draw[gone] (yR)--(pR); \draw[gone] (dR)--(gR);
+\draw[lk,Teal] (gR)--(pR);
+\node[cut] at ($(cR)!.5!(yR)$) {$\times$}; \node[cut] at ($(yR)!.5!(pR)$) {$\times$}; \node[cut] at ($(dR)!.5!(gR)$) {$\times$};
+\node[note,anchor=west] at (7.3,-.02) {records of the same kinds on p's other paths};
+\draw[Line,line width=.5pt] (6.65,-1.45)--(6.65,3.75);
+% ---- result: share of promoted candidates that leave the top 20
+\foreach \x/\v/\c/\t in {0/94/Amber/94\%, 7.3/14/Grey/14\%} {
+  \fill[PaleGrey] (\x,-.95) rectangle (\x+5.4,-.6);
+  \fill[\c] (\x,-.95) rectangle (\x+5.4*\v/100,-.6);
+  \node[font=\sffamily\small\bfseries,text=Ink,anchor=west,inner sep=0pt] at (\x+5.55,-.775) {\t};
+}
+\node[note,anchor=west] at (0,-1.3) {p leaves the top 20 after rescoring};
+\node[note,anchor=west] at (7.3,-1.3) {p leaves the top 20 after rescoring};
+% key
+\draw[lk,Blue] (0,-1.95)--(.5,-1.95); \node[note,anchor=west] at (.58,-1.95) {interaction};
+\draw[lk,Teal] (2.6,-1.95)--(3.1,-1.95); \node[note,anchor=west] at (3.18,-1.95) {molecular function};
+\node[cut,fill=none] at (6.35,-1.95) {$\times$}; \node[note,anchor=west] at (6.55,-1.95) {deleted record};
+\node[note,anchor=west] at (8.9,-1.95) {A--D supplied proteins, p a promoted candidate};
 \end{tikzpicture}

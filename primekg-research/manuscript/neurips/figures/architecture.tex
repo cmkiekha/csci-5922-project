@@ -11,9 +11,9 @@
  plug/.style={-{Latex[length=1.6mm]},dashed,line width=.6pt,draw=Grey},
  small/.style={font=\sffamily\scriptsize,text=Slate,inner sep=1pt}}
 % frames
-\fill[PaleGrey,rounded corners=3pt] (0,-.15) rectangle (2.45,4.72);
-\draw[Line,rounded corners=3pt,line width=.6pt] (0,-.15) rectangle (2.45,4.72);
-\draw[Blue!45,rounded corners=3pt,line width=.6pt] (2.75,-.15) rectangle (13.9,4.72);
+\fill[PaleGrey,rounded corners=3pt] (0,-.6) rectangle (2.45,4.72);
+\draw[Line,rounded corners=3pt,line width=.6pt] (0,-.6) rectangle (2.45,4.72);
+\draw[Blue!45,rounded corners=3pt,line width=.6pt] (2.75,-.6) rectangle (13.9,4.72);
 \node[railhead,text=Slate] at (.17,4.5) {REUSED};
 \node[railhead,text=Blue] at (2.95,4.5) {BUILT IN THIS PROJECT};
 % reused parts
@@ -49,19 +49,21 @@
 \draw[arr] (s6)--(s7);
 \draw[plug] (kg.east)--(s1.west);
 \draw[plug] (mo.east)--(s5w);
-% checks
-\draw[Blue,dashed,rounded corners=2pt,line width=.6pt] (2.95,-.03) rectangle (13.7,.47);
-\node[part,anchor=west,inner sep=0pt] at (3.07,.22) {\textbf{Checks}\enspace scrambled evidence\enspace$\cdot$\enspace merged path kinds\enspace$\cdot$\enspace record deletion\enspace$\cdot$\enspace paired intervals};
+% changes tested inside a network, and the checks
+\draw[Blue,dashed,rounded corners=2pt,line width=.6pt,fill=PaleBlue] (2.95,.04) rectangle (13.7,.46);
+\node[part,anchor=west,inner sep=0pt] at (3.07,.25) {\textbf{Tested inside a network}\enspace a separate signal per input \textbf{+0.13}\enspace$\cdot$\enspace candidate messages \textbf{+0.36}};
+\draw[Blue,dashed,rounded corners=2pt,line width=.6pt] (2.95,-.47) rectangle (13.7,-.05);
+\node[part,anchor=west,inner sep=0pt] at (3.07,-.26) {\textbf{Checks}\enspace scrambled evidence\enspace$\cdot$\enspace merged path kinds\enspace$\cdot$\enspace record deletion\enspace$\cdot$\enspace paired intervals};
 % measured gains
 \node[gain] at (10.42,4.3) {+0.46};
 \node[gain] at (13.17,4.3) {+1.03};
 \node[gain] at (6.9,.75) {+6.03};
 % legend
-\fill[PaleGrey] (.02,-.62) rectangle (.27,-.38);
-\fill[pattern=north east lines,pattern color=Line] (.02,-.62) rectangle (.27,-.38);
-\fill[PaleBlue] (.27,-.62) rectangle (.52,-.38);
-\draw[Blue,line width=.5pt] (.02,-.62) rectangle (.52,-.38);
-\node[small,anchor=west] at (.6,-.5) {reused weights, part frozen and part fine-tuned here};
-\node[gain] at (7.75,-.5) {+x.xx};
-\node[small,anchor=west] at (8.2,-.5) {Recall@20 gained by adding the part (points)};
+\fill[PaleGrey] (.02,-1.05) rectangle (.27,-.81);
+\fill[pattern=north east lines,pattern color=Line] (.02,-1.05) rectangle (.27,-.81);
+\fill[PaleBlue] (.27,-1.05) rectangle (.52,-.81);
+\draw[Blue,line width=.5pt] (.02,-1.05) rectangle (.52,-.81);
+\node[small,anchor=west] at (.6,-.93) {reused weights, part frozen and part fine-tuned here};
+\node[gain] at (7.75,-.93) {+x.xx};
+\node[small,anchor=west] at (8.2,-.93) {Recall@20 gained by adding the part (points)};
 \end{tikzpicture}

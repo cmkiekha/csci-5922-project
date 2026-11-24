@@ -81,3 +81,52 @@ Requested by the first author after reading the nine-page version.
   evidence, evidence scorer, cited records) and carries the three measured gains from Table 1.
 - First author's e-mail address changed to `ucdenver.edu`.
 - Three sentences shortened to keep the main text at nine pages.
+
+## Third round, 24 November 2026: state of the art, new references, figure proposals
+
+Requested by the first author, who noted that the course instructor expects every project to name the state of the
+art. A second set of external suggestions was received the same day (`review_sources/2026-11-24_external_*`).
+
+### State of the art, as now stated in Section 2
+
+| Line of work | Strongest published results | In this paper |
+|---|---|---|
+| Expanding a protein set on an interaction network | Network propagation (Cowen et al., 2017); DIAMOnD (2015) | The graph-walk rule is of this family and is the non-neural baseline |
+| Link prediction on biomedical knowledge graphs | BioPathNet (Hu et al., Nature Biomedical Engineering, 2026), built on neural Bellman-Ford networks | Cited; not run |
+| Transfer to graphs unseen in training | Knowledge-graph foundation models: ULTRA (ICLR 2024), MOTIF (ICML 2025), TRIX (LoG, PMLR 269, 2025) | MOTIF adapted; ULTRA compared under one recipe (+0.77 [0.50, 1.04]); TRIX not run |
+| This task: completing a pathway from five proteins, one wrong | No published benchmark was found | First reported numbers; reserved pathways unread |
+
+Section 5 now lists the models that were not run as a limitation.
+
+### References suggested and what was done
+
+| Suggested reference | Check | Decision |
+|---|---|---|
+| BioPathNet | Published as "Enhancing link prediction in biomedical knowledge graphs with BioPathNet", Nature Biomedical Engineering, DOI 10.1038/s41551-025-01598-z; the publisher's release of January 2026 cites it as Hu et al., 2026. Volume and pages not found | Added to Section 2 |
+| Leakage benchmark for biomedical link prediction | Verified as Brière, Stosskopf, Loire and Baudot, bioRxiv 2025, DOI 10.1101/2025.01.23.634511. The suggestion cites a 2026 Bioinformatics version; the journal page could not be opened from here | Added to Section 3.3 as the preprint. **Replace with the journal record once confirmed** |
+| PINNACLE | Li et al., Nature Methods 21:1546-1557, 2024 | Added to Section 5 (context-specific limitation) |
+| Reactome graph network study | Burkhart et al., Patterns 4(7):100758, 2023 | Added to Section 4.2 as precedent for a random-network control |
+| Huttlin et al., Cell 2021 | Offered as a visual precedent only | Not cited |
+
+Also added on our own check: TRIX and the network-propagation review.
+
+### Figure proposals
+
+| Proposal | Decision | Reason |
+|---|---|---|
+| Figure 1: draw all five supplied proteins alike, so the figure does not show which is the substitute | Changed | The figure must still show the substitute and the hidden members, or Recall@20 has nothing to refer to. The substitute is now filled like the other four and marked only by a dashed ring, with the note that the system is not told |
+| Figure 1: second panel "evidence for one candidate" in place of the query and answer | Declined for Figure 1, used in Figure 4 | It explains the path evidence, not the task. The same idea, one candidate with its supporting paths, is the basis of the new Figure 4 |
+| Figure 2: grey for adopted, a third colour for fine-tuned, blue for project work | Already in v4 as a split box; no third colour | Two colours and a split box carry the same three categories with one fewer legend entry |
+| Figure 2: a row for the two architectural questions tested | Taken | "Tested inside a network": a separate signal per input +0.13, candidate messages +0.36, marked as not part of the retained system |
+| Figure 4: the same candidate twice, cited deletion against matched deletion, with 94% and 14% | Taken | Redrawn as two arms with the measured bars; the caption gives the paired difference of 80.2 points [77.6, 82.4] from `pilots/P28/RESULTS_NOTE.md` |
+| Add the 136-pathway direct comparison (44.88% against 46.16%) | Still declined | The result files have still not been received; see the first table |
+
+### Other changes
+
+- Omar Alsayed is named in the acknowledgments and in the Figure 2 caption.
+- Backbone hashes, relation-type detail and one planned-evaluation sentence moved to Appendix C to hold the main text at nine pages.
+- `TALK_NOTES.md` holds the state-of-the-art statement and a spoken script on the choice of MOTIF.
+
+### Not verified
+
+- MOTIF's 40,000 pretraining steps (Section 3.5) come from the first draft; ULTRA's 800,000 were confirmed from its repository.
