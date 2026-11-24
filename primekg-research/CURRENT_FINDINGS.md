@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P34, P34b and the reviews of P35 and P37.** This page states only what stands now. It
+**Last updated 23 November 2026, after P34, P34b and the reviews of P35, P37 and P41.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -87,6 +87,7 @@ still use the permitted pathway records.
 | A trained selector over all proteins using pathway co-membership, lists ordered by the frozen ranker (external pilot, one fold of five, replayed here from its weights and code) | −0.52 [−1.00, +0.03] hard; no gain shown | P37 |
 | Training the P34b graph correction with contrast pairs (answers that should switch, answers that should stay), against ordinary training (external pilot, one fold, 48 or 84 training pathways) | −0.18 [−0.38, −0.01] hard; −0.34 [−0.57, −0.17] clean | P35 |
 | A network that reads the five inputs six ways (all five, and each four) and learns a weighting, against the full reading alone (external pilot, one fold, one seed) | −0.015 [−0.110, +0.080] hard; largest learned weight 16.8% against 16.7% for an equal share | P35 |
+| A graph network trained to predict a description of the missing members, against a plain average of the inputs' descriptions (external pilot, one fold; scored by choosing the true hidden set over a decoy, not by Recall@20) | −1.15 [−3.74, +1.45] points of pair accuracy; stopped before protein ranking | P41 |
 
 ## What the wrong input costs (P33)
 

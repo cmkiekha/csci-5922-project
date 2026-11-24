@@ -1,0 +1,17 @@
+{
+  "held_fold": 4,
+  "train_paths": 536,
+  "train_groups": 349,
+  "training_queries": 2144,
+  "held_paths": 210,
+  "held_groups": 87,
+  "held_queries": 2100,
+  "hard_queries": 840,
+  "dev": 134,
+  "reserved": 125,
+  "fits": 15,
+  "gate": false,
+  "protocol_sha256": "be0e43d398cc0b0f184219f5fc7dfd719332cda0dcf6a6ec2c2e4fdcec3bff59",
+  "graph_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "predictions_sha256": "47f57c8d9ab300b31c7fc529d8d335fcb79c4a8a8fbc345ec051c132135fc652"
+}
