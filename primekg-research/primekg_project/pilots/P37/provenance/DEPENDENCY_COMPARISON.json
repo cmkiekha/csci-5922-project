@@ -1,0 +1,94 @@
+{
+  "review_head": "6a678c1a47a8d478af2265b9c7d9258930c3b7c6",
+  "differences": [
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/README.md",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/REFERENCE_AMENDMENT.md",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/analyse.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/check_six_view.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/export_run.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/import_reference.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/inspect_views.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/omission.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/opportunity.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/plot_results.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/protein_changes.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/queries.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/reference.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/results/environment.json",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/run_pilot.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/run_six.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/six_fit.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/six_view.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/subgroups.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/train.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/validate_outputs.py",
+      "status": "absent"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/verify_reference.py",
+      "status": "absent"
+    }
+  ],
+  "matching": 15
+}

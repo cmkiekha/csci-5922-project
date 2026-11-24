@@ -1,0 +1,13 @@
+{
+  "Python": "3.12.14",
+  "PyTorch": "2.8.0+cpu",
+  "NumPy": "2.3.5",
+  "pandas": "2.2.3",
+  "SciPy": "1.17.0",
+  "scikit_learn": "1.8.0",
+  "torch_threads": 1,
+  "device": "cpu",
+  "MOTIF_revision": "30b2ff3c64892a14f1715b3e929855fc1abd2c81",
+  "released_MOTIF_checkpoint_sha256": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c",
+  "reduced_graph_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906"
+}

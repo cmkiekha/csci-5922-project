@@ -1,0 +1,8 @@
+# Exception to the project rule that keeps weight files out of version control.
+# These files are the delivered record of P37 (six retriever weights, six ranker
+# weight files, about 0.7 MB in all) and are needed to re-score its lists.
+!checkpoints/*.pt
+!reference_weights/*.pt
+!received/checkpoints/*.pt
+# local replay outputs
+replay_results/

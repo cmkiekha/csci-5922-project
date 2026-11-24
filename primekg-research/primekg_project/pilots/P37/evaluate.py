@@ -21,7 +21,7 @@ def sort_score(score, ids, tie):
 
 
 @torch.no_grad()
-def rank_list(kg, clues, m, rule, candidates, seeds, frozen):
+def rank_list(kg, clues, m, rule, candidates, seeds, frozen, return_scores=False):
     motif,nets,scorers = frozen
     cand = np.sort(candidates)
     graph = B.query_graph(kg,np.r_[clues,cand],m,support=range(len(clues)))
@@ -34,7 +34,8 @@ def rank_list(kg, clues, m, rule, candidates, seeds, frozen):
         parts['motif'] = backbone_scores(nets[seed],view,adj,len(clues),len(cand)).numpy()
         table = fusion.features(parts,p33.SOURCES,kg.tie[cand])
         sc = p33.scorer_score(scorers[seed],table,ev,np.ones(len(clues)))
-        results[seed] = cand[np.lexsort((kg.tie[cand],-sc.astype('float64')))]
+        order = np.lexsort((kg.tie[cand],-sc.astype('float64')))
+        results[seed] = (cand[order], sc[order]) if return_scores else cand[order]
     return results
 
 

@@ -7,19 +7,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from p37_metrics import estimates
 from retriever import ARMS,CACHE,HERE,OUT,PACKAGE,SEEDS,SetRetriever,data,episode
 
 METRICS = ['recall','coverage','ceiling']
 COMPARISONS = [('set','current'),('set','cooccurrence'),('set','additive'),
                ('additive','current'),('cooccurrence','current'),('protected','current')]
-
-
-def estimates(values):
-    sums = values.groupby(level='group').sum()
-    counts = values.groupby(level='group').size().to_numpy()
-    idx = np.random.default_rng(20261119).integers(len(sums),size=(5000,len(sums)))
-    sims = sums.to_numpy()[idx].sum(axis=1)/counts[idx].sum(axis=1)
-    return values.mean(), *np.quantile(sims,[.025,.975])
 
 
 def reference_lookup():

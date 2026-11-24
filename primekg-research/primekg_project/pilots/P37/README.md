@@ -16,3 +16,7 @@ python "$p/diagnostics.py" primekg-pathway-completion
 Use a fresh P37_CACHE_DIR and P37_RESULTS_DIR for a changed configuration. Run from one launcher per cache. Eight deterministic preparation shards, six fits and twelve evaluation shards can be resumed using the completed stage files. Each row of queries.csv.gz maps to the same row in rankings.npz, containing all 256 candidate indices in frozen-ranker order. Recover original node IDs with kg.cand[indices]. Architectural weights retain their seed, mode and training loss history. The named protein table uses the project's node-name map. All reported membership labels come from the fixed benchmark.
 
 Scores, contrasts, seed-level results and integrity checks are in the results folder. Query-level tables, complete ranked arrays, all six trained checkpoints and per-pathway outcomes are delivered in the accompanying research archive.
+
+## Supplemental teacher qualification
+
+After P37 scoring, run `python "$p/teacher.py" primekg-pathway-completion` to reproduce the separately registered privileged-clue study. The study uses a common union of candidates, with all four possible extra inputs removed from all three conditions. The file TEACHER_PROTOCOL.md describes this exploratory comparison. The common pool and denominators differ from the primary study.
