@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P34, P34b and the reviews of P35 and P37 to P41.** This page states only what stands now. It
+**Last updated 23 November 2026, after P39b, P34b and the reviews of P35 and P37 to P41.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -119,17 +119,18 @@ P31-B at 46.14% and 49.75%.
 A substitute that interacts with the member it replaces costs the current system 0.42 points less
 [+0.17, +0.69] than a random substitute, although it is detected far less well (P34).
 
-## A lead from external pilots: candidates informing one another (P39, P40)
+## Messages among the candidates (P39, P40, P39b)
 
 A 666-weight network lets each of the 256 candidates read its closest fellow candidates under direct
 interaction, shared function and shared pathway, and adds a bounded correction to the current system's
-score. On one fold it scored +0.68 points [+0.22, +1.10] above the frozen current system on hard input
-(P39, fold 2) and, rerun on another fold, +0.76 [+0.19, +1.40] (P40, fold 3); on clean input +0.44
-[−0.08, +1.00] and +0.43 [−0.24, +1.26]. Scored here with its messages switched off, or with neighbours
-replaced at random, the fitted model loses the hard-input gain (+0.08 and +0.09 against the current
-system; `primekg_project/pilots/P39/results_check/message_ablation.json`). This is exploratory: one fold
-and one reference seed each, run by another assistant, and the message check is an intervention on a
-trained model. No system change follows until it is confirmed on five folds.
+score. Two external pilots reported gains on one fold each (+0.68 and +0.76). Run on all five folds under a
+plan declared in advance (P39b), it scores +0.36 points [+0.16, +0.58] above the recorded seed-11 system on
+hard input and +0.10 [−0.11, +0.32] on clean input. The same network trained with messages off gains +0.05
+[−0.12, +0.22], and with random neighbours +0.09 [−0.09, +0.27]; the network with real messages is above
+each control (+0.31 [+0.15, +0.48] and +0.28 [+0.13, +0.43]). The gain varies by fold from +0.11 to +0.80,
+and the two folds the pilots tested are the two largest. The reference is one seed of the current system,
+so no system change follows: the current system is still P31-B at 46.14% and 49.75%
+(`primekg_project/pilots/P39b/RESULTS_NOTE.md`).
 
 ## Not yet established
 
@@ -157,9 +158,8 @@ trained model. No system change follows until it is confirmed on five folds.
 
 ## Next
 
-0. **Proposed after the review of P39: a five-fold confirmation of the candidate-to-candidate network**,
-   declared in advance, with the same network trained with messages off and with random neighbours, and
-   three reference seeds (`primekg_project/pilots/P39/REVIEW.md`). It is small enough to run on CPU.
+0. **After P39b:** decide on adopting the candidate-message network with three reference seeds, and test it
+   together with P34b's separate signals.
 1. **P32, the architectural experiment, is designed and not run.** A query-conditioned graph network over
    the whole graph, scored as fixed rule score plus a learned correction that starts at zero, built as arms
    in `../primekg-pathway-completion/`. Primary comparison: the complete procedure (the network used both to

@@ -1,0 +1,17 @@
+\definecolor{Ink}{HTML}{17324D}
+\definecolor{Blue}{HTML}{0072B2}
+\definecolor{Teal}{HTML}{008779}
+\definecolor{Amber}{HTML}{D89616}
+\definecolor{Purple}{HTML}{7961A8}
+\definecolor{Slate}{HTML}{586777}
+\definecolor{PaleBlue}{HTML}{EDF5FA}
+\definecolor{PaleTeal}{HTML}{EAF6F2}
+\definecolor{PaleAmber}{HTML}{FFF4D8}
+\definecolor{PalePurple}{HTML}{F2EFF8}
+\definecolor{Line}{HTML}{C9D3DD}
+\tikzset{box/.style={execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },draw=Line,rounded corners=3pt,fill=white,align=left,inner sep=7pt,font=\sffamily\small,text=Ink},
+ arr/.style={-{Latex[length=2mm]},line width=.8pt,draw=Slate},
+ prot/.style={circle,draw=Blue,line width=.9pt,fill=PaleBlue,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
+ func/.style={diamond,aspect=1.4,draw=Teal,line width=.9pt,fill=PaleTeal,minimum size=8mm,inner sep=1pt,font=\sffamily\small,text=Ink},
+ edge/.style={draw=Blue,line width=1pt}, hidden/.style={draw=Amber,dashed,line width=1pt},
+ figlabel/.style={font=\sffamily\footnotesize,text=Slate,align=left}}

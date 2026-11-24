@@ -1,0 +1,3 @@
+# Exception to the project rule that keeps weight files out of version control:
+# the 45 small ranker networks of this pilot.
+!results/models/*.pt

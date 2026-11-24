@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (-.2,-.3) rectangle (8.2,4.15);
+\node[prot,fill=Teal,draw=Teal,text=white] (a) at (.65,3.65) {A};
+\node[prot,fill=Teal,draw=Teal,text=white] (b) at (.65,2) {B};
+\node[prot] (x) at (3,3.65) {X};
+\node[func] (f) at (3,2) {F};
+\node[prot,draw=Amber,fill=PaleAmber] (c) at (5.35,2.8) {C?};
+\draw[edge] (a)--node[figlabel,above] {interaction}(x)--(c);
+\draw[draw=Teal,line width=1pt] (b)--node[figlabel,below] {annotation}(f)--(c);
+\node[figlabel,anchor=west,text width=1.75cm] at (6,3.65) {A supports C\\through X};
+\node[figlabel,anchor=west,text width=1.75cm] at (6,1.9) {B supports C\\through F};
+\draw[draw=Amber,line width=1.8pt] (1.65,3.53)--(1.85,3.77);
+\draw[draw=Amber,line width=1.8pt] (1.65,3.77)--(1.85,3.53);
+\node[figlabel,anchor=north,text width=7.8cm,align=center] at (4,.95) {Delete a named record; recalculate the scores.\\Does C lose more support than after a matched deletion?};
+\end{tikzpicture}

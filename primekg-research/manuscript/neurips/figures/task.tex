@@ -1,0 +1,48 @@
+% The pathway-completion task. Drawn for the NeurIPS version; uses the styles in figure_style.tex.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{sup/.style={circle,draw=Teal,line width=.9pt,fill=Teal,text=white,minimum size=7mm,inner sep=0pt,font=\sffamily\small},
+ wrong/.style={circle,draw=Amber,dashed,line width=1pt,fill=PaleAmber,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
+ cand/.style={circle,draw=Amber,line width=.9pt,fill=PaleAmber,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
+ other/.style={circle,draw=Slate,line width=.9pt,fill=white,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
+ pathway/.style={rectangle,rounded corners=2pt,draw=Purple,line width=.9pt,fill=PalePurple,minimum size=7mm,inner sep=2pt,font=\sffamily\small,text=Ink},
+ note/.style={font=\sffamily\scriptsize,text=Slate,align=center},
+ head/.style={font=\sffamily\footnotesize\bfseries,text=Ink,align=center}}
+% supplied proteins
+\node[head] at (0,4.75) {Five supplied proteins};
+\node[sup] (a) at (0,4) {A};
+\node[sup] (b) at (0,3) {B};
+\node[sup] (c) at (0,2) {C};
+\node[sup] (d) at (0,1) {D};
+\node[wrong] (s) at (0,0) {S};
+\node[note,align=right,anchor=east] at (-.55,2.5) {four recorded\\members};
+\node[note,align=right,anchor=east] at (-.55,0) {one substitute,\\not a member};
+% recorded links
+\node[head] at (3.3,4.75) {Recorded links};
+\node[prot] (x) at (3.3,3.7) {X};
+\node[func] (f) at (3.3,2.35) {F};
+\node[pathway] (q) at (3.3,1.0) {Q};
+\node[note] at (3.3,3.12) {interacting protein};
+\node[note] at (3.3,1.7) {molecular function};
+\node[note] at (3.3,.42) {another pathway};
+% proteins to rank
+\node[head] at (6.6,4.75) {Proteins to rank};
+\node[cand] (m1) at (6.6,3.7) {?};
+\node[cand] (m2) at (6.6,2.35) {?};
+\node[cand] (m3) at (6.6,1.0) {?};
+\node[other] (n) at (6.6,0) {N};
+\draw[Amber,line width=.8pt] (7.2,4.05)--(7.35,4.05)--(7.35,.65)--(7.2,.65);
+\node[note,align=left,anchor=west] at (7.45,2.35) {hidden members\\of the pathway};
+\node[note,align=left,anchor=west] at (7.2,0) {other protein};
+% links
+\draw[edge] (a)--(x); \draw[edge] (x)--(m1);
+\draw[edge,draw=Teal] (b)--(f); \draw[edge,draw=Teal] (c)--(f); \draw[edge,draw=Teal] (f)--(m1); \draw[edge,draw=Teal] (f)--(m2);
+\draw[edge,draw=Purple] (d)--(q); \draw[edge,draw=Purple] (q)--(m3);
+\draw[edge,draw=Slate] (s)--(n);
+% output
+\node[box,fill=Ink,draw=Ink,text=white,text width=3.0cm,align=center,font=\sffamily\footnotesize] (out) at (11.6,2.35)
+  {\textbf{Return 20 proteins}\\of 10{,}843 eligible\\[3pt]Recall@20: share of hidden members among the 20};
+\draw[arr] (9.5,2.35)--(out.west);
+% withheld records
+\draw[hidden] (-2.6,-.75)--(13.3,-.75);
+\node[note] at (5.35,-1.1) {The pathway's own membership links are removed before retrieval, graph construction and training.};
+\end{tikzpicture}

@@ -649,6 +649,17 @@
     "source": "primekg_project/pilots/P41/REVIEW.md; primekg_project/pilots/P41/received/P41_Fixed_Target_Protocol.md and P41_Fixed_Target_Results.docx (the pilot's own); primekg_project/pilots/P41/results_check/recheck.json"
   },
   {
+    "experiment": "P39b",
+    "track": "Pathway",
+    "status": "Completed under a plan committed before running; five folds, training pathways (746 pathways, 436 groups); primary and both secondary comparisons supported; reference is one seed of the current system, so no system change",
+    "objective": "Confirm on all five folds the external pilot P39's network that lets the 256 candidates exchange messages, and isolate the source of any gain with two trained controls: the same network with messages switched off, and with each candidate's neighbours drawn at random.",
+    "implementation": "P39's model (666 weights, plain version), input construction and training loop used unedited; three arms differing only in the neighbour lists (real, off, random) in training and at test; ranker seeds 11, 17, 31. Frozen reference: the recorded seed-11 system on the test folds; for training queries, recorded two-fold networks with scorers fitted on scores from ten new three-fold networks (package fine-tuning). Declared: primary real minus current system under the project's rule since P27a; secondaries real minus off and real minus random with the hard-input lower end above zero. Gates: training function identical to the delivered one; frozen scores equal to the recorded rows; complete folds.",
+    "result": "Hard input: real messages minus current system +0.36 points (+0.16,+0.58), seeds +0.47, +0.27, +0.36; real minus messages off +0.31 (+0.15,+0.48); real minus random neighbours +0.28 (+0.13,+0.43); messages off minus current +0.05 (−0.12,+0.22); random minus current +0.09 (−0.09,+0.27). Clean input: real minus current +0.10 (−0.11,+0.32). Levels: current 46.18% and 49.85%; real 46.54% and 49.95%. By fold, real minus current: +0.27, +0.12, +0.73, +0.80, +0.11. Gates: weights identical to the delivered fit; 5,968 of 5,968 recorded hit counts equal; all folds complete.",
+    "interpretation": "The gain is confirmed on five folds at about half the size the single-fold pilots reported; the two folds they tested are the two most favourable. It requires the messages and requires the neighbours to be the real ones, so it is a change inside the network isolated to messages along recorded biological relations: the second isolated architectural effect after P34b (+0.13) and the larger. No gain is shown on clean input. The attribution to messages is a pooled result: on fold 2 the network trained without messages gains as much as with them. Switching messages off in a trained model (the check used in the P39 review) overstates their role (0.62 against 0.31 points).",
+    "next_step": "Decide on adoption with three reference seeds; test together with P34b's separate signals; the development-pathway evaluation remains outstanding.",
+    "source": "primekg_project/pilots/P39b/RESULTS_NOTE.md; primekg_project/pilots/P39b/EXPERIMENT_PLAN.md; primekg_project/pilots/P39b/results/contrasts.csv, gates.json and decision.json"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

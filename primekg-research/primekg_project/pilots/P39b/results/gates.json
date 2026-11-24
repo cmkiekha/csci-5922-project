@@ -1,0 +1,16 @@
+{
+  "gate1": {
+    "largest_weight_difference_from_delivered_fit": 0.0,
+    "rows": 96,
+    "passes": 15
+  },
+  "gate2": {
+    "rows": 5968,
+    "equal_hit_counts": 5968
+  },
+  "gate3": {
+    "complete": true,
+    "pathways": 746,
+    "groups": 436
+  }
+}
