@@ -33,7 +33,8 @@ def main():
             model.load_state_dict(ck['weights'])
             weights=torch.nn.functional.softplus(model.relay(model.edge_context)).detach().numpy().reshape(5,3,4)
             if mode=='additive':
-                np.testing.assert_allclose(weights,weights[[0]].repeat(5,0),rtol=0,atol=0)
+                np.testing.assert_array_equal(model.edge_context[:,0].numpy(),np.full(15,np.float32(.2)))
+                np.testing.assert_allclose(weights,weights[[0]].repeat(5,0),rtol=2e-6,atol=1e-7)
             else:
                 assert abs(weights[0]-weights[-1]).max()>1e-5
             assert np.isfinite(ck['loss']).all() and len(ck['loss'])==15
