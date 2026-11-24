@@ -1,11 +1,24 @@
 # Manuscript, NeurIPS 2026 template
 
-Upload this folder to Overleaf as a zip (New project, existing project). Compile `main.tex` with pdfLaTeX.
+Upload this folder to Overleaf as a zip (New project, Upload project). Compile `main.tex` with pdfLaTeX.
 
-- `main.tex`: the paper. The abstract, the introduction and Sections 4.1 to 4.3 are new; the other sections are
-  carried over from the IEEE draft, converted to a single column, with internal experiment codes removed.
+- `main.tex`: the paper. The main text is nine pages; references and five appendices follow.
 - `tables/` and `figures/contrasts.tex` are generated from the repository's result files by
-  `primekg-research/manuscript/make_tables.py`. Change numbers there, not by hand.
-- `figures/task.tex`, `architecture.tex`, `evidence.tex` and `figure_style.tex` are the TikZ sources from the IEEE draft.
+  `primekg-research/manuscript/make_tables.py`. Change numbers there, not by hand:
+  `python -I primekg-research/manuscript/make_tables.py primekg-pathway-completion primekg-research/primekg_project/pilots`
+- `figures/task.tex`, `architecture.tex` and `evidence.tex` are TikZ sources; `figure_style.tex` holds their shared colours and styles.
 - `neurips_2026.sty` and `checklist.tex` are the official template files. The style is loaded with the
-  `preprint` option, which shows the author. The checklist is included but not appended; see the end of `main.tex`.
+  `preprint` option, which shows the authors. The checklist is included but not appended; see the end of `main.tex`.
+
+## Revision of 24 November 2026
+
+Made in response to an external review of the first draft (stored in `../review_sources/`), with each point checked
+against the result files. `../REVISION_NOTES.md` records which recommendations were taken, changed or declined.
+
+- Title, three authors, and a corrected abstract sentence on the deletion test (three records: 94% against 14%).
+- Related work reduced to two paragraphs; DIAMOnD and Graph-JEPA cited.
+- Table 1 rebuilt as nested additions with the candidate count; the architecture figure redrawn in three stages
+  with the training role of each part.
+- Detail moved to appendices: provenance table, path types, deletion procedure, equations, full control tables,
+  negative results, and the exploratory single-fold pilots.
+- Items marked `TODO` in `main.tex`: mentor's name and funding in the acknowledgments; AI model names and versions.

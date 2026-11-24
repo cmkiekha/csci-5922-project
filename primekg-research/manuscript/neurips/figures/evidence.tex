@@ -5,7 +5,7 @@
 \node[prot] (x) at (3,3.65) {X};
 \node[func] (f) at (3,2) {F};
 \node[prot,draw=Amber,fill=PaleAmber] (c) at (5.35,2.8) {C?};
-\draw[edge] (a)--node[figlabel,above] {interaction}(x)--(c);
+\draw[edge] (a)--node[figlabel,above=4pt] {interaction}(x)--(c);
 \draw[draw=Teal,line width=1pt] (b)--node[figlabel,below] {annotation}(f)--(c);
 \node[figlabel,anchor=west,text width=1.75cm] at (6,3.65) {A supports C\\through X};
 \node[figlabel,anchor=west,text width=1.75cm] at (6,1.9) {B supports C\\through F};

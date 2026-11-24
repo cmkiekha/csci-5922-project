@@ -1,21 +1,39 @@
+% The retained system: what is pretrained, fine-tuned and trained from scratch. Uses figure_style.tex.
 \begin{tikzpicture}[x=1cm,y=1cm]
-\path[use as bounding box] (-.1,0) rectangle (17.3,8.2);
-\tikzset{box/.append style={font=\sffamily\fontsize{8}{10}\selectfont}}
-\node[box,fill=PaleAmber,draw=Amber,text width=3.35cm,minimum height=1.45cm] (input) at (1.95,7.25) {\textbf{Five supplied proteins}\\Hard input: four recorded members\\and one substituted protein};
-\node[box,fill=PaleBlue,draw=Blue,text width=5.1cm,minimum height=1.45cm] (kg) at (7.15,7.25) {\textbf{Permitted PrimeKG relationships}\\Interactions; molecular functions;\\visible training-pathway memberships};
-\node[box,fill=PaleTeal,draw=Teal,text width=4.65cm,minimum height=1.45cm] (retr) at (14.4,7.25) {\textbf{Two fixed search rules}\\Shared-pathway support + graph walk\\10,843 eligible proteins $\rightarrow$ 256 candidates};
-\draw[arr] (input)--(kg); \draw[arr] (kg)--(retr);
-\node[box,fill=PaleBlue,draw=Blue,text width=6.35cm,minimum height=2.4cm] (gnn) at (4.05,4.65) {\textbf{MOTIF: published graph reasoning}\\Relation encoder + six entity-message layers\\\textcolor{Slate}{Keep relation encoder and layers 1--4 fixed.}\\\textcolor{Teal}{Adapt layers 5--6 and the neural scoring head.}\\Freeze all backbone weights before evidence fitting.};
-\node[box,fill=PaleTeal,draw=Teal,text width=5.1cm,minimum height=2.4cm] (path) at (11.15,4.65) {\textbf{Path evidence from the permitted graph}\\Per candidate: 5 supplied proteins\\$\times$ 8 connection patterns\\Encode each source; pool by mean and maximum.};
-\node[box,text width=2.1cm,minimum height=2.4cm] (rule) at (15.8,4.65) {\textbf{Rule scores}\\Support score\\Walk score};
-\draw[arr] (retr.south)--(14.4,6.2)-| (gnn.north);
-\draw[arr] (14.4,6.2)-| (path.north);
-\draw[arr] (14.4,6.2)-| (rule.north);
-\node[box,fill=PaleTeal,draw=Teal,text width=7.9cm,minimum height=1.25cm] (fuse) at (7.95,1.65) {\textbf{Small final scorer: 457 trainable parameters}\\Fits held-out-fold network and rule scores plus path evidence};
-\node[box,fill=Ink,draw=Ink,text=white,text width=2.35cm,minimum height=1.25cm] (out) at (15.5,1.65) {\textbf{Top 20 proteins}\\Prioritized proteins};
-\draw[arr] (gnn.south)--(4.05,2.95)-| ([xshift=-2cm]fuse.north);
-\draw[arr] (path.south)--(11.15,2.95)-| ([xshift=1cm]fuse.north);
-\draw[arr] (rule.south)--(15.8,2.7)-| ([xshift=3cm]fuse.north);
-\draw[arr] (fuse)--(out);
-\node[figlabel,anchor=west,text width=17cm] at (0,.25) {\textbf{Evidence policy:} held-out membership records are removed before every computation. All weights stay fixed when widening to 256.};
+\tikzset{blk/.style={rectangle,rounded corners=2pt,line width=.8pt,align=center,font=\sffamily\footnotesize,text=Ink,inner sep=4pt},
+ frozen/.style={blk,draw=Blue,fill=PaleBlue}, tuned/.style={blk,draw=Teal,fill=PaleTeal},
+ scratch/.style={blk,draw=Amber,fill=PaleAmber}, plain/.style={blk,draw=Slate,fill=white},
+ stage/.style={font=\sffamily\footnotesize\bfseries,text=Ink},
+ small/.style={font=\sffamily\scriptsize,text=Slate,align=center}}
+\node[stage] at (1.0,5.25) {Query};
+\node[stage] at (3.85,5.25) {1\quad Retrieve};
+\node[stage] at (8.575,5.25) {2\quad Score each candidate};
+\node[stage] at (13.0,5.25) {3\quad Return};
+\node[plain,text width=1.7cm,minimum height=1.7cm] (q) at (1.0,2.45) {Five supplied\\proteins\\[2pt]{\scriptsize one may be\\a substitute}};
+\node[plain,text width=2.4cm,minimum height=1.7cm] (r) at (3.85,2.45) {Two fixed rules:\\pathway vote and\\graph walk\\[3pt]{\scriptsize 256 candidates}};
+\node[small] at (8.575,4.82) {graph network on a local query graph};
+\node[frozen,text width=1.7cm,minimum height=1.2cm] (n1) at (6.94,3.95) {MOTIF\\layers 1--4};
+\node[tuned,text width=2.5cm,minimum height=1.2cm] (n2) at (9.81,3.95) {MOTIF layers 5--6\\and scoring head\\[1pt]{\scriptsize 50{,}049 weights}};
+\node[plain,text width=4.97cm,minimum height=.95cm] (ev) at (8.575,2.45) {Path evidence: eight kinds of path from each supplied protein to the candidate};
+\node[scratch,text width=4.97cm,minimum height=.95cm] (sc) at (8.575,.95) {Evidence scorer, 457 weights: combines network score, rule scores and path evidence};
+\node[blk,fill=Ink,draw=Ink,text=white,text width=1.5cm,minimum height=.95cm] (out) at (13.0,.95) {Top 20\\proteins};
+\draw[arr] (q)--(r);
+\draw[arr] (r.east)--(ev.west);
+\draw[arr] (5.55,2.45)|-(n1.west);
+\draw[arr] (n1)--(n2);
+\draw[arr] (n2.east)--(11.6,3.95)|-([yshift=5pt]sc.east);
+\draw[arr] (ev)--(sc);
+\draw[arr] (r.south)|-(sc.west);
+\draw[arr] ([yshift=-5pt]sc.east)--([yshift=-5pt]out.west);
+\node[small,anchor=north] at (4.9,.9) {rule scores};
+\node[small,anchor=west] at (11.68,2.7) {network\\score};
+% legend
+\node[frozen,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (.3,-.15) {};
+\node[small,anchor=west] at (.62,-.15) {pretrained, frozen};
+\node[tuned,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (3.5,-.15) {};
+\node[small,anchor=west] at (3.82,-.15) {pretrained, then fine-tuned};
+\node[scratch,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (7.75,-.15) {};
+\node[small,anchor=west] at (8.07,-.15) {trained from scratch};
+\node[plain,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (11.15,-.15) {};
+\node[small,anchor=west] at (11.47,-.15) {no trained weights};
 \end{tikzpicture}
