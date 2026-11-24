@@ -1,0 +1,5 @@
+condition,left,right,comparisons,gained,lost
+clean,separate_paired,separate_ordinary,4752,864,1105
+clean,nongraph_paired,nongraph_ordinary,4752,2276,2261
+hard,separate_paired,separate_ordinary,4752,854,972
+hard,nongraph_paired,nongraph_ordinary,4752,2151,2029

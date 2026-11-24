@@ -1,0 +1,13 @@
+kind,population,readout,episodes,anchors,percent
+stable,all,full,264,132,72.75337467607535
+stable,all,learned,264,132,72.69286450357572
+stable,all,uniform,264,132,72.69286450357572
+stable,eligible,full,264,132,72.75337467607535
+stable,eligible,learned,264,132,72.69286450357572
+stable,eligible,uniform,264,132,72.69286450357572
+switch,all,full,134,67,41.130418764835206
+switch,all,learned,134,67,41.14721913009245
+switch,all,uniform,134,67,41.14721913009245
+switch,eligible,full,134,67,41.130418764835206
+switch,eligible,learned,134,67,41.14721913009245
+switch,eligible,uniform,134,67,41.14721913009245

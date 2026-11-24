@@ -1,0 +1,12 @@
+{
+  "pathways": 132,
+  "overlap_groups": 88,
+  "primary_ordinary_query_model_records": 41184,
+  "six_view_ordinary_records": 3168,
+  "omission_records": 1584,
+  "bootstrap_draws": 5000,
+  "independent_primary_points": -0.1764616081814052,
+  "independent_lower": -0.38323666119656163,
+  "independent_upper": -0.013307998505780102,
+  "primary_recomputed_within": 1e-10
+}
