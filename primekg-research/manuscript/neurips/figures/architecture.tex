@@ -1,39 +1,67 @@
-% The retained system: what is pretrained, fine-tuned and trained from scratch. Uses figure_style.tex.
+% Figure 2. The system by origin: reused parts in a grey rail, parts built in this project in blue.
+% The layout follows the architecture schematic in the project's design document (docs/Design.pdf).
 \begin{tikzpicture}[x=1cm,y=1cm]
-\tikzset{blk/.style={rectangle,rounded corners=2pt,line width=.8pt,align=center,font=\sffamily\footnotesize,text=Ink,inner sep=4pt},
- frozen/.style={blk,draw=Blue,fill=PaleBlue}, tuned/.style={blk,draw=Teal,fill=PaleTeal},
- scratch/.style={blk,draw=Amber,fill=PaleAmber}, plain/.style={blk,draw=Slate,fill=white},
- stage/.style={font=\sffamily\footnotesize\bfseries,text=Ink},
- small/.style={font=\sffamily\scriptsize,text=Slate,align=center}}
-\node[stage] at (1.0,5.25) {Query};
-\node[stage] at (3.85,5.25) {1\quad Retrieve};
-\node[stage] at (8.575,5.25) {2\quad Score each candidate};
-\node[stage] at (13.0,5.25) {3\quad Return};
-\node[plain,text width=1.7cm,minimum height=1.7cm] (q) at (1.0,2.45) {Five supplied\\proteins\\[2pt]{\scriptsize one may be\\a substitute}};
-\node[plain,text width=2.4cm,minimum height=1.7cm] (r) at (3.85,2.45) {Two fixed rules:\\pathway vote and\\graph walk\\[3pt]{\scriptsize 256 candidates}};
-\node[small] at (8.575,4.82) {graph network on a local query graph};
-\node[frozen,text width=1.7cm,minimum height=1.2cm] (n1) at (6.94,3.95) {MOTIF\\layers 1--4};
-\node[tuned,text width=2.5cm,minimum height=1.2cm] (n2) at (9.81,3.95) {MOTIF layers 5--6\\and scoring head\\[1pt]{\scriptsize 50{,}049 weights}};
-\node[plain,text width=4.97cm,minimum height=.95cm] (ev) at (8.575,2.45) {Path evidence: eight kinds of path from each supplied protein to the candidate};
-\node[scratch,text width=4.97cm,minimum height=.95cm] (sc) at (8.575,.95) {Evidence scorer, 457 weights: combines network score, rule scores and path evidence};
-\node[blk,fill=Ink,draw=Ink,text=white,text width=1.5cm,minimum height=.95cm] (out) at (13.0,.95) {Top 20\\proteins};
-\draw[arr] (q)--(r);
-\draw[arr] (r.east)--(ev.west);
-\draw[arr] (5.55,2.45)|-(n1.west);
-\draw[arr] (n1)--(n2);
-\draw[arr] (n2.east)--(11.6,3.95)|-([yshift=5pt]sc.east);
-\draw[arr] (ev)--(sc);
-\draw[arr] (r.south)|-(sc.west);
-\draw[arr] ([yshift=-5pt]sc.east)--([yshift=-5pt]out.west);
-\node[small,anchor=north] at (4.9,.9) {rule scores};
-\node[small,anchor=west] at (11.68,2.7) {network\\score};
+\tikzset{
+ part/.style={execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },rectangle,rounded corners=2pt,line width=.7pt,align=left,font=\sffamily\scriptsize,text=Ink,inner sep=3.2pt,anchor=center},
+ built/.style={part,draw=Blue,fill=PaleBlue},
+ reused/.style={part,draw=Grey,fill=white},
+ ttl/.style={font=\sffamily\scriptsize\bfseries,text=Ink},
+ railhead/.style={font=\sffamily\tiny\bfseries,anchor=west,inner sep=0pt},
+ gain/.style={rectangle,rounded corners=3.2pt,draw=Ink,line width=.6pt,fill=white,font=\sffamily\scriptsize\bfseries,text=Ink,inner xsep=3pt,inner ysep=1.8pt},
+ plug/.style={-{Latex[length=1.6mm]},dashed,line width=.6pt,draw=Grey},
+ small/.style={font=\sffamily\scriptsize,text=Slate,inner sep=1pt}}
+% frames
+\fill[PaleGrey,rounded corners=3pt] (0,-.15) rectangle (2.45,4.72);
+\draw[Line,rounded corners=3pt,line width=.6pt] (0,-.15) rectangle (2.45,4.72);
+\draw[Blue!45,rounded corners=3pt,line width=.6pt] (2.75,-.15) rectangle (13.9,4.72);
+\node[railhead,text=Slate] at (.17,4.5) {REUSED};
+\node[railhead,text=Blue] at (2.95,4.5) {BUILT IN THIS PROJECT};
+% reused parts
+\node[reused,text width=1.92cm,minimum height=1.5cm] (kg) at (1.225,3.55) {\textbf{PrimeKG}~\cite{primekg}\\biomedical\\knowledge graph};
+\node[reused,text width=1.92cm,minimum height=1.5cm] (mo) at (1.225,1.5) {\textbf{MOTIF}~\cite{motif}\\architecture and\\pretrained\\weights};
+% row 1: steps with no trained weights
+\node[built,text width=2.28cm,minimum height=1.5cm] (s1) at (4.204,3.55) {\textbf{1\enspace Query}\\5 pathway members\\with one swapped\\for a non-member};
+\node[built,text width=2.28cm,minimum height=1.5cm] (s2) at (6.951,3.55) {\textbf{2\enspace Withholding}\\held-out pathway\\records removed\\before each step};
+\node[built,text width=2.28cm,minimum height=1.5cm] (s3) at (9.699,3.55) {\textbf{3\enspace Retrieval}\\two fixed rules\\choose 256\\candidates};
+\node[built,text width=2.28cm,minimum height=1.5cm] (s4) at (12.446,3.55) {\textbf{4\enspace Path evidence}\\8 kinds of path,\\each input to\\each candidate};
+% row 2: trained parts. The network box is split: reused and frozen | fine-tuned here.
+\begin{scope}
+\clip[rounded corners=2pt] (2.95,.75) rectangle (7.55,2.25);
+\fill[PaleGrey] (2.95,.75) rectangle (5.15,2.25);
+\fill[pattern=north east lines,pattern color=Line] (2.95,.75) rectangle (5.15,2.25);
+\fill[PaleBlue] (5.15,.75) rectangle (7.55,2.25);
+\end{scope}
+\draw[Blue,line width=.7pt,rounded corners=2pt] (2.95,.75) rectangle (7.55,2.25);
+\draw[Blue,line width=.5pt,dashed] (5.15,.75)--(5.15,1.9);
+\node[ttl,anchor=north west,inner sep=3.2pt] at (2.95,2.25) {5\enspace Graph network};
+\node[part,anchor=north west,inner sep=3.2pt] at (2.95,1.9) {\textbf{\textcolor{Slate}{frozen}}\\layers 1--4 with\\MOTIF's weights};
+\node[part,anchor=north west,inner sep=3.2pt] at (5.2,1.9) {\textbf{\textcolor{Blue}{fine-tuned here}}\\layers 5--6, head:\\50{,}049 weights};
+\node[built,text width=3.37cm,minimum height=1.5cm] (s6) at (9.65,1.5) {\textbf{6\enspace Evidence scorer}\\trained from scratch, 457\\weights; joins the network\\score, rules and evidence};
+\node[part,draw=Ink,fill=Ink,text=white,text width=1.72cm,minimum height=1.5cm] (s7) at (12.725,1.5) {\textbf{7\enspace Top 20}\\each with its\\supporting\\records};
+\coordinate (s5w) at (2.95,1.5); \coordinate (s5e) at (7.55,1.5); \coordinate (s5n) at (5.25,2.25);
+% flow
+\draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4);
+\draw[arr] (s4.south)--(12.446,2.52)--(5.25,2.52)--(s5n);
+\draw[arr] (9.65,2.52)--(s6.north);
+\node[small,fill=white,inner sep=1.5pt] at (11.05,2.52) {rules, evidence};
+\node[small,fill=white,inner sep=1.5pt] at (7.45,2.52) {5 inputs, 256 candidates};
+\draw[arr] (s5e)--(s6.west);
+\draw[arr] (s6)--(s7);
+\draw[plug] (kg.east)--(s1.west);
+\draw[plug] (mo.east)--(s5w);
+% checks
+\draw[Blue,dashed,rounded corners=2pt,line width=.6pt] (2.95,-.03) rectangle (13.7,.47);
+\node[part,anchor=west,inner sep=0pt] at (3.07,.22) {\textbf{Checks}\enspace scrambled evidence\enspace$\cdot$\enspace merged path kinds\enspace$\cdot$\enspace record deletion\enspace$\cdot$\enspace paired intervals};
+% measured gains
+\node[gain] at (10.42,4.3) {+0.46};
+\node[gain] at (13.17,4.3) {+1.03};
+\node[gain] at (6.9,.75) {+6.03};
 % legend
-\node[frozen,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (.3,-.15) {};
-\node[small,anchor=west] at (.62,-.15) {pretrained, frozen};
-\node[tuned,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (3.5,-.15) {};
-\node[small,anchor=west] at (3.82,-.15) {pretrained, then fine-tuned};
-\node[scratch,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (7.75,-.15) {};
-\node[small,anchor=west] at (8.07,-.15) {trained from scratch};
-\node[plain,minimum width=.5cm,minimum height=.3cm,inner sep=0pt] at (11.15,-.15) {};
-\node[small,anchor=west] at (11.47,-.15) {no trained weights};
+\fill[PaleGrey] (.02,-.62) rectangle (.27,-.38);
+\fill[pattern=north east lines,pattern color=Line] (.02,-.62) rectangle (.27,-.38);
+\fill[PaleBlue] (.27,-.62) rectangle (.52,-.38);
+\draw[Blue,line width=.5pt] (.02,-.62) rectangle (.52,-.38);
+\node[small,anchor=west] at (.6,-.5) {reused weights, part frozen and part fine-tuned here};
+\node[gain] at (7.75,-.5) {+x.xx};
+\node[small,anchor=west] at (8.2,-.5) {Recall@20 gained by adding the part (points)};
 \end{tikzpicture}

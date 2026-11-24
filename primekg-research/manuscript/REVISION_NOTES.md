@@ -19,8 +19,8 @@ five appendices follow. No number in the paper changed except where the review f
 | "One additional recovered member per 100 hidden members" misdescribes a pathway-macro measure | Definition of the measure | Correct; reworded |
 | Deletion test ran on the earlier system with about 115 candidates | `pilots/P28/RESULTS_NOTE.md` | Correct; now stated in Section 3.8 |
 | Graph-JEPA and DIAMOnD citations | Graph-JEPA checked against its published record (TMLR, 2025); DIAMOnD cited from the 2015 PLoS Computational Biology article | Both added to `refs.bib` |
-| "Direct individual ranking" on 136 pathways (44.88%, 45.48%, 46.16%; fixed minus established -1.28) | No run with these results is stored in the repository | **Not verifiable.** Not used |
-| P36 propagation audit, +3.65 points under perfect correction | No P36 record is stored in the repository | **Not verifiable.** Not used |
+| "Direct individual ranking" on 136 pathways (44.88%, 45.48%, 46.16%; fixed minus established -1.28) | An index to the run was received on 24 November; its result files were not. The 46.16 and 45.48 levels equal two arms already recomputed for P40 | **Fixed-target arm not verifiable.** Not used |
+| P36 propagation audit, +3.65 points under perfect correction | The same index describes P36 as an opportunity calculation with no fitted model; the notebook was not received | **Not verifiable.** Not used |
 | Course facts (15% deliverable due 4 December, learning objectives, no page cap) | Syllabus not available here | Not checked; taken as reported |
 
 ## Recommendations
@@ -65,3 +65,19 @@ five appendices follow. No number in the paper changed except where the review f
 2. Name the mentor and any funding in the acknowledgments; decide whether the mentor is an author.
 3. Add AI model names and versions to the AI-use statement.
 4. Supply the 136-pathway direct-ranking run and the P36 audit if they should be reported.
+
+## Second round, 24 November 2026: Figures 1 and 2
+
+Requested by the first author after reading the nine-page version.
+
+- **Figure 1** is now three panels. (a) PrimeKG's ten kinds of node with the three kinds of node and link used here in
+  colour, drawn from PrimeKG's published list of 30 relation types: all 16 pairs of different kinds are drawn, and
+  links within one kind are drawn only for proteins. (b) One query. (c) The answer and its score.
+  Colours keep one meaning in every panel: blue protein, teal molecular function, purple pathway, amber hidden members,
+  grey not used. The schema is redrawn, not copied from a published figure.
+- **Figure 2** is reorganised by origin, following the architecture schematic in the mentor's design document
+  (`primekg-pathway-completion/docs/Design.pdf`, page 2): a grey rail for what is reused unchanged and a blue panel for what
+  was built here, with the graph network drawn as a split box. It is updated to the retained system (256 candidates, path
+  evidence, evidence scorer, cited records) and carries the three measured gains from Table 1.
+- First author's e-mail address changed to `ucdenver.edu`.
+- Three sentences shortened to keep the main text at nine pages.

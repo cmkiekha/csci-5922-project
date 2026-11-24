@@ -6,7 +6,7 @@ Upload this folder to Overleaf as a zip (New project, Upload project). Compile `
 - `tables/` and `figures/contrasts.tex` are generated from the repository's result files by
   `primekg-research/manuscript/make_tables.py`. Change numbers there, not by hand:
   `python -I primekg-research/manuscript/make_tables.py primekg-pathway-completion primekg-research/primekg_project/pilots`
-- `figures/task.tex`, `architecture.tex` and `evidence.tex` are TikZ sources; `figure_style.tex` holds their shared colours and styles.
+- `figures/task.tex` (data and task, three panels), `architecture.tex` (the system by origin) and `evidence.tex` are TikZ sources; `figure_style.tex` holds their shared colours and styles.
 - `neurips_2026.sty` and `checklist.tex` are the official template files. The style is loaded with the
   `preprint` option, which shows the authors. The checklist is included but not appended; see the end of `main.tex`.
 

@@ -18,7 +18,7 @@
 \usepackage{graphicx,array,tabularx}
 \usepackage{float}
 \usepackage{tikz,pgfplots}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,backgrounds}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,backgrounds,patterns}
 \pgfplotsset{compat=1.18}
 \input{figure_style}
 \newcommand{\Rtwenty}{\mathrm{Recall}@20}
@@ -30,7 +30,7 @@
   Carol M.~Kiekhaefer \\
   Mathematical and Statistical Sciences \\
   University of Colorado Denver \\
-  \texttt{carol.kiekhaefer@cuanschutz.edu}
+  \texttt{carol.kiekhaefer@ucdenver.edu}
   \And
   David Velarde \\
   University of Colorado Boulder \\
@@ -59,8 +59,8 @@ A knowledge graph records such biology as typed links: two proteins interact, a 
 We pose the task as ranking under a fixed budget (Figure~\ref{fig:task}). A query supplies five proteins from one pathway; in the primary condition one of the five is replaced by a protein that is not a recorded member. The system returns twenty proteins, and we measure the share of the pathway's remaining recorded members among them, Recall@20. Three reference points help in reading this measure. Twenty proteins drawn at random from the 10{,}843 eligible ones recover 0.18\% of hidden members. Because 325 of the 746 pathways have more than twenty hidden members, no system can exceed 79.35\%. Two fixed graph rules with no neural component reach 38.63\%. The system retained in this paper reaches 46.14\%, which is 58\% of the attainable maximum.
 
 \begin{figure}[t]
-\centering\resizebox{0.9\linewidth}{!}{\input{figures/task}}
-\caption{The task. Five proteins are supplied; in the primary condition one is a substitute that is not a member of the pathway. The system may use recorded interactions, molecular functions and memberships of other pathways to rank every eligible protein, and returns twenty. The system is not told which input is the substitute. Links are schematic, not claims about specific biology.}
+\centering\resizebox{\linewidth}{!}{\input{figures/task}}
+\caption{The data and the task. (a) PrimeKG links ten kinds of node~\cite{primekg}; this paper uses the part in colour. Links within one kind are drawn only for proteins. (b) One query: five supplied proteins, one of them a substitute that the system is not told about, and recorded links that lead toward the hidden members. (c) The answer: twenty of the 10{,}843 eligible proteins, scored by the share of hidden members among them. Links in (b) are schematic, not claims about specific biology.}
 \label{fig:task}
 \end{figure}
 
@@ -74,7 +74,7 @@ The ingredients are established. Degree-weighted path features~\cite{hetionet}, 
   \item Negative results reported under the same controls, including learned candidate selection, learned input reliability and joint training (Appendix~\ref{app:results}).
 \end{itemize}
 
-MOTIF's architecture and published weights, the PrimeKG resource and the degree-weighted path statistic are reused. The task with a substituted input, the withholding protocol, the two-stage scorer and every control are this project's; Appendix~\ref{app:provenance} lists each component.
+Figure~\ref{fig:architecture} separates what is reused (PrimeKG, and MOTIF's architecture and weights) from what was built here; Appendix~\ref{app:provenance} lists each component.
 
 Three limits apply to everything that follows. A path in the graph is a recorded connection that can be inspected; it is not a verified biological mechanism. Evaluation is against recorded membership, so a highly ranked unrecorded protein counts as an error even if it takes part in the pathway. And every result is cross-fitted on training pathways: a reserved set of 125 pathways has not been opened.
 
@@ -114,11 +114,11 @@ v_q(p)=\sum_{a\in\mathcal B_q}\left(\frac{|C_q\cap M_a|}{|C_q\cup M_a|}\right)^2
 \end{equation}
 where $\mathcal B_q$ contains only permitted training pathways. The second rule is a \emph{graph walk}: a restarting walk begins at each supplied protein over interactions, functions, and visible memberships. For each starting protein, 20 updates use restart probability 0.5. Visit scores are divided by node link count, and a geometric mean combines the five starting-protein scores, with $10^{-12}$ added before logarithms. Neither rule learns parameters. They are meaningful baselines because they use pathway overlap and network proximity, two plausible sources of biological support.
 
-The original list is the union of each rule's top 64 proteins, typically about 115 unique candidates. The retained procedure selects 256 eligible proteins. It orders proteins by the better of their two rule-rank positions, resolves ties by voting rank and then the fixed implementation order, and retains the first 256. Final score ties use a fixed seeded tie key. The prediction budget is always 20; increasing the candidate budget does not increase the number of reported answers.
+The original list is the union of each rule's top 64 proteins, typically about 115 unique candidates. The retained procedure selects 256 eligible proteins. It orders proteins by the better of their two rule ranks and keeps the first 256. Final score ties use a fixed seeded tie key. The prediction budget is always 20; increasing the candidate budget does not increase the number of reported answers.
 
 \begin{figure}[t]
 \centering\resizebox{\textwidth}{!}{\input{figures/architecture}}
-\caption{The retained system. Two fixed rules select 256 candidates. A pretrained MOTIF network scores them on a local query graph: its first four layers stay frozen, and its last two layers and scoring head are fine-tuned with a pairwise ranking loss. The network is then frozen, and a scorer of 457 weights trained from scratch combines the network score, the rule scores and the path evidence. At inference the three stages run in order and the twenty highest-scoring candidates are returned. Held-out memberships are removed before every stage.}
+\caption{The retained system by origin. Grey parts are reused unchanged; blue parts were built in this project. Steps 1 to 4 have no trained weights. In step 5 the network's first four layers keep MOTIF's weights, and its last two layers and scoring head are fine-tuned with a pairwise ranking loss. The network is then frozen and the scorer in step 6 is trained from scratch. Rounded labels give the paired gain in Recall@20 (points, one input wrong) from adding that part. The layout follows the schematic in the project's design document.}
 \label{fig:architecture}
 \end{figure}
 

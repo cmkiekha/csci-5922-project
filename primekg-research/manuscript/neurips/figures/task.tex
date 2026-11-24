@@ -1,48 +1,96 @@
-% The pathway-completion task. Drawn for the NeurIPS version; uses the styles in figure_style.tex.
+% Figure 1. (a) PrimeKG's kinds of node with the part used here in colour, (b) one query, (c) the answer.
+% Colours mean the same thing in every panel: blue = protein, teal = molecular function,
+% purple = pathway, amber = hidden members to recover, grey = not used.
 \begin{tikzpicture}[x=1cm,y=1cm]
-\tikzset{sup/.style={circle,draw=Teal,line width=.9pt,fill=Teal,text=white,minimum size=7mm,inner sep=0pt,font=\sffamily\small},
- wrong/.style={circle,draw=Amber,dashed,line width=1pt,fill=PaleAmber,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
- cand/.style={circle,draw=Amber,line width=.9pt,fill=PaleAmber,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
- other/.style={circle,draw=Slate,line width=.9pt,fill=white,minimum size=7mm,inner sep=0pt,font=\sffamily\small,text=Ink},
- pathway/.style={rectangle,rounded corners=2pt,draw=Purple,line width=.9pt,fill=PalePurple,minimum size=7mm,inner sep=2pt,font=\sffamily\small,text=Ink},
- note/.style={font=\sffamily\scriptsize,text=Slate,align=center},
- head/.style={font=\sffamily\footnotesize\bfseries,text=Ink,align=center}}
-% supplied proteins
-\node[head] at (0,4.75) {Five supplied proteins};
-\node[sup] (a) at (0,4) {A};
-\node[sup] (b) at (0,3) {B};
-\node[sup] (c) at (0,2) {C};
-\node[sup] (d) at (0,1) {D};
-\node[wrong] (s) at (0,0) {S};
-\node[note,align=right,anchor=east] at (-.55,2.5) {four recorded\\members};
-\node[note,align=right,anchor=east] at (-.55,0) {one substitute,\\not a member};
-% recorded links
-\node[head] at (3.3,4.75) {Recorded links};
-\node[prot] (x) at (3.3,3.7) {X};
-\node[func] (f) at (3.3,2.35) {F};
-\node[pathway] (q) at (3.3,1.0) {Q};
-\node[note] at (3.3,3.12) {interacting protein};
-\node[note] at (3.3,1.7) {molecular function};
-\node[note] at (3.3,.42) {another pathway};
-% proteins to rank
-\node[head] at (6.6,4.75) {Proteins to rank};
-\node[cand] (m1) at (6.6,3.7) {?};
-\node[cand] (m2) at (6.6,2.35) {?};
-\node[cand] (m3) at (6.6,1.0) {?};
-\node[other] (n) at (6.6,0) {N};
-\draw[Amber,line width=.8pt] (7.2,4.05)--(7.35,4.05)--(7.35,.65)--(7.2,.65);
-\node[note,align=left,anchor=west] at (7.45,2.35) {hidden members\\of the pathway};
-\node[note,align=left,anchor=west] at (7.2,0) {other protein};
-% links
-\draw[edge] (a)--(x); \draw[edge] (x)--(m1);
-\draw[edge,draw=Teal] (b)--(f); \draw[edge,draw=Teal] (c)--(f); \draw[edge,draw=Teal] (f)--(m1); \draw[edge,draw=Teal] (f)--(m2);
-\draw[edge,draw=Purple] (d)--(q); \draw[edge,draw=Purple] (q)--(m3);
-\draw[edge,draw=Slate] (s)--(n);
-% output
-\node[box,fill=Ink,draw=Ink,text=white,text width=3.0cm,align=center,font=\sffamily\footnotesize] (out) at (11.6,2.35)
-  {\textbf{Return 20 proteins}\\of 10{,}843 eligible\\[3pt]Recall@20: share of hidden members among the 20};
-\draw[arr] (9.5,2.35)--(out.west);
-% withheld records
-\draw[hidden] (-2.6,-.75)--(13.3,-.75);
-\node[note] at (5.35,-1.1) {The pathway's own membership links are removed before retrieval, graph construction and training.};
+\tikzset{
+ kind/.style={circle,draw=Grey,line width=.5pt,fill=PaleGrey,minimum size=2.7mm,inner sep=0pt},
+ kindlabel/.style={font=\sffamily\scriptsize,text=Slate,align=center,inner sep=1.5pt},
+ unused/.style={draw=Line,line width=.55pt},
+ sup/.style={circle,draw=Blue,line width=.9pt,fill=Blue,text=white,minimum size=6mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
+ sub/.style={circle,draw=Slate,dashed,line width=.9pt,fill=white,minimum size=6mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries,text=Slate},
+ pro/.style={circle,draw=Blue,line width=.9pt,fill=white,minimum size=6mm,inner sep=0pt,font=\sffamily\footnotesize,text=Ink},
+ hid/.style={circle,draw=Amber,line width=.9pt,fill=Amber,text=white,minimum size=6mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
+ fun/.style={diamond,draw=Teal,line width=.9pt,fill=Teal,text=white,minimum size=7.4mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
+ pth/.style={rectangle,rounded corners=1.5pt,draw=Purple,line width=.9pt,fill=Purple,text=white,minimum size=5.6mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
+ lk/.style={line width=1.1pt},
+ note/.style={font=\sffamily\scriptsize,text=Slate,align=center,inner sep=1pt},
+ head/.style={font=\sffamily\footnotesize\bfseries,text=Ink,anchor=west,inner sep=0pt},
+ tag/.style={font=\sffamily\footnotesize\bfseries,text=Blue,anchor=west,inner sep=0pt}}
+
+% ---------- (a) PrimeKG ----------
+\node[tag] at (-.55,4.12) {a};
+\node[head] at (-.2,4.12) {PrimeKG: ten kinds of node};
+\coordinate (hub) at (2.2,1.82);
+\foreach \name/\ang in {pw/-24,mf/24,bp/62,cc/100,ex/138,di/178,dr/218,ph/258,an/300}
+  \coordinate (\name) at ($(hub)+(\ang:1.42 and 1.32)$);
+% links that this paper does not use (between different kinds)
+\foreach \u/\v in {hub/bp,hub/cc,hub/ex,hub/di,hub/dr,hub/ph,hub/an,dr/di,dr/ph,di/ph,di/ex,ex/cc,ex/bp,ex/mf}
+  \draw[unused] (\u)--(\v);
+% the three kinds of link used here
+\draw[lk,Teal] (hub)--(mf);
+\draw[lk,Purple] (hub)--(pw);
+\draw[lk,Blue] ($(hub)+(13:.5)$) .. controls +(18:.72) and +(-18:.72) .. ($(hub)+(-13:.5)$);
+\foreach \name in {bp,cc,ex,di,dr,ph,an} \node[kind] at (\name) {};
+\node[circle,draw=Blue,fill=Blue,text=white,minimum size=10.4mm,inner sep=0pt,font=\sffamily\scriptsize\bfseries] at (hub) {Protein};
+\node[fun,minimum size=4.6mm] at (mf) {};
+\node[pth,minimum size=3.6mm] at (pw) {};
+\node[kindlabel,anchor=west,text=Teal,font=\sffamily\scriptsize\bfseries] at ($(mf)+(.22,0)$) {Molecular\\function};
+\node[kindlabel,anchor=west,text=Purple,font=\sffamily\scriptsize\bfseries] at ($(pw)+(.2,0)$) {Pathway};
+\node[kindlabel,anchor=south west] at ($(bp)+(.02,.1)$) {Biological\\process};
+\node[kindlabel,anchor=south] at ($(cc)+(-.25,.13)$) {Cellular\\component};
+\node[kindlabel,anchor=east] at ($(ex)+(-.16,.05)$) {Exposure};
+\node[kindlabel,anchor=east] at ($(di)+(-.16,0)$) {Disease};
+\node[kindlabel,anchor=east] at ($(dr)+(-.16,0)$) {Drug};
+\node[kindlabel,anchor=north] at ($(ph)+(-.1,-.14)$) {Phenotype};
+\node[kindlabel,anchor=north west] at ($(an)+(.05,-.1)$) {Anatomy};
+\node[note,anchor=west,align=left] at (-.55,-.3) {In colour: the three kinds of node and link used here.};
+
+% ---------- (b) one query ----------
+\node[tag] at (5.55,4.12) {b};
+\node[head] at (5.9,4.12) {One query};
+\node[note] at (6.15,3.68) {supplied};
+\node[note] at (8.05,3.68) {recorded links};
+\node[note] at (9.95,3.68) {to rank};
+\node[sup] (a) at (6.15,3.2) {A};
+\node[sup] (b) at (6.15,2.5) {B};
+\node[sup] (c) at (6.15,1.8) {C};
+\node[sup] (d) at (6.15,1.1) {D};
+% the substitute sits apart from the four members
+\node[sub] (s) at (6.15,.2) {S};
+\node[pro] (x) at (8.05,3.0) {};
+\node[fun,minimum size=6mm] (f) at (8.05,1.97) {};
+\node[pth,minimum size=5mm] (q) at (8.05,1.0) {};
+\node[note,text=Blue] at (8.05,2.55) {interaction};
+\node[note,text=Teal] at (8.05,1.36) {shared function};
+\node[note,text=Purple] at (8.05,.53) {another pathway};
+\node[hid] (m1) at (9.95,3.0) {?};
+\node[hid] (m2) at (9.95,1.97) {?};
+\node[hid] (m3) at (9.95,1.0) {?};
+\node[pro] (n) at (9.95,.2) {};
+\draw[lk,Blue] (a)--(x); \draw[lk,Blue] (x)--(m1);
+\draw[lk,Teal] (b)--(f); \draw[lk,Teal] (c)--(f); \draw[lk,Teal] (f)--(m1); \draw[lk,Teal] (f)--(m2);
+\draw[lk,Purple] (d)--(q); \draw[lk,Purple] (q)--(m3);
+\draw[lk,Blue,line width=.8pt] (s)--(n);
+\draw[Blue,line width=.7pt] (5.68,3.5)--(5.58,3.5)--(5.58,.8)--(5.68,.8);
+\node[note,rotate=90] at (5.38,2.15) {4 recorded members};
+\node[note,anchor=west,align=left] at (5.55,-.3) {S is a substitute: not a member, and not flagged.};
+\draw[Amber,line width=.7pt] (10.42,3.3)--(10.52,3.3)--(10.52,.73)--(10.42,.73);
+\node[note,rotate=90,text=Amber!70!black] at (10.74,2.0) {hidden members};
+
+% ---------- (c) the answer ----------
+\node[tag] at (11.35,4.12) {c};
+\node[head] at (11.7,4.12) {The answer};
+\draw[arr] (10.98,2.6)--(11.42,2.6);
+\foreach \i in {0,...,19} {
+  \pgfmathsetmacro{\cx}{11.9+0.42*mod(\i,5)}
+  \pgfmathsetmacro{\cy}{3.2-0.42*floor(\i/5)}
+  \node[circle,draw=Blue,line width=.6pt,fill=white,minimum size=3mm,inner sep=0pt] (g\i) at (\cx,\cy) {};
+}
+\foreach \i in {1,6} \node[circle,draw=Amber,line width=.6pt,fill=Amber,minimum size=3mm,inner sep=0pt] at (g\i) {};
+\node[note,align=center] at (12.74,1.45) {20 proteins returned,\\of 10{,}843 eligible};
+\node[note,align=center,text=Ink] at (12.74,.52) {\textbf{Recall@20} = share of\\the hidden members\\found among the 20};
+
+% ---------- what is withheld ----------
+\draw[Line,line width=.5pt] (-.55,-.54)--(13.9,-.54);
+\node[note,anchor=west,align=left,text=Ink] at (-.55,-.78) {Withheld: the membership records of the query's own pathway are removed before any step sees the graph.};
 \end{tikzpicture}
