@@ -1,0 +1,10 @@
+{
+ "folds": 5,
+ "rows_recomputed": 17904,
+ "rows_recorded": 17904,
+ "matched": 17904,
+ "equal_hits": 17904,
+ "rows_per_arm_and_input": [
+  8952
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "gate1_rows_equal_to_record": [
+  144,
+  144
+ ],
+ "gate2_largest_change_under_reordering": 8.940696716308594e-08,
+ "gate2_spread_of_probe_correction": 0.008590121753513813,
+ "gate3_layer_weight_change_after_three_updates": 40.24304962158203,
+ "gate5_near_queries": 2984,
+ "gate5_fallbacks": 65,
+ "gate5_same_as_standard_substitute": 85,
+ "gate4_masking": "asserted on every prepared query",
+ "weights": {
+  "separate": 23745,
+  "merged": 23745,
+  "nongraph": 24033
+ },
+ "local_graph": {
+  "nodes": 968,
+  "edges": 5853
+ },
+ "passed": true
+}

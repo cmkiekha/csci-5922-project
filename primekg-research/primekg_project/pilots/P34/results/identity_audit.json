@@ -1,0 +1,10 @@
+{
+ "reference": "base",
+ "compared": "separate",
+ "input": "hard",
+ "reference_hits": 82025,
+ "kept": 78121,
+ "lost": 3904,
+ "gained": 4670,
+ "net": 766
+}

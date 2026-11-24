@@ -1,0 +1,53 @@
+{
+ "inner_training_queries": 1616,
+ "inner_validation_queries": 840,
+ "reference_validation": 48.967,
+ "passes": {
+  "merged": 5,
+  "nongraph": 5,
+  "separate": 15
+ },
+ "validation": {
+  "merged": {
+   "5": 49.1615,
+   "10": 49.1414,
+   "15": 48.9795
+  },
+  "nongraph": {
+   "5": 48.6036,
+   "10": 48.382,
+   "15": 48.3453
+  },
+  "separate": {
+   "5": 49.0557,
+   "10": 48.7879,
+   "15": 49.0645
+  }
+ },
+ "seconds": {
+  "merged": 217.7,
+  "nongraph": 100.9,
+  "separate": 605.7
+ },
+ "loss": {
+  "merged": {
+   "loss1": 0.19393,
+   "loss5": 0.18959,
+   "loss10": 0.18698,
+   "loss15": 0.18673
+  },
+  "nongraph": {
+   "loss1": 0.19295,
+   "loss5": 0.18512,
+   "loss10": 0.17844,
+   "loss15": 0.17419
+  },
+  "separate": {
+   "loss1": 0.19397,
+   "loss5": 0.19019,
+   "loss10": 0.18345,
+   "loss15": 0.18136
+  }
+ },
+ "total_seconds": 804
+}

@@ -1,0 +1,39 @@
+{
+ "architectural_claim": {
+  "contrast": "separate minus merged, hard input",
+  "estimate": 0.235,
+  "low": 0.1,
+  "high": 0.378,
+  "supported": true
+ },
+ "system_hard": {
+  "contrast": "separate minus base, hard input",
+  "estimate": 0.345,
+  "low": 0.183,
+  "high": 0.514,
+  "passed": true
+ },
+ "system_clean": {
+  "contrast": "separate minus base, clean input",
+  "estimate": 0.054,
+  "low": -0.149,
+  "high": 0.274,
+  "passed": true
+ },
+ "complete": true,
+ "folds": 5,
+ "base_reproduces_record": true,
+ "folds_taken_from_p34b_checkpoints": [
+  3,
+  4
+ ],
+ "near_fallbacks": [
+  65,
+  2984
+ ],
+ "passes": {
+  "merged": 5,
+  "nongraph": 5,
+  "separate": 15
+ }
+}

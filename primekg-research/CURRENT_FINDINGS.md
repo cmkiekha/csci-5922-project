@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P33 (learned input reliability) and its review.** This page states only what stands now. It
+**Last updated 23 November 2026, after P34 and P34b (keeping the five inputs' signals separate).** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -95,6 +95,20 @@ overlap and cannot be added. About 2.50 points then remain between hard input (4
 (49.75%). A trained estimator separates substitutes from genuine inputs with an area under the
 curve of 0.93, but the substitutes it catches do little damage and the ones it misses do the most
 (`primekg_project/pilots/P33/RESULTS_NOTE.md`; the last statement is from an undeclared breakdown).
+
+## Keeping the five inputs' signals separate (P34, P34b)
+
+A small graph network trained from scratch adds a correction to the current system's score on the fixed
+256-candidate list. With each supplied protein sending its own signal it scores +0.13 points [+0.05, +0.21]
+above the identical network with the signals merged, on hard input, at equal training and with no training
+length selected (P34b). All nine pairs of training lengths and all three seeds are positive, and the gap
+grows with training (+0.07, +0.14, +0.20 after 5, 10 and 15 passes). On clean input no difference is shown,
+and no advantage over a same-sized model with no graph is shown. P34's first figure (+0.23) compared networks
+trained for different lengths and is superseded. No system change follows: the current system is still
+P31-B at 46.14% and 49.75%.
+
+A substitute that interacts with the member it replaces costs the current system 0.42 points less
+[+0.17, +0.69] than a random substitute, although it is detected far less well (P34).
 
 ## Not yet established
 

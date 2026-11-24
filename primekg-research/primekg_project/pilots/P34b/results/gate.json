@@ -1,0 +1,18 @@
+{
+ "separate": {
+  "identical_at_5_passes": true,
+  "largest_difference": 0.0,
+  "correction_changes_after_5": true
+ },
+ "merged": {
+  "identical_at_5_passes": true,
+  "largest_difference": 0.0,
+  "correction_changes_after_5": true
+ },
+ "nongraph": {
+  "identical_at_5_passes": true,
+  "largest_difference": 0.0,
+  "correction_changes_after_5": true
+ },
+ "passed": true
+}
