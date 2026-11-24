@@ -1,0 +1,49 @@
+{
+  "source": "run_p29.py timing, unmodified, on export_primekg.py --outer 0 (20 queries per split)",
+  "real_queries": 20,
+  "mean_seconds": 0.32133621410000046,
+  "max_nodes": 24074,
+  "max_directed_edges": 64892,
+  "weights_updated": false,
+  "accuracy_measured": false,
+  "protocol_hash": "7fcbfee1628d7ed638a14bf1b246be4575542be0c1285a331c59cfa4142584b8",
+  "note": "Timings include loading, validation, graph construction, forward and backward. No optimizer step. CPU timing is a feasibility estimate, not a full runtime promise.",
+  "export": {
+    "baseline_hit_checks_passed": 120,
+    "cache_bytes": 8030196,
+    "coverage": {
+      "all_paths": 3932471,
+      "kept_paths": 355040,
+      "total_weight": 296.1326926878455,
+      "kept_weight": 266.8308674315815
+    },
+    "policy": "strict-v1"
+  },
+  "breakdown_seconds_per_training_query": {
+    "load_and_check": 0.071,
+    "build_shared": 0.204,
+    "build_unrolled": 0.248,
+    "forward_backward_shared": 0.087,
+    "forward_backward_unrolled": 0.136,
+    "forward_only_shared": 0.032
+  },
+  "graph_size_mean": {
+    "shared": {
+      "nodes": 16577,
+      "directed_edges": 43813
+    },
+    "unrolled": {
+      "nodes": 29293,
+      "directed_edges": 70723
+    },
+    "candidates": 117
+  },
+  "paths_per_candidate": {
+    "listed_median": 424,
+    "listed_mean": 734,
+    "kept_median": 56,
+    "kept_max": 114,
+    "share_of_weight_kept": 0.911
+  },
+  "environment": "2 CPU cores, PyTorch 2.8.0, one thread per process"
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "saved_score_rows_rechecked": 20,
+  "scope": "Temporary artificial schema/training/serialization/metric smoke test; not PrimeKG performance.",
+  "real_primekg_adapter_tested": false
+}

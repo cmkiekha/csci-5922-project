@@ -495,6 +495,17 @@
     "source": "primekg_project/pilots/P28/RESULTS_NOTE.md; P28/AMENDMENT_1.md; P28/results/*; P28/figures/*; CURRENT_FINDINGS.md"
   },
   {
+    "experiment": "P29 stage 1",
+    "track": "Pathway",
+    "status": "Stage 1 completed at a reduced training budget; stage 2 not run; training pathways only",
+    "objective": "Test whether a small graph network that represents every evidence record as a node, so that paths sharing a record are visible, improves pathway completion when added to frozen P27a.",
+    "implementation": "Plan, model and graph code written with OpenAI Codex assistance (external review, pull request 9). Real-data timing gate run here; the declared 60 fits need 47 to 150 core-hours on this machine, so amendment 1 (Claude, before any accuracy) staged the run: graphs built once with the pilot's unchanged graph code, training clue draws 20 and 21, 8 passes, 4 queries per optimiser step. Stage 1 arms: frozen P27a, a capacity-matched summary model (4,591 weights), the shared-record network (4,657 weights). Five folds, three seeds, evaluation on all four draws, hard and clean.",
+    "result": "Hard Recall@20: frozen P27a 45.68%, + summary model 45.84%, + shared-record network 45.83%. Shared minus P27a +0.14 (−0.03,+0.31), by seed +0.07, +0.16, +0.19. Summary minus P27a +0.15 (+0.00,+0.32). Shared minus summary −0.01 (−0.15,+0.13). Clean: shared minus P27a +0.02 (−0.14,+0.17). Training loss still falling at the last pass in both arms. Recheck: 53,712 hit counts recomputed with no mismatch.",
+    "interpretation": "The declared screen is not passed at this budget, and the network does not beat a same-sized model without a graph. This is not evidence that the architecture cannot help: training was a quarter of the declared amount. With P27b it is the third attempt to get more from the same path evidence that stays within about 0.15 points of the P27a scorer. Rescoring works under a 57.5% ceiling set by candidate lists that contain 63% of hidden members.",
+    "next_step": "Investigators decide whether the declared budget is worth about two days of an 8-core machine. Stage 2 (structure controls) is needed only to explain a gain. Frozen P27a remains the best system. Settle interval calibration before any reserved-pathway confirmation. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P29/STAGE1_RESULTS.md; P29/AMENDMENT_1.md; P29/EXPERIMENT_PLAN.md; P29/P28_TO_P29_EXPLAINED.md; P29/results/stage1/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

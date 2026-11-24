@@ -1,0 +1,5 @@
+numpy>=1.24
+pandas>=2.0
+torch>=2.2,<3
+# The real-data exporter also needs the existing MOTIF project environment,
+# strict P26/P27a caches, SciPy, and the frozen P28 scorer checkpoint.

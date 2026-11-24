@@ -1,4 +1,18 @@
 # Experiment index and current conclusions
+## Latest architectural phase: P26–P29
+
+The earlier rows below remain the historical record. The current summary is [CURRENT_FINDINGS.md](../primekg-research/CURRENT_FINDINGS.md).
+
+| Experiment | Objective | Current result or status |
+|---|---|---|
+| P26 strict amendment | Establish the graph-network contribution after deleting held-out membership evidence throughout the pipeline | MOTIF + rules exceeds learned rules by +6.03 points [5.23, 6.81]. Development evidence. |
+| P27a | Preserve typed path evidence and its supplied-protein source | +1.03 points [0.72, 1.41] over MOTIF + rules. Current strongest predictor. |
+| P27b | Move aggregated evidence into the trainable graph layers | Inside minus late: -0.08 points [-0.20, 0.05]; this integration did not help. |
+| P28 | Delete named versus matched records | +1.07 original score-spread units [1.02, 1.13] in additional lead loss. Conditional dependence, not recall improvement. 2,211 selected prediction instances, not distinct proteins. |
+| P29 | Learn from explicit shared records and intermediates rather than only summaries or separate path copies | [Protocol and code](../primekg-research/primekg_project/pilots/P29/README.md) created. Artificial software checks passed. Real PrimeKG timing and fits remain to be run; no architecture performance claim. |
+
+The immediate next experiment is P29. The previous planned teacher-objective work is historical; JEPA can be revisited as a separate comparison on a fixed encoder. Keep the 125 reserved pathways closed until the architecture choice and confirmation protocol are fixed.
+
 
 This page is a short guide to the completed work. The full history is in the [central CSV register](../primekg-research/docs/Experiment_Register.csv), [JSON register](../primekg-research/docs/Experiment_Register.json) and [HTML register](../primekg-research/docs/PrimeKG_Experiment_Register.html). Older experiment numbers were reused in some packages; retain the register's namespaces when referring to that history.
 
@@ -52,3 +66,4 @@ Earlier cold-drug experiments addressed a different endpoint—ranking drugs wit
 ## Planned work
 
 The teacher-information diagnostic and subsequent objective revision are **planned**, not completed. Define their comparisons using the [experiment-plan template](../primekg-research/templates/EXPERIMENT_PLAN.md), tune only within training-group subdivisions, and retain the 125 reserved pathways for the fixed final protocol.
+

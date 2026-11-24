@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 21 November 2026, after P28.** This page states only what stands now. It
+**Last updated 22 November 2026, after P29 stage 1.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -43,7 +43,7 @@ MOTIF with rules 44.65%, with path evidence 45.68%. The best any reordering of t
 reach is 57.50%.
 
 The P28 rows are in different units from the rows above them (falls in a candidate's lead, not Recall@20) and
-apply to one population: the 2,211 proteins that path evidence promoted into the top 20, on one clue draw.
+apply to one population: 2,211 selected pathway-and-seed predictions on one clue draw: 1,547 distinct pathway–protein pairs and 1,115 distinct proteins across 745 pathways. The primary matched comparison includes 2,182 predictions in 743 pathways.
 The explanation procedure carried forward is the simple one: list a prediction's on-path records with the
 greatest path weight, described as records the prediction depends on.
 
@@ -57,6 +57,8 @@ still use the permitted pathway records.
 | Idea | Result | Experiment |
 | --- | --- | --- |
 | Evidence added to candidates' nodes before the last two graph layers, instead of at the end | −0.08 [−0.20, +0.05] | P27b |
+| A graph network over each candidate's evidence with every record as a node, added to the best system (reduced training budget) | +0.14 [−0.03, +0.31] | P29 stage 1 |
+| A same-sized summary model given concentration statistics of the same evidence (reduced training budget) | +0.15 [0.00, 0.32] hard; −0.12 [−0.29, +0.05] clean | P29 stage 1 |
 | Jointly training network and evidence scorer, against the frozen system | −0.28 [−0.49, −0.09] | P27b |
 | A learned gate on the network's messages | −0.07 [−0.20, +0.05] | P20 |
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
@@ -67,7 +69,7 @@ still use the permitted pathway records.
 - Nothing has been confirmed on untouched data. The reserved pathways are closed and the development pathways
   have been used by several experiments.
 - These are recorded memberships in a database. A path is traceable evidence, not a biological mechanism.
-- Whether the named records are sufficient for a prediction. P28 shows they are necessary; its sufficiency
+- Whether the named records are sufficient for a prediction. P28 shows conditional dependence under the specified deletions; its sufficiency
   check was not interpretable, because a single kept record usually carries no complete path.
 - Whether confidently ranked proteins, which P28 did not examine, depend on single records as promoted ones do.
 - Whether another way of integrating evidence into the network would do better. P27b tested one form, in
@@ -84,7 +86,13 @@ still use the permitted pathway records.
 
 ## Next
 
-1. Settle the interval's calibration, then freeze the protocol for the single reserved-pathway confirmation.
-   Prediction (P27a's gain) and explanation (P28's weight-only procedure) are separate claims and get
-   separate declared tests.
-2. Optional and not yet justified: a sufficiency test that keeps whole paths instead of single records.
+1. **Decide what P29 stage 1 means for the architecture work.** At a quarter of the declared training the
+   shared-record network showed no demonstrated gain and did not beat a same-sized summary model
+   (`primekg_project/pilots/P29/STAGE1_RESULTS.md`). The declared budget needs about two days of an 8-core
+   machine. Three attempts to get more from the same path evidence (P27b, the summary model, the
+   shared-record network) have stayed within about 0.15 points of the P27a scorer.
+2. Settle the interval's calibration, fix how many further development experiments precede confirmation,
+   then freeze the protocol for the single reserved-pathway confirmation. Prediction and explanation remain
+   separate declared claims. P28's targeted-deletion sensitivity is not a database-error rate.
+3. Not yet justified: a sufficiency test that keeps whole paths; a learned candidate retriever (only 63% of
+   hidden members reach the candidate list).
