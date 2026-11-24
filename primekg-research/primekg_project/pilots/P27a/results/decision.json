@@ -1,0 +1,43 @@
+{
+  "policy": "strict-v1",
+  "primary": {
+    "contrast": "evidence_by_clue minus baseline, hard input",
+    "difference": 0.010315689073514303,
+    "low": 0.0071679511548799115,
+    "high": 0.014064794523393683,
+    "by_seed": {
+      "11": 0.010390529814201743,
+      "17": 0.010262436439979483,
+      "31": 0.010294100966361686
+    },
+    "screen": "95% interval above zero",
+    "passed": true
+  },
+  "clean_input_safeguard": {
+    "contrast": "evidence_by_clue minus baseline, clean input",
+    "difference": 0.005266732831195385,
+    "low": 0.0022423178066726885,
+    "high": 0.008842884744591582,
+    "rule": "lower end above -0.5 points",
+    "passed": true
+  },
+  "mechanism": {
+    "source_kept_separate_minus_summed": {
+      "difference": 0.002638316076127492,
+      "low": 0.0011169808081939094,
+      "high": 0.004245716032472077
+    },
+    "own_evidence_minus_scrambled": {
+      "difference": 0.010437841704852102,
+      "low": 0.007416179978233096,
+      "high": 0.014057105842978887
+    },
+    "summed_minus_baseline": {
+      "difference": 0.007677372997386811,
+      "low": 0.0047769132319309794,
+      "high": 0.01096153212333979
+    }
+  },
+  "verdict": "advance: evidence kept separate by supplied protein goes to P27b and the evidence-deletion test",
+  "note": "Training pathways only, nested group folds, strict evidence policy, frozen graph networks. No development or reserved pathway was read."
+}

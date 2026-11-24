@@ -1,0 +1,56 @@
+{
+  "damping": 0.5,
+  "path_types": [
+    "P",
+    "PP",
+    "F",
+    "M",
+    "PF",
+    "FP",
+    "PM",
+    "MP"
+  ],
+  "path_counts": {
+    "queries": 30,
+    "pairs_checked": 1045,
+    "pairs_with_direct_interaction": 222,
+    "pairs_with_any_path_of_type": {
+      "P": 222,
+      "PP": 684,
+      "F": 876,
+      "M": 228,
+      "PF": 965,
+      "FP": 968,
+      "PM": 455,
+      "MP": 424
+    },
+    "max_abs_difference_from_enumeration": 5.551115123125783e-17,
+    "queries_where_pathway_evidence_differs_from_lenient": 30,
+    "queries_where_interaction_or_function_evidence_differs_from_lenient": 0
+  },
+  "timing": {
+    "queries": 30,
+    "mean_seconds_per_query": 0.013125324866662898,
+    "max_seconds_per_query": 0.023714192999932493
+  },
+  "scrambling": {
+    "queries": 30,
+    "candidates_that_keep_their_own_evidence": 0,
+    "queries_where_assignment_is_one_to_one": 30,
+    "queries_where_set_of_tables_is_unchanged": 30,
+    "largest_gap_in_connectivity_rank": 4,
+    "mean_gap_in_connectivity_rank": 1.496650160209729,
+    "repeatable": true
+  },
+  "module": {
+    "max_change_when_supplied_proteins_are_reordered": 2.9802322387695312e-08,
+    "max_change_when_candidates_swap_evidence": 0.2270037978887558,
+    "summed_arm_identical_across_the_five_slots": true,
+    "parameters": {
+      "baseline": 129,
+      "baseline_desc": 177,
+      "each_evidence_arm": 457
+    }
+  },
+  "passed": true
+}
