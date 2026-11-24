@@ -407,6 +407,17 @@
     "source": "primekg_project/pilots/P23/RESULTS_NOTE.md; P23/results/*"
   },
   {
+    "experiment": "P24",
+    "track": "Pathway",
+    "status": "Completed; training-pathway diagnostics, out of fold",
+    "objective": "Locate where recorded members are lost and separate the effect of the substituted input from that of the missing genuine input.",
+    "implementation": "Five folds by overlap group over the 746 training pathways; P18 recipe, three seeds, with and without input-count variation; three input conditions with the candidate list fixed and rebuilt; cross-fitted P23 encoders as retrievers. No development or reserved pathway scored.",
+    "result": "Out of fold: metric cap 79.4%, list ceiling 58.4%, achieved 44.8%. Of hidden-member occurrences 42.1% were off the list, 23.2% on it but ranked below 20, 34.7% recovered. Removing the substituted input: +1.88 points (+1.63,+2.15). Adding a fifth genuine input: +1.17 (+0.88,+1.52) with the list fixed, +2.40 (+1.99,+2.89) with it rebuilt. Rule-based plausibility separates the substituted input with AUC 0.91. A matched-size third list from the latent encoder lowered the list ceiling by 2.02 points (−2.48,−1.60).",
+    "interpretation": "Retrieval is the largest loss, but neither a longer list scored by global scorers nor the current encoder as a retriever recovers it. The substituted input does measurable harm and the fixed rules can usually identify it. Standard and input-count-varied models agree, so four-input queries need no retraining.",
+    "next_step": "By the declared rules, bad-input handling proceeds and controlled list expansion with refitting does not. Next is the learned score-fusion baseline, then the integration experiment.",
+    "source": "primekg_project/pilots/P24/RESULTS_NOTE.md; P24/results/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

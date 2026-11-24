@@ -1,0 +1,137 @@
+{
+  "d1_budget": {
+    "metric_cap": {
+      "difference": 0.7934869478260285,
+      "low": 0.7190362463030668,
+      "high": 0.864399778927364
+    },
+    "list_ceiling": {
+      "difference": 0.5838604432959424,
+      "low": 0.5352521814928264,
+      "high": 0.6333074765955287
+    },
+    "coverage": {
+      "difference": 0.6431290087595657,
+      "low": 0.6076300154707442,
+      "high": 0.6756050996240475
+    },
+    "achieved": {
+      "difference": 0.44792585819481956,
+      "low": 0.40943560868877626,
+      "high": 0.48910252129508325
+    },
+    "mean_list_size": 114.3642761394102,
+    "achieved_by_seed": {
+      "11": 0.4475106083965831,
+      "17": 0.44688890726475694,
+      "31": 0.4493780589231189
+    },
+    "achieved_by_fold": {
+      "0": 0.43252255866245326,
+      "1": 0.41169800172213683,
+      "2": 0.4385432373907155,
+      "3": 0.447016918934005,
+      "4": 0.48934575821162846
+    },
+    "fold_sizes": {
+      "0": 132,
+      "1": 150,
+      "2": 118,
+      "3": 136,
+      "4": 210
+    }
+  },
+  "d1_off_list_best_rule_rank": {
+    "65-128": 0.23413803775920766,
+    "129-256": 0.19421231816774992,
+    "257-1024": 0.2643144537294955,
+    "beyond 1024": 0.3073351903435469
+  },
+  "d1_ranked_below_20_motif_rank": {
+    "21-40": 0.57524557956778,
+    "41-64": 0.27156890261016,
+    "65 or lower": 0.15318551782206005
+  },
+  "d1_small_pathways": {
+    "off_list": 0.31537713421223257,
+    "ranked_below_20": 0.1649556948346661,
+    "recovered": 0.5196671709531013
+  },
+  "d2_plausibility": {
+    "queries": 1492,
+    "auc": {
+      "difference": 0.9101876675603218,
+      "low": 0.8962034652665589,
+      "high": 0.9226396956221159
+    },
+    "x_ranked_worst_of_five": {
+      "difference": 0.7573726541554959,
+      "low": 0.7251372982418076,
+      "high": 0.7878998609179416
+    },
+    "median_rank_of_x": 4277.0,
+    "median_rank_of_genuine_input": 57.5,
+    "genuine_inputs_in_top_64": 0.5187667560321716,
+    "x_in_top_64": 0.00871313672922252
+  },
+  "d2_decision": {
+    "H": {
+      "difference": 0.0187567633265316,
+      "low": 0.01627488631694356,
+      "high": 0.02147741890267717
+    },
+    "B": {
+      "difference": 0.011738744882846238,
+      "low": 0.008830666416556264,
+      "high": 0.015234398461799322
+    },
+    "plausibility_auc": 0.9101876675603218,
+    "H_at_least_one_point_with_interval_above_zero": true,
+    "auc_at_least_0_75": true,
+    "bad_input_handling_proceeds": true,
+    "share_of_gap_from_restoring_E": 0.3849335712738308,
+    "effort_moves_to_fewer_inputs_and_complementary_evidence": false
+  },
+  "d3a_decision": {
+    "matched_k": 44,
+    "current_mean_list_size": 114.3642761394102,
+    "matched_mean_list_size": 113.61729222520107,
+    "matched_third_list_ceiling_gain": {
+      "difference": -0.02016979692351656,
+      "low": -0.024831759607623904,
+      "high": -0.01604660198201535
+    },
+    "matched_third_list_coverage_gain": {
+      "difference": -0.027595493761328554,
+      "low": -0.03628337926428975,
+      "high": -0.01591472439203539
+    },
+    "pool_64_to_128_recall_gain_by_scorer": {
+      "latent encoder": {
+        "difference": -0.04098921717304487,
+        "low": -0.04669062375171994,
+        "high": -0.03508810397473158
+      },
+      "supervised encoder": {
+        "difference": -0.04341815482935133,
+        "low": -0.048813266275105086,
+        "high": -0.03876823503638361
+      },
+      "vote + walk + latent fusion": {
+        "difference": -0.004775662013804073,
+        "low": -0.006353010845091079,
+        "high": -0.0030920249578688334
+      },
+      "vote + walk fusion": {
+        "difference": -1.1021347364195498e-05,
+        "low": -3.191122250633769e-05,
+        "high": 0.0
+      }
+    },
+    "best_global_scorer_at_64": "vote + walk + latent fusion",
+    "criterion_a_ceiling_gain": false,
+    "criterion_b_pool_gain": false,
+    "controlled_expansion_proceeds": false
+  },
+  "note": "Training pathways only, scored out of fold. No development or reserved pathway was read."
+}

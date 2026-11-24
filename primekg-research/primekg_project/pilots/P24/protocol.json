@@ -1,0 +1,50 @@
+{
+  "experiment": "P24",
+  "title": "Three diagnostics on training pathways: error budget, input composition, retrieval screen",
+  "date": "2026-11-20",
+  "status_at_creation": "Approved by Carol Kiekhaefer on 2026-11-20 as Experiments 1, 2 and 3a of the next-stage proposal. Written before any P24 fit or outcome.",
+  "scope": "Training pathways only. No development or reserved pathway is scored. No new architecture. These are diagnostics that decide which later experiments run.",
+  "identity": {
+    "source_commit": "99b9489ef41e784f72a012e134e66f0556a02133",
+    "edges_npz_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+    "environment": "Same environment as P23, in which the saved P18 results replayed exactly (P23 results/stage0_replay.json)."
+  },
+  "queries": "Every training pathway (746) with training draws 20, 21, 22, 23: 2,984 queries. Hidden members are the recorded members minus the five drawn members; the five drawn members and the substituted protein are excluded from scoring in every condition.",
+  "folds": {
+    "rule": "Sort the 436 training overlap groups by sha256('P24-fold:<group id>') in ascending hex order; fold = position modulo 5. A pathway is always scored by models fitted without its fold.",
+    "seeds": [11, 17, 31]
+  },
+  "d1_error_budget": {
+    "models": "NextRanker('partial', seed) fitted on four folds with the P18 recipe (draws 20-23 one per epoch, 4 epochs, AdamW lr 1e-4, weight decay 1e-4, gradient clip 1), scored on the fifth with the cached P18 candidate lists.",
+    "outputs": "Metric cap, list ceiling and achieved Recall@20 out of fold; each hidden member classed as off the list, on the list but ranked below 20, or recovered; breakdown by pathway size and by evidence profile (vote support, interaction degree, function annotations, membership of other unmasked training pathways); seed and fold variation; top-20 lists saved.",
+    "decision": "Descriptive. No threshold."
+  },
+  "d2_input_diagnostic": {
+    "conditions": {
+      "four_plus_x": "Four genuine members plus the substituted protein X (the existing hard input).",
+      "four": "The same four genuine members. X stays in its slot but is not attached to the query and all of its edges are removed, so it contributes nothing.",
+      "five": "The four genuine members plus the original fifth member E (the existing clean input)."
+    },
+    "modes": {
+      "fixed_list": "All three conditions use the candidate list built for four_plus_x (E is removed from the list when it is an input).",
+      "rebuilt_list": "The fixed rules rebuild the list from each condition's own inputs (X is removed from the four-input list because it is never scored)."
+    },
+    "models": {
+      "varied": "As D1 but, in training, each query uses the four or the four_plus_x row according to the parity of sha256('P24-varied:<pathway id>:<draw>'), so both input counts are in distribution. This model is the basis of the decision.",
+      "standard": "The D1 models, trained on four_plus_x only. Reported alongside; four-input queries are outside their training conditions.",
+      "rules": "The fixed-rule fusion restricted to the same list. Model-free reference."
+    },
+    "quantities": "H = Recall(four) - Recall(four_plus_x), the harm of the substituted protein. B = Recall(five) - Recall(four), the benefit of one more genuine input. Both in each mode.",
+    "plausibility": "For draws 20 and 21: each supplied protein is ranked among all proteins by the fixed-rule fusion computed from the other four inputs. AUC = probability that X is ranked worse than a genuine input, averaged over queries.",
+    "decision": "Bad-input handling (proposal Experiment 5) proceeds only if H from the varied models with the list fixed is at least 0.01 with its interval above zero AND plausibility AUC is at least 0.75. If B is at least two thirds of B + H, effort moves to completion from fewer inputs and to complementary evidence."
+  },
+  "d3a_retrieval_screen": {
+    "encoders": "The P23 frozen configurations (latent: no per-protein vector, copy target, regulariser weight 25, 40 passes; supervised: temperature 0.1, 40 passes), seed 11, fitted on four folds from the P23 episode bank and applied to the fifth. Each scores all 10,849 proteins for a held-out query.",
+    "answer_pool": "With scores fixed, compare Recall@20 of each global scorer (latent encoder, supervised encoder, three-way reciprocal-rank fusion of vote, walk and latent encoder) when the eligible proteins are the union of the top 64, 128 or 256 per rule, or all proteins.",
+    "third_list": "Union of the top k by vote, walk and latent encoder, with k the largest value whose mean list size does not exceed that of the current list (top 64 by vote and walk). Coverage and list ceiling are compared with the current list, overall and for hidden members with no vote.",
+    "decision": "Controlled expansion with refitting (proposal Experiment 3b) proceeds only if (a) the matched-size third list raises the list ceiling of Recall@20 by at least 0.01 with its interval above zero, or (b) enlarging the eligible pool from 64 to 128 per rule raises the realised Recall@20 of the best global scorer by at least 0.01 with its interval above zero."
+  },
+  "uncertainty": "analyze_next.interval: 5,000 paired bootstrap resamples of whole overlap groups after averaging draws and seeds within pathway. Exploratory.",
+  "reserved_evaluation": false,
+  "development_evaluation": false
+}
