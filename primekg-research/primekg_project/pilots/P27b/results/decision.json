@@ -1,0 +1,41 @@
+{
+  "policy": "strict-v1",
+  "primary": {
+    "contrast": "joint_inside minus joint_late, hard input",
+    "difference": -0.0007654658062784872,
+    "low": -0.0020162025461664982,
+    "high": 0.000537018763773971,
+    "by_seed": {
+      "11": -0.0004555141594969614,
+      "17": -0.0018997788193380605,
+      "31": 5.8895559999549985e-05
+    },
+    "screen": "95% interval above zero",
+    "passed": false
+  },
+  "control": {
+    "contrast": "joint_inside minus joint_scrambled, hard input",
+    "difference": 0.006722921079129745,
+    "low": 0.00460336622505198,
+    "high": 0.009132934818785701,
+    "passed": true
+  },
+  "clean_input_safeguard": {
+    "contrast": "joint_inside minus joint_late, clean input",
+    "difference": 0.0001816200114161882,
+    "low": -0.0010438058767128244,
+    "high": 0.0014500302663241083,
+    "rule": "lower end above -0.5 points",
+    "passed": true
+  },
+  "verdict": "no advantage for inside evidence within half a point: keep the simpler late form",
+  "system_carried_forward": {
+    "rule": "a jointly trained system replaces frozen P27a only if its paired interval against frozen P27a is above zero on hard input",
+    "beats_frozen_p27a": {
+      "joint_late": false,
+      "joint_inside": false
+    },
+    "system": "evidence_by_clue (frozen P27a)"
+  },
+  "note": "Training pathways only, outer group folds, strict evidence policy. No development or reserved pathway was read."
+}

@@ -1,0 +1,110 @@
+{
+  "experiment": "P27b",
+  "title": "Path evidence inside the graph network against path evidence added at the end, with matched training",
+  "date": "2026-11-21",
+  "status_at_creation": "Written and committed before any arm was fitted.",
+  "approval": "Requested by Carol Kiekhaefer on 21 November 2026 after external review of P27a; design as set out in the shared plan of that date.",
+  "scope": {
+    "pathways": "746 training pathways in 436 overlap groups",
+    "development_pathways_read": 0,
+    "reserved_pathways_read": 0,
+    "evidence_policy": "strict-v1",
+    "folds": "the five P24 folds, each held out once; no nesting",
+    "seeds": [
+      11,
+      17,
+      31
+    ],
+    "clue_draws": [
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "network_training": "every trained arm: pretrained MOTIF checkpoint; last two entity layers and scoring head; AdamW lr 1e-4, weight decay 1e-4, four passes, gradient clip 1.0, query-balanced ranking loss (the P18 recipe)",
+  "arms": {
+    "joint_none": "rule scorer (4 features -> 16 -> 1) added to the network score; 97 new parameters",
+    "joint_late": "rule scorer also reads 16 pooled path-evidence features; 425 new parameters; comparator",
+    "joint_inside": "pooled evidence mapped to node width and added to each candidate's node as a standing input to both trainable layers; 1,193 new parameters; PRIMARY",
+    "joint_scrambled": "joint_inside with each candidate given the evidence of another candidate of similar connectivity, in training and evaluation",
+    "plain": "nothing added; software gate only, fold 0"
+  },
+  "references_from_committed_results": {
+    "baseline": "P27a arm baseline (frozen MOTIF + rules, cross-fitted)",
+    "evidence_by_clue": "frozen P27a"
+  },
+  "new_parts": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "initialisation": "rule scorer's last layer and the input layer start at zero",
+    "evidence_scaling": "P27a scaling, then centred and scaled with the training rows of the first clue draw",
+    "tuning": "none"
+  },
+  "primary": {
+    "contrast": "joint_inside minus joint_late, hard input, Recall@20, paired within pathway",
+    "screen": "95% interval above zero",
+    "planning_value": "0.005 (0.5 points), not a requirement on the estimate"
+  },
+  "control": {
+    "contrast": "joint_inside minus joint_scrambled, hard input",
+    "rule": "95% interval above zero"
+  },
+  "clean_input_safeguard": {
+    "contrast": "joint_inside minus joint_late, clean input",
+    "rule": "lower end above -0.005"
+  },
+  "decision_table_in_order": [
+    [
+      "primary passes, control fails",
+      "no claim for integration"
+    ],
+    [
+      "primary and control pass, clean-input safeguard fails",
+      "do not advance"
+    ],
+    [
+      "primary, control and safeguard pass",
+      "integration inside the network adds value: evidence-deletion test and confirmation planning"
+    ],
+    [
+      "primary interval wholly below zero",
+      "late evidence is better: keep the late form"
+    ],
+    [
+      "primary interval includes zero and lies within +-0.005",
+      "no advantage for inside evidence: keep the simpler late form"
+    ],
+    [
+      "primary interval includes zero and reaches beyond +-0.005",
+      "unresolved: run the predefined extension once"
+    ]
+  ],
+  "system_carried_forward": "A jointly trained system replaces frozen P27a only if its paired interval against frozen P27a is above zero on hard input.",
+  "predefined_extension": "Four further clue draws (24 to 27), everything else unchanged. At most once.",
+  "secondary_descriptive": [
+    "joint_late minus joint_none",
+    "joint_inside minus joint_none",
+    "joint_scrambled minus joint_none",
+    "joint_none minus baseline",
+    "joint_late and joint_inside minus frozen P27a",
+    "all on clean input",
+    "primary by seed"
+  ],
+  "uncertainty": "paired group bootstrap over overlap groups, 5000 resamples; intervals not adjusted for multiple comparisons",
+  "software_gates": {
+    "selftest": "results/selftest.json",
+    "pipeline_gate": "results/pipeline_gate.json: the plain arm reproduces the committed strict MOTIF hits on all 1,584 rows of fold 0"
+  },
+  "already_seen": [
+    "all of P26 and P27a, including P27a addendum 1",
+    "the software gates"
+  ],
+  "budget": {
+    "training_runs": 60,
+    "expected_minutes_two_cores": 40
+  },
+  "development_evaluation": "none",
+  "reserved_evaluation": "none"
+}

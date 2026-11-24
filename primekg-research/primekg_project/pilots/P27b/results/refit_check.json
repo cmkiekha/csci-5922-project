@@ -1,0 +1,37 @@
+{
+  "fold": 0,
+  "seed": 11,
+  "arms": {
+    "joint_late": {
+      "rows": 1056,
+      "rows_with_equal_hits": 1038,
+      "share_equal": 0.9829545454545454,
+      "largest_hit_difference": 1,
+      "largest_score_difference": 0.1548922061920166,
+      "largest_score_difference_after_removing_each_querys_constant": 0.08247536420822144,
+      "hard_recall_refit": 44.826506648227785,
+      "hard_recall_committed": 44.85549709541676,
+      "hard_rows": 528,
+      "passed": true
+    },
+    "joint_inside": {
+      "rows": 1056,
+      "rows_with_equal_hits": 998,
+      "share_equal": 0.9450757575757576,
+      "largest_hit_difference": 1,
+      "largest_score_difference": 0.3103756904602051,
+      "largest_score_difference_after_removing_each_querys_constant": 0.18085455894470215,
+      "hard_recall_refit": 45.0947207406025,
+      "hard_recall_committed": 45.06882480342153,
+      "hard_rows": 528,
+      "passed": false
+    }
+  },
+  "inside_minus_late_hard": {
+    "refit": 0.26821409237471894,
+    "committed": 0.21332770800476797,
+    "passed": true
+  },
+  "passed": false,
+  "seconds": 64
+}

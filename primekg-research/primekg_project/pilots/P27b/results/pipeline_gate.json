@@ -1,0 +1,18 @@
+{
+  "arm": "plain",
+  "held_out_fold": 0,
+  "rows_compared": 1584,
+  "hit_mismatches": 0,
+  "final_losses": [
+    0.2532383880734474,
+    0.2538474018647351,
+    0.25307841326232206
+  ],
+  "committed_final_losses": [
+    0.2532383880734474,
+    0.2538474018647351,
+    0.253078413262322
+  ],
+  "seconds": 226,
+  "passed": true
+}

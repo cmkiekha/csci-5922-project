@@ -462,6 +462,28 @@
     "source": "primekg_project/pilots/P27a/RESULTS_NOTE.md; P27a/results/*; P27a/figures/*"
   },
   {
+    "experiment": "P27a addendum 1",
+    "track": "Pathway",
+    "status": "Completed; descriptive; training pathways, nested group folds, strict evidence policy",
+    "objective": "Find which path evidence carries the P27a gain: molecular paths, pathway-membership paths, or the distinction between kinds of path.",
+    "implementation": "Plan committed before any fit. The P27a module refitted from scratch with interaction and function paths only, with pathway-membership paths only, and with the eight kinds added into one number. Same recipe, nesting, seeds, queries and candidate lists. No decision depends on it.",
+    "result": "Hard input, gain over the baseline: all eight kinds +1.03 (+0.72,+1.41); molecular only +0.75 (+0.44,+1.09); pathway membership only +0.07 (−0.06,+0.21); one merged number +0.48 (+0.28,+0.70). Full evidence minus molecular only +0.28 (+0.11,+0.45); minus the merged number +0.55 (+0.29,+0.84).",
+    "interpretation": "The gain comes mainly from molecular evidence and is not mainly a transfer of recorded pathway knowledge. Membership paths help only in combination. The kind of path carries information: merging the kinds keeps about half the gain.",
+    "next_step": "No change to the sequence. P27b proceeds.",
+    "source": "primekg_project/pilots/P27a/ADDENDUM_1_PLAN.md; P27a/RESULTS_NOTE.md; P27a/results/addendum1_*"
+  },
+  {
+    "experiment": "P27b",
+    "track": "Pathway",
+    "status": "Completed; training pathways, outer group folds, strict evidence policy",
+    "objective": "Test whether path evidence helps more inside the graph network than added at the end, with the network trained identically in both designs.",
+    "implementation": "Plan, protocol, code and software gates committed before any fit. Every arm starts from the pretrained MOTIF checkpoint and trains the last two layers and scoring head with the P18 recipe. Arms: rule scorer only; rule scorer reading pooled path evidence (late); pooled evidence added to each candidate's node before the two trainable layers (inside); inside with scrambled evidence. Frozen P27a and the frozen baseline as references. A gate showed that with nothing added the new loop reproduces the committed MOTIF result exactly. No development or reserved pathway scored. After review: a second, separately written implementation of the late and inside arms was compared on fold 0, seed 11.",
+    "result": "Hard input: joint no evidence 44.67%; late 45.41%; inside 45.33%; inside scrambled 44.66%; frozen P27a 45.68%. Primary, inside minus late: −0.08 points (−0.20,+0.05); clean input +0.02 (−0.10,+0.15). Inside minus scrambled +0.67 (+0.46,+0.91). Late minus no evidence +0.74 (+0.48,+1.03). Joint late minus frozen P27a −0.28 (−0.49,−0.09); joint inside minus frozen P27a −0.36 (−0.59,−0.14). Joint no evidence minus frozen baseline +0.01 (−0.13,+0.16). Checks added after review: step by step, the second implementation gives the same losses and gradients (largest gradient difference 9e-7 over 2,436 steps) and the committed run repeats exactly; trained freely it ends within 0.03 points of the fold's recall but with equal hit counts in only 94.5% of rows for the inside arm, missing a 98% criterion set beforehand.",
+    "interpretation": "By the declared table there is no advantage for this way of putting evidence inside the network, within a narrow interval; the simpler late form is kept. The supported statement is specific: adding pooled evidence to candidates' nodes before the last two graph layers did not improve on adding it at the end. Other integration designs are untested; in this one, evidence reaches nodes one connection away. Correctly assigned evidence remains useful in both designs, which is consistent with P27a on the same data and is not an independent replication. Neither jointly trained system beats frozen P27a, which remains the best system; the cause is not isolated. Rounding differences grow over training, so differences of a few hundredths of a point between jointly trained systems should not be interpreted.",
+    "next_step": "Carry frozen P27a forward. P28: the evidence-deletion test, plan declared before measurement. Then settle the calibration of the interval and freeze the single reserved-pathway confirmation. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P27b/RESULTS_NOTE.md; P27b/results/*; P27b/figures/*; CURRENT_FINDINGS.md"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

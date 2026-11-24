@@ -1,0 +1,34 @@
+{
+  "fold": 0,
+  "seed": 11,
+  "arms": {
+    "joint_late": {
+      "steps": 2436,
+      "largest_difference_between_the_two_starting_states": 0.0,
+      "rerun_against_committed_scores": 0.0,
+      "largest_loss_difference_at_any_step": 3.5762786865234375e-07,
+      "largest_gradient_difference_at_any_step": 4.76837158203125e-07,
+      "tensor_with_that_difference": "net.model.entity_model.layers.4.linear.weight",
+      "largest_gradient_entry_seen": 1.4561456441879272,
+      "final_forward_score_difference": 3.814697265625e-06,
+      "rows": 1056,
+      "rows_with_equal_hits": 1056,
+      "passed": true
+    },
+    "joint_inside": {
+      "steps": 2436,
+      "largest_difference_between_the_two_starting_states": 0.0,
+      "rerun_against_committed_scores": 0.0,
+      "largest_loss_difference_at_any_step": 5.960464477539062e-07,
+      "largest_gradient_difference_at_any_step": 8.940696716308594e-07,
+      "tensor_with_that_difference": "net.model.entity_model.layers.4.linear.weight",
+      "largest_gradient_entry_seen": 1.1355860233306885,
+      "final_forward_score_difference": 7.510185241699219e-06,
+      "rows": 1056,
+      "rows_with_equal_hits": 1056,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "seconds": 96
+}
