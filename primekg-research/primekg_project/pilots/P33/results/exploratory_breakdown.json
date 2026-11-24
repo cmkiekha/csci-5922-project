@@ -1,0 +1,114 @@
+{
+ "removal_hard": [
+  {
+   "action": "genuine input removed",
+   "queries": 133,
+   "share": 0.0446,
+   "removal_minus_base": -2.728,
+   "learned_minus_base": -2.06
+  },
+  {
+   "action": "nothing removed",
+   "queries": 1846,
+   "share": 0.6186,
+   "removal_minus_base": 0.0,
+   "learned_minus_base": -0.213
+  },
+  {
+   "action": "substitute removed",
+   "queries": 1005,
+   "share": 0.3368,
+   "removal_minus_base": 0.337,
+   "learned_minus_base": -0.186
+  }
+ ],
+ "removal_clean": [
+  {
+   "action": "genuine input removed",
+   "queries": 388,
+   "share": 0.13,
+   "removal_minus_base": -2.965,
+   "learned_minus_base": -2.302
+  },
+  {
+   "action": "nothing removed",
+   "queries": 2596,
+   "share": 0.87,
+   "removal_minus_base": 0.0,
+   "learned_minus_base": -0.637
+  }
+ ],
+ "learned_hard_by_ranking": [
+  {
+   "lowest_is_substitute": false,
+   "queries": 782,
+   "learned_minus_base": -1.058,
+   "oracle_all_minus_base": 2.319
+  },
+  {
+   "lowest_is_substitute": true,
+   "queries": 2202,
+   "learned_minus_base": -0.012,
+   "oracle_all_minus_base": 0.685
+  }
+ ],
+ "learned_hard_by_substitute_probability": [
+  {
+   "substitute_probability": "(0.0, 0.25]",
+   "queries": 80,
+   "learned_minus_base": -0.016,
+   "oracle_all_minus_base": 0.086
+  },
+  {
+   "substitute_probability": "(0.25, 0.5]",
+   "queries": 948,
+   "learned_minus_base": -0.25,
+   "oracle_all_minus_base": 0.356
+  },
+  {
+   "substitute_probability": "(0.5, 0.75]",
+   "queries": 1069,
+   "learned_minus_base": -0.042,
+   "oracle_all_minus_base": 1.022
+  },
+  {
+   "substitute_probability": "(0.75, 0.9]",
+   "queries": 554,
+   "learned_minus_base": -0.444,
+   "oracle_all_minus_base": 1.738
+  },
+  {
+   "substitute_probability": "(0.9, 1.0]",
+   "queries": 333,
+   "learned_minus_base": -0.977,
+   "oracle_all_minus_base": 2.765
+  }
+ ],
+ "learned_clean_by_lowest_probability": [
+  {
+   "lowest_probability": "(0.0, 0.5]",
+   "queries": 388,
+   "learned_minus_base": -2.302,
+   "shuffled_minus_base": -0.244
+  },
+  {
+   "lowest_probability": "(0.5, 0.75]",
+   "queries": 846,
+   "learned_minus_base": -1.502,
+   "shuffled_minus_base": -0.141
+  },
+  {
+   "lowest_probability": "(0.75, 0.9]",
+   "queries": 692,
+   "learned_minus_base": -0.472,
+   "shuffled_minus_base": 0.077
+  },
+  {
+   "lowest_probability": "(0.9, 1.0]",
+   "queries": 1058,
+   "learned_minus_base": -0.055,
+   "shuffled_minus_base": 0.006
+  }
+ ],
+ "removal_break_even_precision_hard": 0.89
+}
