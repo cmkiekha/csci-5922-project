@@ -1,0 +1,9 @@
+{
+  "rows": 3618,
+  "expected_rows": 3618,
+  "hit_mismatches": 0,
+  "max_recall_error": 1.1102230246251565e-16,
+  "hard_recall_new": 0.478185362977813,
+  "hard_recall_saved": 0.478185362977813,
+  "passed": true
+}

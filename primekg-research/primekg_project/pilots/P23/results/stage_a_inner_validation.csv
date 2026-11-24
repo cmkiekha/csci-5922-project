@@ -1,0 +1,234 @@
+arm,config,passes,weight,recall,extra_alone
+motif_alone,{},0,0.0,0.4012242146001183,
+rules,{},0,0.25,0.4081166195144253,0.32544536142892083
+rules,{},0,0.5,0.4064943473515581,0.32544536142892083
+rules,{},0,1.0,0.39323166695560724,0.32544536142892083
+rules,{},0,2.0,0.3761202338482869,0.32544536142892083
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",20,0.25,0.39858340658968744,0.16987600625468569
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",20,0.5,0.38793223103057356,0.16987600625468569
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",20,1.0,0.35638120363866116,0.16987600625468569
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",20,2.0,0.2930861395217634,0.16987600625468569
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",40,0.25,0.39876392835115754,0.19805662923393189
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",40,0.5,0.38992803595258585,0.19805662923393189
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",40,1.0,0.3623846124364474,0.19805662923393189
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",40,2.0,0.31127490710172295,0.19805662923393189
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",60,0.25,0.4009348549588723,0.23698021356925966
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",60,0.5,0.39471496836634135,0.23698021356925966
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",60,1.0,0.37617896066771667,0.23698021356925966
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 1}",60,2.0,0.3365234888592124,0.23698021356925966
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",20,0.25,0.3973058432319175,0.19966194061987108
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",20,0.5,0.3897439666396316,0.19966194061987108
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",20,1.0,0.36042450068602555,0.19966194061987108
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",20,2.0,0.31029222135170836,0.19966194061987108
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",40,0.25,0.400065610532572,0.236342705633112
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",40,0.5,0.39323505581177565,0.236342705633112
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",40,1.0,0.3721725570973576,0.236342705633112
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",40,2.0,0.3338241849458536,0.236342705633112
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",60,0.25,0.40185582628776445,0.26092837513271316
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",60,0.5,0.3957768521481417,0.26092837513271316
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",60,1.0,0.37936166415312256,0.26092837513271316
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 5}",60,2.0,0.3452308272146854,0.26092837513271316
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,0.25,0.40029860071777,0.2321406763958497
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,0.5,0.3926604885237402,0.2321406763958497
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,1.0,0.36940515191199724,0.2321406763958497
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,2.0,0.32777636375459757,0.2321406763958497
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,0.25,0.4019913043567885,0.2646238940761115
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,0.5,0.39876143884635135,0.2646238940761115
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,1.0,0.3791628361356345,0.2646238940761115
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,2.0,0.343574376392814,0.2646238940761115
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,0.25,0.4018429735661358,0.2711875342764094
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,0.5,0.39791551425167815,0.2711875342764094
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,1.0,0.38205007716660805,0.2711875342764094
+latent,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,2.0,0.34799615063868666,0.2711875342764094
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",20,0.25,0.39968035655947287,0.2025641346355289
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",20,0.5,0.3897626104335388,0.2025641346355289
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",20,1.0,0.36223691296668065,0.2025641346355289
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",20,2.0,0.31475630555434114,0.2025641346355289
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",40,0.25,0.4001343952125198,0.2494920199377856
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",40,0.5,0.393576296891139,0.2494920199377856
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",40,1.0,0.37505727911230907,0.2494920199377856
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",40,2.0,0.3383559516189774,0.2494920199377856
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",60,0.25,0.40025969131403344,0.2548876971638308
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",60,0.5,0.39288003407402833,0.2548876971638308
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",60,1.0,0.37585599005363696,0.2548876971638308
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 1}",60,2.0,0.3413032150579682,0.2548876971638308
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",20,0.25,0.39916648663938253,0.2107545816377415
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",20,0.5,0.38934717221114307,0.2107545816377415
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",20,1.0,0.36405387352684276,0.2107545816377415
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",20,2.0,0.3174907529221576,0.2107545816377415
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",40,0.25,0.4009785405429887,0.257587289614892
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",40,0.5,0.3931175980192511,0.257587289614892
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",40,1.0,0.37497550668954555,0.257587289614892
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",40,2.0,0.3393812925977038,0.257587289614892
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",60,0.25,0.4007601686716307,0.27067115017547444
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",60,0.5,0.3945153999656858,0.27067115017547444
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",60,1.0,0.3776081916131197,0.27067115017547444
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 5}",60,2.0,0.3448526026397321,0.27067115017547444
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",20,0.25,0.3991682109928732,0.21448810267741725
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",20,0.5,0.3891691184204556,0.21448810267741725
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",20,1.0,0.3633636553766886,0.21448810267741725
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",20,2.0,0.3194330148343109,0.21448810267741725
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",40,0.25,0.40115886353481905,0.26666383311197167
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",40,0.5,0.39615135866341333,0.26666383311197167
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",40,1.0,0.37768399387934354,0.26666383311197167
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",40,2.0,0.34619336672333506,0.26666383311197167
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",60,0.25,0.40178128565402965,0.28000231818871013
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",60,0.5,0.3978361960964451,0.28000231818871013
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",60,1.0,0.3814206880936042,0.28000231818871013
+latent,"{""per_protein"": false, ""target"": ""ema"", ""weight"": 25}",60,2.0,0.35166915757092826,0.28000231818871013
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",20,0.25,0.39245769687535437,0.13592360748233842
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",20,0.5,0.37991256383034183,0.13592360748233842
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",20,1.0,0.3372832919361854,0.13592360748233842
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",20,2.0,0.2645600079612467,0.13592360748233842
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",40,0.25,0.39458283255730003,0.17768835333356106
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",40,0.5,0.3830993284064313,0.17768835333356106
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",40,1.0,0.3510730506568193,0.17768835333356106
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",40,2.0,0.291809423848543,0.17768835333356106
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",60,0.25,0.3955435519069368,0.18613602326994805
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",60,0.5,0.3840428471035344,0.18613602326994805
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",60,1.0,0.3540085859415203,0.18613602326994805
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 1}",60,2.0,0.2969488505222186,0.18613602326994805
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",20,0.25,0.3925084199240751,0.13524479475874296
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",20,0.5,0.37594559853799697,0.13524479475874296
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",20,1.0,0.3325762289855047,0.13524479475874296
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",20,2.0,0.26081128380928265,0.13524479475874296
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",40,0.25,0.3955418512907834,0.18279083071599175
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",40,0.5,0.3854540674570173,0.18279083071599175
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",40,1.0,0.3521662557754606,0.18279083071599175
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",40,2.0,0.29361527415698724,0.18279083071599175
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",60,0.25,0.39663880548058517,0.19133415273547852
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",60,0.5,0.3851182970142426,0.19133415273547852
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",60,1.0,0.3522129000332825,0.19133415273547852
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 5}",60,2.0,0.2996213898355513,0.19133415273547852
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",20,0.25,0.3916570041279744,0.16291503459048196
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",20,0.5,0.3794000253565332,0.16291503459048196
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",20,1.0,0.3409683787952717,0.16291503459048196
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",20,2.0,0.2771359451492101,0.16291503459048196
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",40,0.25,0.39527214108779957,0.19018136202706928
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",40,0.5,0.38631261260669114,0.19018136202706928
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",40,1.0,0.3546127288652426,0.19018136202706928
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",40,2.0,0.29706425042392687,0.19018136202706928
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",60,0.25,0.3958524176225573,0.1949738481689918
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",60,0.5,0.38584159215591063,0.1949738481689918
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",60,1.0,0.3545850350004529,0.1949738481689918
+latent,"{""per_protein"": true, ""target"": ""copy"", ""weight"": 25}",60,2.0,0.3016037136308552,0.1949738481689918
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",20,0.25,0.39354607918374357,0.1403989945280472
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",20,0.5,0.38006638519525815,0.1403989945280472
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",20,1.0,0.3397415875507053,0.1403989945280472
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",20,2.0,0.26672437646053715,0.1403989945280472
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",40,0.25,0.3952056503171863,0.18208272671266346
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",40,0.5,0.3848682681303021,0.18208272671266346
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",40,1.0,0.350191054837417,0.18208272671266346
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",40,2.0,0.2916217104905682,0.18208272671266346
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",60,0.25,0.39565374590834995,0.1954064990065952
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",60,0.5,0.38451002594516864,0.1954064990065952
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",60,1.0,0.35451223831637685,0.1954064990065952
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 1}",60,2.0,0.29596320732035547,0.1954064990065952
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",20,0.25,0.39375204782391465,0.144037624775549
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",20,0.5,0.3815054597281346,0.144037624775549
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",20,1.0,0.34192051417541586,0.144037624775549
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",20,2.0,0.2678143373608268,0.144037624775549
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",40,0.25,0.3958611401906759,0.18499406062959803
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",40,0.5,0.3848255691273285,0.18499406062959803
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",40,1.0,0.35224538614799766,0.18499406062959803
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",40,2.0,0.29002870436126965,0.18499406062959803
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",60,0.25,0.3965240491193187,0.19894808512342854
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",60,0.5,0.38479507985914846,0.19894808512342854
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",60,1.0,0.3574277282594542,0.19894808512342854
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 5}",60,2.0,0.3019792778275517,0.19894808512342854
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",20,0.25,0.39354413511888175,0.14637359666295244
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",20,0.5,0.3803762576378773,0.14637359666295244
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",20,1.0,0.34007388541844685,0.14637359666295244
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",20,2.0,0.2713191401945129,0.14637359666295244
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",40,0.25,0.3957566897228655,0.18371367407584807
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",40,0.5,0.38498937615951495,0.18371367407584807
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",40,1.0,0.352958501253023,0.18371367407584807
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",40,2.0,0.29256197895569175,0.18371367407584807
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",60,0.25,0.3962785193424612,0.19531349291202613
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",60,0.5,0.38519564129338657,0.19531349291202613
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",60,1.0,0.35706808430390363,0.19531349291202613
+latent,"{""per_protein"": true, ""target"": ""ema"", ""weight"": 25}",60,2.0,0.30045336729931454,0.19531349291202613
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",20,0.25,0.3993119055779384,0.22979500530723915
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",20,0.5,0.39369111109744814,0.22979500530723915
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",20,1.0,0.3728074108342099,0.22979500530723915
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",20,2.0,0.33203009693980584,0.22979500530723915
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",40,0.25,0.4010135080789703,0.24543000357409353
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",40,0.5,0.39643061121940676,0.24543000357409353
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",40,1.0,0.3780685235828538,0.24543000357409353
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",40,2.0,0.3407955768955479,0.24543000357409353
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",60,0.25,0.40025784317969987,0.2486511943660686
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",60,0.5,0.39510181368884556,0.2486511943660686
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",60,1.0,0.3784303385141758,0.2486511943660686
+supervised,"{""per_protein"": false, ""temperature"": 0.05}",60,2.0,0.3422693542249682,0.2486511943660686
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",20,0.25,0.4000131043507799,0.23690519280186295
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",20,0.5,0.39475059990854366,0.23690519280186295
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",20,1.0,0.37574222181936495,0.23690519280186295
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",20,2.0,0.3351387883580966,0.23690519280186295
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",40,0.25,0.40156953544126966,0.2525631726906764
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",40,0.5,0.3971614896118863,0.2525631726906764
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",40,1.0,0.3787464714041849,0.2525631726906764
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",40,2.0,0.34150183417344643,0.2525631726906764
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",60,0.25,0.40100158424229515,0.25627785375729667
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",60,0.5,0.3952473118927932,0.25627785375729667
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",60,1.0,0.37837984361899446,0.25627785375729667
+supervised,"{""per_protein"": false, ""temperature"": 0.1}",60,2.0,0.34327730884628327,0.25627785375729667
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",20,0.25,0.39988813093337333,0.23806746338469265
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",20,0.5,0.3943893055158798,0.23806746338469265
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",20,1.0,0.375246680783002,0.23806746338469265
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",20,2.0,0.33610767485041365,0.23806746338469265
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",40,0.25,0.3997664939865981,0.2479860392603194
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",40,0.5,0.3942661444729572,0.2479860392603194
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",40,1.0,0.3745196088631013,0.2479860392603194
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",40,2.0,0.3340484647658492,0.2479860392603194
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",60,0.25,0.39958239385593936,0.24548130076282315
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",60,0.5,0.39431820109085036,0.24548130076282315
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",60,1.0,0.37390958284726133,0.24548130076282315
+supervised,"{""per_protein"": false, ""temperature"": 0.2}",60,2.0,0.33436504907563475,0.24548130076282315
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",20,0.25,0.3961303151491294,0.17660633410963467
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",20,0.5,0.38378395122790404,0.17660633410963467
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",20,1.0,0.3501015261987342,0.17660633410963467
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",20,2.0,0.2835893380903671,0.17660633410963467
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",40,0.25,0.39716475358630543,0.19830470205305575
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",40,0.5,0.3876313813046977,0.19830470205305575
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",40,1.0,0.35475482646628814,0.19830470205305575
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",40,2.0,0.29435533748317105,0.19830470205305575
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",60,0.25,0.39785479462314294,0.2061241390933595
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",60,0.5,0.38799570328011995,0.2061241390933595
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",60,1.0,0.3568747897133792,0.2061241390933595
+supervised,"{""per_protein"": true, ""temperature"": 0.05}",60,2.0,0.30015475229251803,0.2061241390933595
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",20,0.25,0.3968709151489132,0.18406353143149926
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",20,0.5,0.3850191299977285,0.18406353143149926
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",20,1.0,0.35000571164052685,0.18406353143149926
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",20,2.0,0.28820892028978745,0.18406353143149926
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",40,0.25,0.397809504630918,0.20433896096191803
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",40,0.5,0.3880740576979798,0.20433896096191803
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",40,1.0,0.35643210084647725,0.20433896096191803
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",40,2.0,0.2985264222875899,0.20433896096191803
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",60,0.25,0.3976403968912267,0.20945924076731284
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",60,0.5,0.3878293653774123,0.20945924076731284
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",60,1.0,0.3581963268642831,0.20945924076731284
+supervised,"{""per_protein"": true, ""temperature"": 0.1}",60,2.0,0.3018213486542365,0.20945924076731284
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",20,0.25,0.3983410248775565,0.1932794090161243
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",20,0.5,0.38684494813427045,0.1932794090161243
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",20,1.0,0.355423736540311,0.1932794090161243
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",20,2.0,0.29983227459287654,0.1932794090161243
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",40,0.25,0.3985598702099358,0.20740185064458772
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",40,0.5,0.3889204281349922,0.20740185064458772
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",40,1.0,0.3593421485949966,0.20740185064458772
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",40,2.0,0.3028746542885799,0.20740185064458772
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",60,0.25,0.39821471412875603,0.21128496263683894
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",60,0.5,0.38917778879088716,0.21128496263683894
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",60,1.0,0.3584209340997464,0.21128496263683894
+supervised,"{""per_protein"": true, ""temperature"": 0.2}",60,2.0,0.3045169752624348,0.21128496263683894
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,0.25,0.39555926970400507,0.12570366587447446
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,0.5,0.37823345898689914,0.12570366587447446
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,1.0,0.3248032593474879,0.12570366587447446
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",20,2.0,0.2408109335108124,0.12570366587447446
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,0.25,0.3955978586869131,0.12459918047999712
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,0.5,0.37822333853406415,0.12459918047999712
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,1.0,0.32469323582790915,0.12459918047999712
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",40,2.0,0.23804395571009127,0.12459918047999712
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,0.25,0.39474458676959384,0.1203777998507924
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,0.5,0.37765367475250367,0.1203777998507924
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,1.0,0.3253708066455196,0.1203777998507924
+shuffled,"{""per_protein"": false, ""target"": ""copy"", ""weight"": 25}",60,2.0,0.23885116413713536,0.1203777998507924

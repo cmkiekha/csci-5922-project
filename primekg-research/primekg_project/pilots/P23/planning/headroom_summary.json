@@ -1,0 +1,97 @@
+{
+  "queries": 2984,
+  "pathways": 746,
+  "proteins": 10849,
+  "split_sizes": [
+    746,
+    134,
+    125
+  ],
+  "valid_path_ids_sha": "093c1512341b3da8816f41e0beb3b6713e936783b23bb1521252299c5b808e3c",
+  "by_k": [
+    {
+      "k": 16,
+      "pool_size": 29.344168900804288,
+      "coverage_union": 0.4217871630184144,
+      "ceiling20_union": 0.41962430319647526,
+      "coverage_vote": 0.23802232312929686,
+      "coverage_walk": 0.28796679912532785,
+      "coverage_rrf_topk": 0.3142067913159305
+    },
+    {
+      "k": 32,
+      "pool_size": 57.79088471849866,
+      "coverage_union": 0.5386477279609904,
+      "ceiling20_union": 0.513872324809771,
+      "coverage_vote": 0.3096542357686922,
+      "coverage_walk": 0.40777642083029,
+      "coverage_rrf_topk": 0.4439754115307762
+    },
+    {
+      "k": 64,
+      "pool_size": 114.3642761394102,
+      "coverage_union": 0.6431290087595657,
+      "ceiling20_union": 0.5838604432959424,
+      "coverage_vote": 0.38008307410696496,
+      "coverage_walk": 0.5256946377995947,
+      "coverage_rrf_topk": 0.5638358547465127
+    },
+    {
+      "k": 128,
+      "pool_size": 227.6313672922252,
+      "coverage_union": 0.7267876981515109,
+      "ceiling20_union": 0.6386846527719238,
+      "coverage_vote": 0.4546370775863564,
+      "coverage_walk": 0.6232530440779909,
+      "coverage_rrf_topk": 0.6678250452254075
+    },
+    {
+      "k": 256,
+      "pool_size": 453.99932975871315,
+      "coverage_union": 0.7935582433474664,
+      "ceiling20_union": 0.6780496870681615,
+      "coverage_vote": 0.5150342638029345,
+      "coverage_walk": 0.7123675409856114,
+      "coverage_rrf_topk": 0.7456436545716014
+    },
+    {
+      "k": 512,
+      "pool_size": 909.8957774798928,
+      "coverage_union": 0.845824484124147,
+      "ceiling20_union": 0.7079878942183393,
+      "coverage_vote": 0.5552041032429046,
+      "coverage_walk": 0.7911398824931182,
+      "coverage_rrf_topk": 0.8055695186718511
+    },
+    {
+      "k": 1024,
+      "pool_size": 1817.695040214477,
+      "coverage_union": 0.8878850642676598,
+      "ceiling20_union": 0.7324126657322574,
+      "coverage_vote": 0.5852968518904016,
+      "coverage_walk": 0.8553331095396324,
+      "coverage_rrf_topk": 0.854003206305317
+    }
+  ],
+  "recall20_rules": {
+    "rrf": 0.3557737006682474,
+    "vote": 0.261569322420702,
+    "walk": 0.3236247736861403
+  },
+  "hidden_member_occurrences": 76792,
+  "missed_at_k64": 32310,
+  "missed_share_micro": 0.4207469528075841,
+  "missed_by_best_rank": {
+    "64_128": 0.23413803775920766,
+    "128_256": 0.19421231816774992,
+    "256_512": 0.14719900959455276,
+    "512_1024": 0.11711544413494274,
+    "1024_more": 0.3073351903435469
+  },
+  "missed_vote_zero_share": 0.7125657691117301,
+  "missed_no_ppi_share": 0.01606313834726091,
+  "missed_no_function_share": 0.02296502630764469,
+  "missed_no_other_pathway_share": 0.38536056948313213,
+  "found_vote_zero_share": 0.374533519176296,
+  "found_no_other_pathway_share": 0.327997841823659
+}

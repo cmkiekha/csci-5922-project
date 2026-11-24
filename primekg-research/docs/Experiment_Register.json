@@ -387,13 +387,24 @@
   {
     "experiment": "P22",
     "track": "Pathway",
-    "status": "Executed in this update",
+    "status": "Completed; closed as uninformative about latent prediction",
     "objective": "Test candidate-level latent prediction on the corrected backbone.",
     "implementation": "Same graph-dropout training; ranking alone, aligned EMA teacher target, or within-query shuffled targets. Three seeds, four epochs; candidate 64-vector predictor.",
     "result": "Aligned−ranking on missing evidence: -0.03 points (-0.12,+0.05); aligned−shuffled: +0.09 points (+0.004,+0.20).",
-    "interpretation": "Use the paired result and representation diagnostics; low auxiliary loss alone is not successful recovery. The full report gives the decision.",
-    "next_step": "If the progression rule fails, diagnose target informativeness before any larger JEPA experiment.",
-    "source": "PrimeKG_P21_P22_Code_Results.zip; P22/results/*"
+    "interpretation": "Uninformative about latent prediction, not evidence against it. The design could gain at most about 1.6 points (the same model scores 47.5% on intact graphs and 45.9% with links removed on the same draw). The added loss changed top-20 hits in 3.7% of queries, against 13.2% between two seeds. Teacher targets were nearly the same for every candidate in a query (mean cosine 0.83). The aligned−shuffled difference arose because shuffled targets hurt slightly.",
+    "next_step": "Closed. Kept as a record and as an exact replay check. Superseded by P23, which hides and predicts pathway members.",
+    "source": "PrimeKG_P21_P22_Code_Results.zip; P22/results/*; review of 19 November 2026 summarised in P23/EXPERIMENT_PLAN.md"
+  },
+  {
+    "experiment": "P23",
+    "track": "Pathway",
+    "status": "Completed; development evidence",
+    "objective": "Test whether a protein encoder trained to predict the latent representation of a pathway's hidden members adds ranking information to the fine-tuned MOTIF model.",
+    "implementation": "Set-level latent prediction over the function and interaction graph (no negatives, variance-covariance regulariser), added as one extra score to the saved P18 partial ranker. Controls: shuffled targets, supervised twin, fixed rules. Tuned on 87 held-out training overlap groups; development pathways scored once. Three seeds.",
+    "result": "MOTIF+latent − MOTIF alone on hard input: +0.45 points (+0.05,+0.89); latent − shuffled targets: +1.06 points (+0.60,+1.62). Supervised twin and fixed-rule score added about the same (+0.39 each). Latent encoder alone 34.7%; shuffled 12.0%.",
+    "interpretation": "The latent objective trains a useful encoder and the mechanism check passes, but the gain over MOTIF alone is below the prespecified one-point threshold and is not specific to latent prediction. Outcome: inconclusive.",
+    "next_step": "At most one bounded revision (P23b), tuned on inner validation only; design to be decided by the owner. Reserved pathways remain unscored.",
+    "source": "primekg_project/pilots/P23/RESULTS_NOTE.md; P23/results/*"
   },
   {
     "experiment": "D-PRIOR",

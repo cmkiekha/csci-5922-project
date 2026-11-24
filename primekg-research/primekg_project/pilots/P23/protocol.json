@@ -1,0 +1,103 @@
+{
+  "experiment": "P23",
+  "title": "Pathway latent prediction: a set-level JEPA score added to the fine-tuned MOTIF ranker",
+  "date": "2026-11-19",
+  "status_at_creation": "Approved by Carol Kiekhaefer on 2026-11-19, before any P23 fit or outcome. Written after P22 and after the training-pathway-only headroom diagnostic in planning/.",
+  "plan_document": "https://claude.ai/artifact/QkSSCEYPJoset3U5F5Dzr6",
+  "question": "Does a protein encoder trained to predict the latent representation of a pathway's hidden members, given five clue proteins, add ranking information to the fine-tuned MOTIF model?",
+  "scope": "Intact graphs only (hard and clean inputs). Missing-link conditions are out of scope. Candidate lists are unchanged from P18. Not a reproduction of published Graph-JEPA.",
+  "identity": {
+    "source_commit": "be019dc80903f0d081efa56adb7a97d899c8f214",
+    "edges_npz_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+    "upstream_motif_commit": "30b2ff3c64892a14f1715b3e929855fc1abd2c81",
+    "motif_3g_sha256": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c"
+  },
+  "environment": {
+    "where": "Claude cloud workspace, CPU only, 2 cores",
+    "python": "3.13.18",
+    "torch": "2.8.0+cu128 executing on CPU (package was tested with 2.8.0+cpu on Python 3.12.14)",
+    "torch_geometric": "2.4.0",
+    "torch_scatter": "2.1.2 built from source",
+    "torch_sparse": "not installed; not imported by the code path used",
+    "numpy": "2.3.5", "scipy": "1.17.0", "pandas": "2.2.3", "scikit_learn": "1.8.0",
+    "precheck": "operator_checks.py passes 8 checks; next_stage.py checks output equals results/next_checks.json; splits reproduce (746/134/125; development ids equal saved predictions)"
+  },
+  "seeds": [11, 17, 31],
+  "arms": {
+    "motif_alone": "Saved P18 partial fine-tune checkpoints motif_stage3/results/partial_{seed}.pt. Reference.",
+    "motif_plus_latent": "MOTIF score plus the latent-prediction encoder's score. Primary arm.",
+    "motif_plus_shuffled": "As motif_plus_latent with the selected configuration, but each pathway's training target is taken from a different pathway in the batch. Mechanism control.",
+    "motif_plus_supervised": "MOTIF score plus the score of the same encoder trained with the project's pairwise ranking loss. Specificity control.",
+    "motif_plus_rules": "MOTIF score plus the cached fixed-rule reciprocal-rank fusion of vote and walk. No learning."
+  },
+  "stage0_replay": {
+    "rule": "Restore the saved partial_{seed}.pt checkpoints, rebuild the development caches, and score all 1,206 development queries per seed. All 3,618 hit counts must equal motif_stage3/results/partial_predictions.csv.",
+    "on_failure": "Stop. No P23 fit or result is accepted."
+  },
+  "inner_validation": {
+    "rule": "Sort the training overlap groups by sha256('P23-inner:<group id>') in ascending hex order. The first round(0.2 * number of groups) groups are held out.",
+    "held_out": {"groups": 87, "pathways": 117},
+    "inner_training": {"groups": 349, "pathways": 629},
+    "queries": "Held-out pathways, hard input, training draws 20, 21, 22, 23, with the cached P18 candidate lists (overlap group masked)."
+  },
+  "motif_inner_fit": "NextRanker('partial', seed) trained on the 629 inner-training pathways only, with the P18 recipe: draws 20-23 one per epoch, 4 epochs, AdamW lr 1e-4 weight decay 1e-4, gradient clip 1, per-seed permutation. Used only in Stage A.",
+  "encoder": {
+    "inputs": "Molecular-function annotations (pk.G, 4,132 terms) and protein-protein interactions (pk.P) for all 10,849 candidate proteins. No pathway membership is an input.",
+    "dimension": 64,
+    "function_embedding": "Row-mean of learned 64-d term vectors (zero for proteins without annotations).",
+    "per_protein_vector": "Optional learned 64-d vector per protein added to the function embedding (search option).",
+    "layers": "Two layers: h <- LayerNorm(h + ReLU(W_self h + W_nb mean over interaction partners of h)). Partner mean is zero for proteins without interactions.",
+    "output": "The 64-d state after the second layer."
+  },
+  "predictor": "Linear(64,64) - ReLU - Linear(64,64) applied to the mean of the five clue vectors.",
+  "episode_bank": {
+    "purpose": "Implements 'clue sets redrawn each step': every learned arm samples from the same bank so the arms stay matched and the supervised twin has a candidate list for every draw.",
+    "draws": "For every training pathway, 16 hard-input draws with reps 1000-1015 from walk_common.episode (four recorded members plus one annotation-matched replacement).",
+    "candidate_lists": "stage2.fixed_scores with the query's whole overlap group masked: union of top 64 by vote and top 64 by walk. Needed only by the supervised twin.",
+    "hidden_members": "Recorded members minus the five drawn members and the replacement."
+  },
+  "training": {
+    "batch": "64 distinct overlap groups sampled uniformly without replacement, one pathway uniformly within each group, one bank draw uniformly.",
+    "pass": "ceil(number of training pathways / 64) steps.",
+    "optimizer": "AdamW, lr 1e-3, weight decay 1e-4, gradient clip 1.0.",
+    "latent_loss": "Mean over the batch of 1 - cosine(predicted latent, target latent). Target latent = mean of target-encoder vectors of the hidden members.",
+    "regulariser": "On 2,048 uniformly sampled protein vectors from the online encoder each step: variance term mean_d relu(1 - sqrt(var_d + 1e-4)) plus 0.04 times the covariance term (sum of squared off-diagonal covariances / 64). Total loss = latent loss + weight * regulariser.",
+    "target_encoder": "'copy': stop-gradient of the online encoder output in the same step. 'ema': a separate copy updated after every step as 0.99 * target + 0.01 * online.",
+    "shuffled_control": "Targets rolled by one position within the batch; batches hold distinct overlap groups, so every target comes from a different group.",
+    "supervised_twin": "Same encoder and predictor, no regulariser, no target encoder. Score = cosine(predicted latent, candidate vector) / temperature. Loss = motif_core.loss_fn form on each episode's candidate list (recorded hidden members on the list versus unrecorded scored candidates), averaged over episodes that have at least one positive and one negative."
+  },
+  "scoring": "Latent score of a candidate = cosine(predicted latent, target-encoder vector of the candidate). Under 'copy' the target encoder equals the online encoder.",
+  "search_space": {
+    "latent": {"per_protein_vector": [false, true], "target_encoder": ["copy", "ema"], "regulariser_weight": [1, 5, 25], "passes": [20, 40, 60]},
+    "supervised": {"per_protein_vector": [false, true], "temperature": [0.05, 0.1, 0.2], "passes": [20, 40, 60]},
+    "passes_note": "Passes 20, 40 and 60 are read from one 60-pass run.",
+    "fusion_weight": [0.25, 0.5, 1, 2],
+    "shuffled": "Uses the latent arm's selected configuration and passes; selects only its own fusion weight.",
+    "rules": "Selects only its fusion weight."
+  },
+  "fusion": "Within each query, standardise each score over the scored (visible) candidates with the population standard deviation (all zeros if it is zero). Fused score = z(MOTIF) + weight * z(extra). Top 20 and ties as motif_core.evaluate_scores.",
+  "selection": {
+    "metric": "Macro Recall@20 of the fused score on the inner-validation queries: average draws within pathway, then pathways, then the three seeds (MOTIF inner fit seed s paired with encoder seed s).",
+    "tie_break": "Prefer no per-protein vector, then 'copy', then the smaller regulariser weight or temperature, then fewer passes, then the smaller fusion weight."
+  },
+  "stage_b": "Refit each selected configuration on all 746 training pathways for seeds 11, 17, 31. Combine with the saved partial_{seed}.pt scores using the frozen fusion weights. Score the development pathways once: hard and clean input, draws 110, 111, 112.",
+  "primary": "motif_plus_latent minus motif_alone, macro Recall@20, hard input, development draws 110-112, seeds and draws averaged within pathway.",
+  "smallest_worthwhile_gain": 0.01,
+  "mechanism": "motif_plus_latent minus motif_plus_shuffled on the primary endpoint, interval above zero.",
+  "specificity": "Descriptive: motif_plus_latent versus motif_plus_supervised and versus motif_plus_rules. Each extra score is also reported alone on the same lists.",
+  "guardrails": [
+    "Clean-input Recall@20 of motif_plus_latent minus motif_alone is above -0.01.",
+    "Collapse diagnostics: effective rank and mean pairwise cosine of protein vectors, overall and within each development query after centring. Descriptive.",
+    "Delivery check: share of development queries whose top-20 hit count differs between motif_plus_latent and motif_alone, compared with the share that differs between two MOTIF seeds.",
+    "Target-information check: final training latent loss with aligned targets versus shuffled targets."
+  ],
+  "uncertainty": "analyze_next.interval: 5,000 paired bootstrap resamples of whole overlap groups after averaging seeds and draws within pathway. Exploratory; not adjusted for multiple comparisons.",
+  "advance_rule": "Primary difference >= 0.01 with interval above zero, mechanism interval above zero, and the clean-input guardrail holds.",
+  "decisions": {
+    "advance": "P24 extends to missing-link conditions and to retrieval at matched list size; then the protocol is frozen for the reserved pathways.",
+    "inconclusive": "Positive primary difference below 0.01, or interval including zero, with the mechanism check passed: one bounded revision tuned on inner validation only, registered as P23b.",
+    "negative": "Primary difference at or below zero, or not better than shuffled targets: stop latent-prediction work on this benchmark and report the null alongside P22."
+  },
+  "limitations": "The supervised twin has a built-in advantage because the benchmark counts only recorded members. The encoder sees the whole function and interaction graph while MOTIF sees a local query graph. One architecture family and a small search space. All results are exploratory development results.",
+  "reserved_evaluation": false
+}
