@@ -1,0 +1,15 @@
+{
+  "queries_checked": 745,
+  "largest": {
+    "vote": 0.0,
+    "walk": 0.0,
+    "evidence": 0.0,
+    "motif": 0.0,
+    "final": 0.0,
+    "path_sum": 5.9261123122026465e-08,
+    "all_deleted_left": 0.0
+  },
+  "same_top20_in_all": true,
+  "passed": true,
+  "seconds": 2168
+}

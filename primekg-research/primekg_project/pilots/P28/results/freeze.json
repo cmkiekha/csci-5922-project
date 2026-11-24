@@ -1,0 +1,23 @@
+{
+  "rows_compared": 17904,
+  "rows_committed": 17904,
+  "hit_mismatches": 0,
+  "passed": true,
+  "queries": 746,
+  "query_and_seed_pairs": 2238,
+  "predictions_selected": 2211,
+  "pathways_with_a_selection": 745,
+  "selected_by_seed": {
+    "11": 734,
+    "17": 738,
+    "31": 739
+  },
+  "median_promoted_per_query": 3.0,
+  "note": "P27a saved hit counts, not per-candidate scores. The scores saved here are the canonical frozen system for P28.",
+  "sha256": {
+    "frozen_system.pt": "5c2e0169815239fa6a5408068fb8c8d07de35bd85b3e118a0f6eacaba56b9b84",
+    "frozen_scores.npz": "34ea5fa771fd16038dcc4f04de014075d3b0ebab10d43bc6261cead4e3775da0",
+    "selected.csv": "87c2d3a9b55732bb88672ff927604d7230b1acdfaf55e36830406b7db005cba7"
+  },
+  "seconds": 215
+}

@@ -1,0 +1,14 @@
+{
+  "queries_sampled": 16,
+  "evidence_on_unchanged_graph_largest_difference": 0.0,
+  "evidence_on_changed_graph_products_against_enumeration_largest_relative_difference": 3.9957583345028604e-16,
+  "listed_paths_against_evidence_largest_relative_difference": 4.073406282872485e-08,
+  "derivative_against_finite_difference": {
+    "entries": 363,
+    "median_relative_difference": 2.946340681342754e-09,
+    "share_within_one_in_a_thousand": 0.9944903581267218,
+    "note": "entries beyond that sit at a kink of the scorer (ReLU or maximum), where a finite step crosses it"
+  },
+  "zero_deletion_largest_score_difference": 0.0,
+  "passed": true
+}

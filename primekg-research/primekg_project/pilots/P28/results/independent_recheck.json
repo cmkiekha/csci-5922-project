@@ -1,0 +1,180 @@
+{
+  "frozen_system": {
+    "queries": 746,
+    "score_arrays": 4476,
+    "largest_score_difference": 1.4480459054055927e-06,
+    "same_top20": 2238,
+    "of": 2238,
+    "selections_recheck": 2211,
+    "selections_saved": 2211,
+    "same_selection": true,
+    "largest_lead_difference": 9.063915280549395e-07,
+    "passed": true
+  },
+  "leads": {
+    "rows": 83901,
+    "largest_difference_from_saved_selection": 3.3306690738754696e-16
+  },
+  "contrasts": {
+    "full: cited minus matched_cited": {
+      "recheck": [
+        1.0674,
+        1.0173,
+        1.1279
+      ],
+      "analysis": [
+        1.0674,
+        1.0159,
+        1.1285
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "full: cited": {
+      "recheck": [
+        1.1296,
+        1.0704,
+        1.2013
+      ],
+      "analysis": [
+        1.1296,
+        1.0704,
+        1.2014
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "full: weight minus matched_weight": {
+      "recheck": [
+        1.1238,
+        1.0696,
+        1.1894
+      ],
+      "analysis": [
+        1.1238,
+        1.0696,
+        1.1897
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "full: weight": {
+      "recheck": [
+        1.1714,
+        1.1079,
+        1.2482
+      ],
+      "analysis": [
+        1.1714,
+        1.1074,
+        1.249
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "full: cited minus weight": {
+      "recheck": [
+        -0.0418,
+        -0.0749,
+        -0.0106
+      ],
+      "analysis": [
+        -0.0418,
+        -0.074,
+        -0.0104
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "evidence: cited minus matched_cited": {
+      "recheck": [
+        0.6189,
+        0.5826,
+        0.6562
+      ],
+      "analysis": [
+        0.6189,
+        0.5826,
+        0.657
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "evidence: cited": {
+      "recheck": [
+        0.6352,
+        0.5991,
+        0.6735
+      ],
+      "analysis": [
+        0.6352,
+        0.5997,
+        0.6741
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "evidence: weight minus matched_weight": {
+      "recheck": [
+        0.6072,
+        0.5609,
+        0.6523
+      ],
+      "analysis": [
+        0.6072,
+        0.5607,
+        0.6529
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "evidence: weight": {
+      "recheck": [
+        0.6209,
+        0.5776,
+        0.6632
+      ],
+      "analysis": [
+        0.6209,
+        0.5782,
+        0.6637
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    },
+    "evidence: cited minus weight": {
+      "recheck": [
+        0.0142,
+        -0.0067,
+        0.0346
+      ],
+      "analysis": [
+        0.0142,
+        -0.0066,
+        0.0347
+      ],
+      "predictions_match": true,
+      "estimate_matches": true,
+      "interval_within_0_01": true
+    }
+  },
+  "decision": {
+    "row_from_recheck": 3,
+    "cited_beats_control": true,
+    "weight_only_beats_control": true,
+    "verdict_in_analysis": "both methods beat their matched controls; weight-only does better than cited; either is reasonable and preferring the simpler is a practical choice",
+    "same_verdict": true,
+    "limited_to_added_scorer_recheck": false,
+    "scope_in_analysis": "no limitation to the added scorer is triggered"
+  },
+  "passed": true
+}

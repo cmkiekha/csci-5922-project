@@ -484,6 +484,17 @@
     "source": "primekg_project/pilots/P27b/RESULTS_NOTE.md; P27b/results/*; P27b/figures/*; CURRENT_FINDINGS.md"
   },
   {
+    "experiment": "P28",
+    "track": "Pathway",
+    "status": "Completed; training pathways, clue draw 20, strict evidence policy; nothing retrained",
+    "objective": "Test whether a prediction of the frozen P27a system depends on the graph records that would be cited for it, more than on matched records.",
+    "implementation": "Plan, amendment 1, code and gate results committed before any deletion. The frozen system was rebuilt (all 17,904 committed hit counts reproduced), saved and checked by a separate forward pass. For 2,211 proteins that path evidence promoted into the top 20 (chosen without labels), 1, 3 or 10 records were deleted: cited (trained scorer's sensitivity times path weight), weight-only, matched records of the same kind on the candidate's other paths, and matched records off its paths. Two tests: evidence table only, and full rescoring with candidates fixed. Zero-deletion rescoring reproduced the saved scores exactly for all 745 queries.",
+    "result": "Full rescoring, three records. Cited minus matched, fall in lead: +1.07 units of the query's score spread (+1.02,+1.13); 94.0% leave the top 20 against 13.8%. Weight-only minus its matched control: +1.12 (+1.07,+1.19). Cited minus weight-only: −0.04 (−0.07,−0.01). One cited record: 82.3% leave against 12.5%. Off-path records: under 1% leave. Evidence only, cited minus matched: +0.62 (+0.58,+0.66). Estimated against actual own-score fall, rank correlation 0.71, 0.64, 0.49 for 1, 3, 10 records.",
+    "interpretation": "Promoted predictions depend on the records on their heaviest paths, and usually on a single one. Both selection methods beat matched controls; path weight alone is at least as good as the trained scorer, so the weight-only method is carried forward. The same result measures fragility: one database record decides four promoted predictions in five. This shows necessity, not sufficiency: the keep-only check was not interpretable. Dependence on a record is a statement about the model, not about biology, and 73% of the promoted proteins are not recorded members.",
+    "next_step": "Settle the calibration of the interval and freeze the single reserved-pathway confirmation, with prediction and explanation as separate declared tests. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P28/RESULTS_NOTE.md; P28/AMENDMENT_1.md; P28/results/*; P28/figures/*; CURRENT_FINDINGS.md"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

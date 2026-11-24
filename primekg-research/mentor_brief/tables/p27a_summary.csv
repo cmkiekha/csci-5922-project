@@ -1,0 +1,11 @@
+arm,input,recall,hits
+baseline,hard,0.4465320410878433,79415
+baseline_desc,hard,0.4478996235841238,79742
+evidence_by_clue,hard,0.4568477301613576,81343
+evidence_summed,hard,0.4542094140852301,80764
+evidence_scrambled,hard,0.4464098884565055,79352
+baseline,clean,0.48660375277326634,86315
+baseline_desc,clean,0.4876249781493509,86524
+evidence_by_clue,clean,0.4918704856044617,87410
+evidence_summed,clean,0.4907460559943273,87083
+evidence_scrambled,clean,0.4865615895768593,86276
