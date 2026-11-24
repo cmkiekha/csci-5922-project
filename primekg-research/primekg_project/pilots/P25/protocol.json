@@ -1,0 +1,58 @@
+{
+  "experiment": "P25",
+  "title": "Score-fusion baseline and input weighting, cross-fitted on training pathways (Stage A)",
+  "date": "2026-11-20",
+  "status_at_creation": "Approved by Carol Kiekhaefer on 2026-11-20 as Experiments 4 and 5 of the next-stage proposal. Written before any P25 fit or outcome, after P24.",
+  "scope": "Stage A only: training pathways, scored out of fold with the P24 folds. No development or reserved pathway is read. A single development evaluation of the frozen choices is a separate later step that needs the owner's go-ahead.",
+  "identity": {
+    "source_commit": "49792ecc",
+    "base_models": "P24 standard cross-fitted MOTIF models (P18 recipe), five folds, seeds 11, 17, 31.",
+    "environment": "Same as P23 and P24. LightGBM 4.7.0 added."
+  },
+  "queries": "All 2,984 training queries (746 pathways, draws 20-23), hard input (four genuine members plus the substituted protein), P18 candidate list. Only scored (visible) candidates are rows.",
+  "test_a_fusion": {
+    "question": "How much Recall@20 is gained by learning to combine the existing scores, before any architectural change?",
+    "sources": ["MOTIF (out of fold, seed-specific)", "vote", "walk", "latent encoder (out of fold, P23 frozen configuration, seed 11)", "supervised encoder (same)"],
+    "features": "For each source: the within-list z-score and the within-list rank fraction. Plus three descriptors: log(1 + interaction degree), log(1 + function annotations), list size. Thirteen features.",
+    "methods": {
+      "linear_pointwise": "Standardised features, logistic regression, C = 1.",
+      "linear_pairwise": "Standardised features, linear score, the project's query-balanced pairwise softplus loss; AdamW lr 0.01, weight decay 1e-4, 15 passes, 64 queries per step.",
+      "mlp_pairwise": "As linear_pairwise with one hidden layer of 16 units and lr 0.003.",
+      "gbdt_pointwise": "LightGBM binary objective: 200 trees, learning rate 0.05, 15 leaves, at least 50 rows per leaf, 0.8 feature fraction.",
+      "gbdt_lambdarank": "LightGBM LambdaRank with the same tree settings and truncation level 20."
+    },
+    "omitted": "TabPFN: its weights cannot be downloaded in this workspace.",
+    "no_tuning": "Every setting above is fixed in advance. Nothing is searched.",
+    "cross_fitting": "The fusion model that scores fold f is fitted on the out-of-fold rows of the other four folds, separately for each MOTIF seed.",
+    "feature_sets": {
+      "full": "All thirteen features.",
+      "no_encoders": "Without the four encoder features.",
+      "shuffled_encoders": "Encoder features permuted among the candidates of each query. Control: a sound method should gain nothing from them."
+    },
+    "selection": "The method with the highest cross-fitted macro Recall@20 on the full feature set, averaged over seeds. If it is within 0.001 (0.1 point) of linear_pointwise, linear_pointwise is selected.",
+    "reported": "Gain of every method over MOTIF alone; for each method the full set against no_encoders and against shuffled_encoders; linear weights and tree feature importances.",
+    "caveat": "Second-order dependence: the base models that produced a training row's scores were fitted on data that includes the evaluation fold. The development evaluation is the clean test.",
+    "later_development_rule": "Declared now for the later step: the frozen fusion is scored once on development pathways; it 'adds value' if it beats MOTIF alone by at least 0.01 on hard input with its interval above zero. Either way it becomes the comparator for the integration experiment."
+  },
+  "test_b_input_weighting": {
+    "question": "How much of the harm of the substituted protein (1.72 points with the standard models used here, 1.88 with input-count-varied models) can be recovered without retraining, and at what cost when all five inputs are genuine?",
+    "subset_scores": "For each query, five graphs on the same candidate list, each with one input given no edges and not attached to the query. Each is scored by the three out-of-fold MOTIF models and z-scored within the list.",
+    "plausibility": "The rank each input receives under the fixed-rule fusion computed from the other four inputs.",
+    "rules": {
+      "five_input": "The existing model. Reference.",
+      "equal_average": "Mean of the five subset scores.",
+      "minimum": "Smallest of the five subset scores: a candidate must be supported whichever input is removed.",
+      "drop_least_plausible": "The subset that omits the input with the worst plausibility rank.",
+      "plausibility_weighted": "Subset scores averaged with weights proportional to the omitted input's plausibility rank.",
+      "learned_weights": "Subset scores averaged with weights p_i, the probability that input i is the substituted one. p comes from a logistic regression on [log rank, log rank minus the largest log rank among the other four], fitted on the other four folds and normalised over the five inputs.",
+      "gated_drop": "If the largest p_i is at least 0.5, the subset that omits that input; otherwise the five-input score.",
+      "shuffled_weights": "Control: plausibility_weighted with each weight moved to the next input.",
+      "oracle": "The subset that omits the substituted protein. Upper bound; hard input only."
+    },
+    "conditions": "Hard input: all four draws. All-genuine input (five genuine members, same list without the fifth member): draws 20 and 21.",
+    "decision": "Eligible rules are those whose change on all-genuine input is at least -0.005 (half a point). Among them the rule with the largest gain on hard input is selected. It passes if that gain is at least 0.01 with its interval above zero; a passing rule is carried to the development evaluation."
+  },
+  "uncertainty": "analyze_next.interval: 5,000 paired bootstrap resamples of whole overlap groups after averaging draws and seeds within pathway. Exploratory.",
+  "development_evaluation": false,
+  "reserved_evaluation": false
+}

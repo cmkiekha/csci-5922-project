@@ -418,6 +418,17 @@
     "source": "primekg_project/pilots/P24/RESULTS_NOTE.md; P24/results/*"
   },
   {
+    "experiment": "P25",
+    "track": "Pathway",
+    "status": "Completed; training pathways out of fold, then one development evaluation",
+    "objective": "Establish the best simple combination of the existing scores as a comparator, and test whether down-weighting an implausible input recovers the harm of the substituted protein without retraining.",
+    "implementation": "P24 folds and out-of-fold MOTIF scores. Test A: five fusion methods with fixed settings (pointwise and ranking losses; linear, small network, boosted trees) over MOTIF, vote, walk and two cross-fitted encoder scores, with encoder features present, absent and shuffled. Test B: five leave-one-input-out scores per query combined by eight fixed rules, on hard input and on all-genuine input. The method selected on training pathways was then frozen and scored once on the 134 development pathways under a rule declared beforehand. No reserved pathway scored.",
+    "result": "Development pathways, hard input: MOTIF alone 47.82%, frozen fusion (small pairwise network) 48.96%, +1.14 points (+0.49,+1.91); clean input +0.75 (+0.18,+1.46). Training pathways out of fold: +1.16 (+0.83,+1.51). With only MOTIF and the two fixed rules: +1.03 (+0.37,+1.79). Encoder features: −0.06 (−0.31,+0.19). Same inputs, linear combiner: pairwise recipe +1.14, pointwise recipe +0.10. Input rules (training pathways): the oracle gains 1.72 (+1.46,+2.00); the best rule on hard input gains 0.52 (+0.30,+0.74) and loses 2.30 (−2.84,−1.83) when all five inputs are genuine; no rule met the declared criterion. Exploratory: among genuine inputs the least plausible is the most costly to remove (3.09 against 1.32 points).",
+    "interpretation": "By the declared rule the fusion adds value, and the gain held on pathways nothing was fitted to. The gain over MOTIF comes from adding the two fixed rules: MOTIF's final scores leave information that a learned combination recovers (the cause inside MOTIF is not located); the encoders add nothing measurable. The pairwise training recipe recovers it and the pointwise recipe does not; the two recipes differ in more than the loss. Post-hoc input rules fail because plausibility says which input is the odd one out but not whether any input is wrong, and the odd one out among genuine inputs carries the most information.",
+    "next_step": "The frozen fusion is the comparator: a model change has to beat MOTIF plus fusion. No input rule is carried forward. Next is P26: learned rules alone against MOTIF plus rules, with ULTRA as a second backbone and a matched loss check; then a path-evidence module (P27a).",
+    "source": "primekg_project/pilots/P25/RESULTS_NOTE.md; P25/results/*; P25/figures/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",

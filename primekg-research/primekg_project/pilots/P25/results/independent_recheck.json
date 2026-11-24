@@ -1,0 +1,151 @@
+{
+  "pathways": {
+    "n": 746,
+    "all_training": true,
+    "any_dev_or_reserved": false,
+    "queries": 2984
+  },
+  "hit_mismatches_vs_p24": {
+    "motif_four_plus_x": 0,
+    "oracle_vs_four_fixed": 0,
+    "five_fixed": 0,
+    "rows_checked": 8952
+  },
+  "recall_hard": {
+    "five_input": 44.793,
+    "oracle": 46.511,
+    "drop_least_plausible": 45.109,
+    "minimum": 39.054,
+    "equal_average": 44.749,
+    "plausibility_weighted": 45.107,
+    "latent": 29.299,
+    "supervised": 26.849
+  },
+  "recall_all_genuine": {
+    "five_input": 47.585,
+    "drop_least_plausible": 44.492,
+    "minimum": 42.197,
+    "equal_average": 47.312,
+    "plausibility_weighted": 45.476
+  },
+  "rule_recall_agreement": {
+    "hard:five_input": {
+      "recheck": 44.793,
+      "analysis": 44.793
+    },
+    "hard:oracle": {
+      "recheck": 46.511,
+      "analysis": 46.511
+    },
+    "hard:drop_least_plausible": {
+      "recheck": 45.109,
+      "analysis": 45.109
+    },
+    "hard:minimum": {
+      "recheck": 39.054,
+      "analysis": 39.054
+    },
+    "hard:equal_average": {
+      "recheck": 44.749,
+      "analysis": 44.749
+    },
+    "hard:plausibility_weighted": {
+      "recheck": 45.107,
+      "analysis": 45.107
+    },
+    "all_genuine:five_input": {
+      "recheck": 47.585,
+      "analysis": 47.585
+    },
+    "all_genuine:drop_least_plausible": {
+      "recheck": 44.492,
+      "analysis": 44.492
+    },
+    "all_genuine:minimum": {
+      "recheck": 42.197,
+      "analysis": 42.197
+    },
+    "all_genuine:equal_average": {
+      "recheck": 47.312,
+      "analysis": 47.312
+    },
+    "all_genuine:plausibility_weighted": {
+      "recheck": 45.476,
+      "analysis": 45.476
+    }
+  },
+  "max_abs_disagreement_points": 0.0,
+  "fusion_recall": {
+    "gbdt_lambdarank:full": {
+      "recheck": 45.926,
+      "analysis": 45.926
+    },
+    "gbdt_lambdarank:no_encoders": {
+      "recheck": 45.879,
+      "analysis": 45.879
+    },
+    "gbdt_lambdarank:shuffled_encoders": {
+      "recheck": 45.916,
+      "analysis": 45.916
+    },
+    "gbdt_pointwise:full": {
+      "recheck": 45.272,
+      "analysis": 45.272
+    },
+    "gbdt_pointwise:no_encoders": {
+      "recheck": 45.266,
+      "analysis": 45.266
+    },
+    "gbdt_pointwise:shuffled_encoders": {
+      "recheck": 45.285,
+      "analysis": 45.285
+    },
+    "linear_pairwise:full": {
+      "recheck": 45.793,
+      "analysis": 45.793
+    },
+    "linear_pairwise:no_encoders": {
+      "recheck": 45.687,
+      "analysis": 45.687
+    },
+    "linear_pairwise:shuffled_encoders": {
+      "recheck": 45.67,
+      "analysis": 45.67
+    },
+    "linear_pointwise:full": {
+      "recheck": 44.949,
+      "analysis": 44.949
+    },
+    "linear_pointwise:no_encoders": {
+      "recheck": 44.869,
+      "analysis": 44.869
+    },
+    "linear_pointwise:shuffled_encoders": {
+      "recheck": 44.888,
+      "analysis": 44.888
+    },
+    "mlp_pairwise:full": {
+      "recheck": 45.95,
+      "analysis": 45.95
+    },
+    "mlp_pairwise:no_encoders": {
+      "recheck": 45.853,
+      "analysis": 45.853
+    },
+    "mlp_pairwise:shuffled_encoders": {
+      "recheck": 45.799,
+      "analysis": 45.799
+    },
+    "motif_alone:none": {
+      "recheck": 44.793,
+      "analysis": null
+    }
+  },
+  "fusion_rows_per_cell": [
+    8952
+  ],
+  "independent_refit_linear_pointwise_seed11_fold0": {
+    "queries": 528,
+    "hit_mismatches": 0
+  }
+}

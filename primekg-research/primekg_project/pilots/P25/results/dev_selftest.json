@@ -1,0 +1,14 @@
+{
+  "feature_tables_equal_stage_a": true,
+  "queries": 2984,
+  "refit_hit_mismatches": {
+    "fusion": 0,
+    "fusion_no_encoders": 0,
+    "fusion_shuffled_encoders": 0,
+    "linear_pointwise": 0,
+    "linear_pairwise": 0,
+    "gbdt_pointwise": 0,
+    "gbdt_lambdarank": 0
+  },
+  "passed": true
+}

@@ -1,0 +1,10 @@
+left,right,question,difference,low,high
+linear_pairwise,linear_pointwise,"loss, linear model",0.010391626256478777,0.005477487728932541,0.01643549966343458
+gbdt_lambdarank,gbdt_pointwise,"loss, trees",0.004912883291749915,-0.00045321953439751185,0.010607037549116564
+fusion,fusion_no_encoders,encoder features,-0.0005628232117408322,-0.0031293056772389648,0.0018884632819708268
+fusion,fusion_shuffled_encoders,encoder features against shuffled,0.0011279421677380865,-0.0019839624118520634,0.004265887633259813
+fusion_shuffled_encoders,fusion_no_encoders,guardrail: shuffled encoder features must not help,-0.0016907653794789187,-0.003330401721205578,-2.234601174665438e-05
+fusion_motif_rules,motif_alone,the two fixed rules only,0.010270471276096737,0.003701049306244641,0.017936144512184463
+fusion,fusion_motif_rules,everything beyond the two fixed rules,0.00116819532130786,-0.0023489338645293783,0.00453788867791499
+fusion,P23 motif_plus_latent,against the P23 single-weight combination,0.006956912890480332,0.0005634477048419118,0.014506455860925437
+fusion,P23 motif_plus_rules,against the P23 single-weight combination,0.007538082463571624,0.0019824787410524227,0.013964547610256124

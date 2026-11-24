@@ -1,0 +1,55 @@
+{
+  "all_genuine: drop the member the substitute replaced (the list was not built from it)": {
+    "difference": -1.37,
+    "low": -1.79,
+    "high": -1.01,
+    "pathways": 746
+  },
+  "all_genuine: drop one of the other four": {
+    "difference": -2.24,
+    "low": -2.61,
+    "high": -1.91,
+    "pathways": 746
+  },
+  "all_genuine, other four only: drop the least plausible of the five": {
+    "difference": -3.68,
+    "low": -4.46,
+    "high": -2.97,
+    "pathways": 711
+  },
+  "all_genuine, other four only: drop the most plausible of the five": {
+    "difference": -1.23,
+    "low": -1.64,
+    "high": -0.85,
+    "pathways": 719
+  },
+  "hard: drop the substitute when it is the least plausible input": {
+    "difference": 1.56,
+    "low": 1.31,
+    "high": 1.84,
+    "pathways": 734
+  },
+  "hard: drop the substitute when it is NOT the least plausible input": {
+    "difference": 2.38,
+    "low": 1.79,
+    "high": 3.08,
+    "pathways": 435
+  },
+  "hard: drop the least plausible input when it is genuine": {
+    "difference": -4.02,
+    "low": -5.14,
+    "high": -3.06,
+    "pathways": 435
+  },
+  "hard: drop a genuine input (any)": {
+    "difference": -3.5,
+    "low": -3.92,
+    "high": -3.12,
+    "pathways": 746
+  },
+  "all_genuine: cost of dropping the least plausible minus cost of dropping the most plausible": {
+    "difference": -1.78,
+    "low": -2.37,
+    "high": -1.22
+  }
+}

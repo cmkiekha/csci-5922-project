@@ -1,0 +1,43 @@
+{
+  "change_when_dropping_input_by_plausibility_position": {
+    "note": "position 0 is the least plausible input, 4 the most plausible; change in Recall@20 in points versus the five-input score",
+    "all_genuine": {
+      "0": -3.093,
+      "1": -2.511,
+      "2": -2.025,
+      "3": -1.384,
+      "4": -1.315
+    },
+    "hard_genuine_inputs_only": {
+      "0": -4.02,
+      "1": -4.385,
+      "2": -3.616,
+      "3": -3.035,
+      "4": -2.918
+    },
+    "hard_substituted_input": {
+      "0": 1.557,
+      "1": 2.28,
+      "2": 2.229,
+      "3": 2.595,
+      "4": 1.224
+    }
+  },
+  "drop_least_plausible_on_hard": {
+    "removed_substitute": {
+      "share": 0.7623994638069705,
+      "change_points": 1.557
+    },
+    "removed_genuine": {
+      "change_points": -4.02
+    }
+  },
+  "is_a_substitute_present": {
+    "queries": 1492,
+    "auc_worst_log_rank": 0.8057302036239748,
+    "auc_gap_to_second": 0.6238688555225727,
+    "median_worst_rank_hard": 5190.999903679443,
+    "median_worst_rank_all_genuine": 584.0,
+    "share_all_genuine_with_an_input_ranked_beyond_1000": 0.4316353887399464
+  }
+}

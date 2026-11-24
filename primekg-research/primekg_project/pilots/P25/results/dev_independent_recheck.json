@@ -1,0 +1,134 @@
+{
+  "pathways": {
+    "n": 134,
+    "all_development": true,
+    "any_reserved": false,
+    "any_training": false,
+    "rows_per_arm": [
+      2412
+    ]
+  },
+  "recomputed": {
+    "hard: motif_alone recall": 47.819,
+    "hard: fusion minus motif_alone": {
+      "difference": 1.144,
+      "low": 0.501,
+      "high": 1.909
+    },
+    "hard: fusion_motif_rules minus motif_alone": {
+      "difference": 1.027,
+      "low": 0.362,
+      "high": 1.809
+    },
+    "hard: fusion_no_encoders minus motif_alone": {
+      "difference": 1.2,
+      "low": 0.53,
+      "high": 1.992
+    },
+    "hard: linear_pointwise minus motif_alone": {
+      "difference": 0.101,
+      "low": -0.605,
+      "high": 0.84
+    },
+    "hard: linear_pairwise minus motif_alone": {
+      "difference": 1.14,
+      "low": 0.453,
+      "high": 1.959
+    },
+    "clean: motif_alone recall": 52.049,
+    "clean: fusion minus motif_alone": {
+      "difference": 0.75,
+      "low": 0.162,
+      "high": 1.478
+    },
+    "clean: fusion_motif_rules minus motif_alone": {
+      "difference": 0.558,
+      "low": 0.06,
+      "high": 1.139
+    },
+    "clean: fusion_no_encoders minus motif_alone": {
+      "difference": 0.677,
+      "low": 0.099,
+      "high": 1.384
+    },
+    "clean: linear_pointwise minus motif_alone": {
+      "difference": -0.109,
+      "low": -0.713,
+      "high": 0.541
+    },
+    "clean: linear_pairwise minus motif_alone": {
+      "difference": 0.64,
+      "low": -0.002,
+      "high": 1.419
+    },
+    "hard: linear_pairwise minus linear_pointwise": {
+      "difference": 1.039,
+      "low": 0.555,
+      "high": 1.645
+    }
+  },
+  "agreement_with_analysis_points": {
+    "hard: fusion": {
+      "recheck": 1.144,
+      "analysis": 1.144
+    },
+    "hard: fusion_motif_rules": {
+      "recheck": 1.027,
+      "analysis": 1.027
+    },
+    "hard: fusion_no_encoders": {
+      "recheck": 1.2,
+      "analysis": 1.2
+    },
+    "hard: linear_pointwise": {
+      "recheck": 0.101,
+      "analysis": 0.101
+    },
+    "hard: linear_pairwise": {
+      "recheck": 1.14,
+      "analysis": 1.14
+    },
+    "clean: fusion": {
+      "recheck": 0.75,
+      "analysis": 0.75
+    },
+    "clean: fusion_motif_rules": {
+      "recheck": 0.558,
+      "analysis": 0.558
+    },
+    "clean: fusion_no_encoders": {
+      "recheck": 0.677,
+      "analysis": 0.677
+    },
+    "clean: linear_pointwise": {
+      "recheck": -0.109,
+      "analysis": -0.109
+    },
+    "clean: linear_pairwise": {
+      "recheck": 0.64,
+      "analysis": 0.64
+    }
+  },
+  "primary_by_pathway": {
+    "better": 61,
+    "worse": 36,
+    "equal": 37
+  },
+  "primary_by_overlap_group": {
+    "groups": 93,
+    "better": 49,
+    "worse": 28,
+    "equal": 16,
+    "two_sided_sign_test_p": 0.022033458764822118
+  },
+  "predictor_layers": [
+    "0.weight",
+    "0.bias",
+    "2.weight",
+    "2.bias"
+  ],
+  "rescored_from_saved_frozen_fusion": {
+    "rows": 2412,
+    "hit_mismatches": 0
+  }
+}
