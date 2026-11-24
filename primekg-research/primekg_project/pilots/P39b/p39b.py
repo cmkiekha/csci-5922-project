@@ -220,7 +220,7 @@ def outer() -> None:
 def interval(d: pd.Series, groups: pd.Series) -> list[float]:
     sums, counts = d.groupby(groups).sum().to_numpy(), d.groupby(groups).size().to_numpy()
     idx = np.random.default_rng(20261119).integers(len(sums), size=(5000, len(sums)))
-    return [round(float(v), 3) for v in (d.mean(), *np.quantile(sums[idx].sum(1) / counts[idx].sum(1), [0.025, 0.975]))]
+    return [round(float(v), 4) for v in (d.mean(), *np.quantile(sums[idx].sum(1) / counts[idx].sum(1), [0.025, 0.975]))]
 
 
 def analyse() -> None:

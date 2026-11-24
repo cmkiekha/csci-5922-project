@@ -130,6 +130,25 @@ write("tab_input", "What the wrong input costs. Paired differences in Recall@20 
       "tab:input", "\\begin{tabular}{@{}lll@{}}\\toprule\nIntervention & One input wrong & All inputs genuine \\\\\\midrule",
       [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, arm in cost for h, c in [both(R, arm, "base", 1, "condition")]])
 
+# Table 6: messages among the candidates, once the five-fold confirmation has been run
+C = "P39b/results/contrasts.csv"
+message_points = []
+if (PILOTS / C).exists():
+    messages = [("Real messages against the retained system", both(C, "real", "current", 1, "condition")),
+                ("Messages off against the retained system", both(C, "off", "current", 1, "condition")),
+                ("Random neighbours against the retained system", both(C, "random", "current", 1, "condition")),
+                ("\\midrule\nReal messages against messages off", both(C, "real", "off", 1, "condition")),
+                ("Real messages against random neighbours", both(C, "real", "random", 1, "condition"))]
+    write("tab_messages", "Messages among the 256 candidates. A network of 666 weights lets each candidate read its closest fellow candidates "
+          "under direct interaction, shared function and shared pathway, and adds a correction to the retained system's score (reference seed 11). "
+          "The two controls are the same network trained and tested with the messages switched off, or with neighbours drawn at random. "
+          "Paired differences in Recall@20 (points) over five folds.",
+          "tab:messages", "\\begin{tabular}{@{}lll@{}}\\toprule\nComparison & One input wrong & All inputs genuine \\\\\\midrule",
+          [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, (h, c) in messages])
+    message_points = [("Messages among the candidates", lookup(C, dict(condition="hard", left="real", right="current"))),
+                      ("Same network, messages off", lookup(C, dict(condition="hard", left="off", right="current"))),
+                      ("Same network, random neighbours", lookup(C, dict(condition="hard", left="random", right="current")))]
+
 # Figure: matched contrasts on hard input
 points = [("Add path evidence", lookup(E, dict(input="hard", left="evidence_by_clue", right="baseline"), 100)),
           ("Same scorer, scrambled evidence", lookup(E, dict(input="hard", left="evidence_scrambled", right="baseline"), 100)),
@@ -141,6 +160,7 @@ points = [("Add path evidence", lookup(E, dict(input="hard", left="evidence_by_c
           ("Joint training, not frozen components", lookup(J, dict(input="hard", left="joint_late", right="evidence_by_clue"), 100)),
           ("Scorer refitted on the longer list", lookup(W, dict(input="hard", left="C", right="B"), 100)),
           ("Learned reliability of each input", lookup(R, dict(condition="hard", left="learned", right="base")))]
+points[6:6] = message_points
 n = len(points)
 labels = ",".join("{" + label + "}" for label, _ in reversed(points))
 coords = {True: [], False: []}

@@ -39,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-Biological pathways are recorded incompletely, and the proteins a researcher starts from may include one that does not belong. We study pathway completion under these conditions: given five proteins, one of which may be wrong, rank the remaining proteins of a knowledge graph so that the pathway's other recorded members appear among the first twenty. On a reduced PrimeKG graph of protein interactions, molecular functions and pathway memberships, we group overlapping pathways, remove every held-out membership before any computation, and build a ranking system in stages, measuring each stage against a matched alternative on 746 pathways. Adding a partly fine-tuned pretrained graph network (MOTIF) to two fixed graph rules raises Recall@20 by 6.0 points. Explicit path evidence read by a 457-parameter scorer adds 1.0 point, and the same scorer given another candidate's evidence adds nothing. A longer candidate list adds 0.5 points. The resulting system recovers 46.1\% of hidden members with one wrong input and 49.8\% with none, against a chance level of 0.2\% and an attainable maximum of 79.4\%. Two analyses isolate what the system uses. Keeping each supplied protein's signal separate inside a graph network adds 0.13 points over merging them. Deleting one record on a prediction's heaviest path removes that prediction from the first twenty in 82\% of cases, against 13\% for a matched record. Learned candidate selection, learned input reliability, joint training and latent prediction did not improve on the system under the same controls. All results are cross-fitted on training pathways; 125 reserved pathways remain unopened for confirmation.
+Biological pathways are recorded incompletely, and the proteins a researcher starts from may include one that does not belong. We study pathway completion under these conditions: given five proteins, one of which may be wrong, rank the remaining proteins of a knowledge graph so that the pathway's other recorded members appear among the first twenty. On a reduced PrimeKG graph of protein interactions, molecular functions and pathway memberships, we group overlapping pathways, remove every held-out membership before any computation, and build a ranking system in stages, measuring each stage against a matched alternative on 746 pathways. Adding a partly fine-tuned pretrained graph network (MOTIF) to two fixed graph rules raises Recall@20 by 6.0 points. Explicit path evidence read by a 457-parameter scorer adds 1.0 point, and the same scorer given another candidate's evidence adds nothing. A longer candidate list adds 0.5 points. The resulting system recovers 46.1\% of hidden members with one wrong input and 49.8\% with none, against a chance level of 0.2\% and an attainable maximum of 79.4\%. Matched controls isolate two changes inside a network: keeping each supplied protein's signal separate adds 0.13 points over merging them, and letting the candidates exchange messages along recorded relations adds 0.36 points, a gain that disappears when the messages are switched off or the neighbours are drawn at random. Deleting one record on a prediction's heaviest path removes that prediction from the first twenty in 82\% of cases, against 13\% for a matched record. Learned candidate selection, learned input reliability, joint training and latent prediction did not improve on the system under the same controls. All results are cross-fitted on training pathways; 125 reserved pathways remain unopened for confirmation.
 \end{abstract}
 
 \section{Introduction}
@@ -63,7 +63,7 @@ The ingredients are established. Degree-weighted path features~\cite{hetionet}, 
 \begin{itemize}
   \item A pathway-completion task with one deliberately wrong input, a protocol that removes held-out memberships before every computation, and reference points for reading Recall@20 (Section~\ref{sec:methods}).
   \item A staged system in which each component's contribution is measured: 6.03 points for the network over the rules, 1.03 for path evidence and 0.46 for a longer candidate list (Table~\ref{tab:results}).
-  \item Experiments that isolate one change at a time: evidence against scrambled evidence, kinds of path, separate against merged input signals inside a graph network, and deletion of the records behind a prediction (Tables~\ref{tab:evidence} and~\ref{tab:network}).
+  \item Experiments that isolate one change at a time: evidence against scrambled evidence, kinds of path, separate against merged input signals inside a graph network, messages among the candidates against the same network without them, and deletion of the records behind a prediction (Tables~\ref{tab:evidence}, \ref{tab:network} and~\ref{tab:messages}).
   \item Negative results reported under the same controls, including learned candidate selection, learned input reliability and joint training (Table~\ref{tab:negative}).
 \end{itemize}
 
@@ -218,7 +218,7 @@ The retained system widens the candidate list with unchanged weights and gains 0
 The deletion test provides a different kind of evidence. Deleting three records selected by the trained attribution rule lowers the standardized candidate margin by 1.07 units more than its matched control (1.02--1.13); 94\% of selected candidates leave the top 20, compared with 14\% under matched deletion. These are score-margin and rank-dependence outcomes, not recall gains or estimates of database-error prevalence. The simpler path-weight selector is supported by its own matched comparison and is retained for subsequent explanation work.
 
 \begin{figure}[t]\centering\resizebox{\linewidth}{!}{\input{figures/contrasts}}
-\caption{What matched experiments add with one input wrong. Each row compares two systems that differ in one respect; bars are paired 95\% intervals over pathway groups. Circles mark intervals above zero. Path evidence helps only when it belongs to the candidate, and the single positive change inside a network is keeping the supplied proteins' signals separate.}
+\caption{What matched experiments add with one input wrong. Each row compares two systems that differ in one respect; bars are paired 95\% intervals over pathway groups. Circles mark intervals above zero. Path evidence helps only when it belongs to the candidate. Inside a network, two changes help: keeping the supplied proteins' signals separate, and messages among the candidates, which gain nothing when switched off or sent between random candidates.}
 \label{fig:contrasts}
 \end{figure}
 
@@ -231,6 +231,15 @@ Keeping the signals separate gains 0.13 points with one input wrong (Table~\ref{
 
 \input{tables/tab_network}
 
+\subsection{Messages among the candidates}
+\label{sec:messages}
+
+The retained system scores each candidate on its own. A second network tests whether candidates should inform one another. Each of the 256 candidates reads up to eight fellow candidates under each of three relations (direct interaction, shared molecular functions and shared visible pathways), and a network of 666 weights turns what it receives, over two rounds, into a bounded correction to the retained system's score. The correction starts at zero. Two controls are the same network trained and tested with the messages switched off, or with each candidate's neighbours drawn at random. The comparisons, the interval and the decision rule were fixed before the run.
+
+With one input wrong the network gains 0.36 points over the retained system (Table~\ref{tab:messages}). Trained without messages it gains 0.05 points, and with random neighbours 0.09; the network with real messages exceeds each control with an interval above zero. The gain therefore requires messages, and requires them to travel along recorded biological relations. With all inputs genuine no gain over the retained system is shown, although the network remains above both controls. The gain varies between folds from 0.11 to 0.80 points, so an estimate from a single fold can be twice the five-fold value. This experiment uses one of the retained system's three seeds as its reference; the system reported in Table~\ref{tab:results} is unchanged.
+
+\input{tables/tab_messages}
+
 \subsection{What the wrong input costs}
 \label{sec:input}
 
@@ -241,11 +250,10 @@ Telling the retained system which supplied protein is wrong, and giving that pro
 \subsection{Ideas that did not improve the system}
 \label{sec:negative}
 
-Table~\ref{tab:negative} lists changes that were tested under the same protocol and did not improve the retained system. In addition, a small trained selector over all eligible proteins placed fewer hidden members on the candidate list than the two rules did, and latent-prediction objectives gave no advantage over matched controls. These results narrow the search: with the ranking network frozen, changes to candidate selection and to the weighting of inputs have not helped, while the one positive architectural effect (Section~\ref{sec:network}) came from how the network processes the supplied proteins.
+Table~\ref{tab:negative} lists changes that were tested under the same protocol and did not improve the retained system. In addition, a small trained selector over all eligible proteins placed fewer hidden members on the candidate list than the two rules did, and latent-prediction objectives gave no advantage over matched controls. These results narrow the search: with the ranking network frozen, changes to candidate selection and to the weighting of inputs have not helped, while the two positive architectural effects (Sections~\ref{sec:network} and~\ref{sec:messages}) came from how a network processes the supplied proteins and the candidates.
 
 \input{tables/tab_negative}
 
-% TODO (pending the five-fold confirmation, P39b): a subsection on messages exchanged among the candidates.
 
 \section{Interpretation, limitations and next architecture}
 The strongest finding is the value of adapted graph reasoning over learned combinations of the two rules. The next contribution is smaller but mechanistically more specific: retaining path kind and source improves ranking beyond the backbone and rules, and exchanged evidence fails to reproduce that gain. The architectural null results are informative because they direct effort toward unresolved limitations rather than imply that adding complexity is beneficial.
