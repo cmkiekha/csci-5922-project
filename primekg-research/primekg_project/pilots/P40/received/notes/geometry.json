@@ -1,0 +1,41 @@
+{
+  "n_training_queries": 2438,
+  "input_width": 64,
+  "held_queries": 544,
+  "retained_variance": 0.628186162043156,
+  "first_pc_fraction": 0.07168834400838918,
+  "path": 127598,
+  "draw": 20,
+  "condition": "hard",
+  "first_five_clue_means": [
+    0.0,
+    -0.051639776676893234,
+    0.0,
+    -0.051639776676893234,
+    0.0
+  ],
+  "first_five_pc_scores": [
+    0.0037103857682614996,
+    -0.09893965299487428,
+    -0.06450781645082398,
+    -0.029831145998409726,
+    0.21883358239632944
+  ],
+  "held_code_geometry": [
+    {
+      "seed": 11,
+      "pc1_fraction": 0.9873977016872773,
+      "effective_rank": 1.0805886600411003
+    },
+    {
+      "seed": 17,
+      "pc1_fraction": 0.9966075436438735,
+      "effective_rank": 1.0271484885027349
+    },
+    {
+      "seed": 31,
+      "pc1_fraction": 0.9981990029043726,
+      "effective_rank": 1.0168077611662043
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+condition,ref,rankings,swaps,new_hits,lost_hits
+clean,current,1416,3500,823,646
+clean,disabled,1416,3015,573,544
+clean,once,1416,1430,266,272
+clean,shuffled,1416,3096,684,571
+hard,current,1416,3667,816,570
+hard,disabled,1416,3098,593,529
+hard,once,1416,1517,283,248
+hard,shuffled,1416,3104,716,517
+omit3,current,354,927,197,142
+omit3,disabled,354,806,137,146
+omit3,once,354,369,61,61
+omit3,shuffled,354,816,176,132
+omit4,current,354,939,226,171
+omit4,disabled,354,797,158,172
+omit4,once,354,377,81,82
+omit4,shuffled,354,809,203,148
