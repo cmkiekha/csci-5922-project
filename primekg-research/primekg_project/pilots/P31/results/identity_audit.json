@@ -1,0 +1,27 @@
+{
+  "scope": "clue draw 20, hard input, three seeds, 746 training pathways; system A = today's list, system B = 256-candidate rule list, same frozen scorer",
+  "counts": {
+    "hidden": 57594,
+    "hits_a": 20220,
+    "hits_b": 20453,
+    "kept": 19189,
+    "lost": 1031,
+    "gained_from_todays_list": 613,
+    "gained_from_newly_listed": 651,
+    "top20_b_newly_listed_members": 651,
+    "top20_b_newly_listed_nonmembers": 2316
+  },
+  "net_change_in_hits": 233,
+  "net_reduction_among_todays_list_members": 418,
+  "recall_points": {
+    "lost": 1.595163956901668,
+    "gained_from_todays_list": 1.0317717766197148,
+    "gained_from_newly_listed": 1.3370410652823568,
+    "net": 0.7736488850004108
+  },
+  "share_of_top20_slots_in_b": {
+    "newly_listed_members": 0.014544235924932977,
+    "newly_listed_nonmembers": 0.051742627345844505
+  },
+  "note": "Descriptive, from scores saved by P30. A member is 'lost' if it is in A's top 20 and not in B's, and 'gained' if the reverse."
+}

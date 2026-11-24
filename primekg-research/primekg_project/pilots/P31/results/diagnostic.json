@@ -1,0 +1,25 @@
+{
+  "recall_today": 0.451090814749565,
+  "recall_wide_scores_only_todays_proteins_compete": 0.4518591036555473,
+  "recall_wide_scores_all_256_compete": 0.4588273035995691,
+  "share_of_todays_proteins_on_the_wide_list": 1.0,
+  "changed_context_and_scaling": {
+    "estimate": 0.0007682889059823147,
+    "low": -0.0017966207676428233,
+    "high": 0.0034083915852293396,
+    "pathways": 746
+  },
+  "more_proteins_competing_under_identical_scores": {
+    "estimate": 0.006968199944021719,
+    "low": 0.004126234811690895,
+    "high": 0.0102486777496745,
+    "pathways": 746
+  },
+  "total": {
+    "estimate": 0.007736488850004035,
+    "low": 0.003865124932230604,
+    "high": 0.012032835612332508,
+    "pathways": 746
+  },
+  "note": "Descriptive. Clue draw 20, hard input, three seeds, 746 pathways. Decides nothing."
+}
