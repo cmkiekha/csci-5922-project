@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P34 and P34b (keeping the five inputs' signals separate).** This page states only what stands now. It
+**Last updated 23 November 2026, after P34, P34b and the review of P37.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -84,6 +84,7 @@ still use the permitted pathway records.
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
 | Rules that detect and remove the wrong clue | Gain on hard input, loss on clean input | P25 |
 | A learned estimate of each supplied protein's reliability, used as a weight in the rules, the network's query links and the evidence pooling; nothing retrained | −0.29 [−0.45, −0.14] hard; −0.85 [−1.04, −0.69] clean | P33 |
+| A trained selector over all proteins using pathway co-membership, lists ordered by the frozen ranker (external pilot, one fold of five, reviewed from its results) | −0.52 [−1.00, +0.03] hard; no gain shown | P37 |
 
 ## What the wrong input costs (P33)
 
