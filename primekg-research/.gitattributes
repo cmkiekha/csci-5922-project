@@ -1,0 +1,5 @@
+# These three files use CRLF line endings. Store them exactly as supplied so they
+# keep matching PAYLOAD_SHA256SUMS.txt (the repository root sets "* text=auto").
+docs/Experiment_Register.csv -text
+validation/top20.csv -text
+validation/training_log.csv -text

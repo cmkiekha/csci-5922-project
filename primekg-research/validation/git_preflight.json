@@ -1,0 +1,42 @@
+{
+  "files": 249,
+  "bytes": 17355101,
+  "over_100_MiB": [],
+  "over_50_MiB": [],
+  "credential_filenames": [],
+  "largest_files": [
+    [
+      "primekg-research/primekg_project/pilots/P21/results/predictions.csv",
+      1489672
+    ],
+    [
+      "primekg-research/motif_stage3/data/pilot/edges.npz",
+      1149821
+    ],
+    [
+      "primekg-research/motif_stage3/prior_results/predictions.csv",
+      789607
+    ],
+    [
+      "primekg-research/docs/PrimeKG_MOTIF_Experiments_P18_P20.html",
+      723050
+    ],
+    [
+      "primekg-research/motif_stage3/PrimeKG_MOTIF_Experiments_P18_P20.html",
+      720318
+    ],
+    [
+      "primekg-research/docs/MOTIF_Explained_Models_Data_and_Experiments.pdf",
+      661847
+    ],
+    [
+      "primekg-research/docs/MOTIF_Explained_Models_Data_and_Experiments.html",
+      652866
+    ],
+    [
+      "primekg-research/primekg_project/pilots/P22/technical_attempt_01/results/predictions.csv",
+      627861
+    ]
+  ],
+  "scope": "Current tracked plus non-ignored untracked files; does not inspect past commits or all credential patterns."
+}

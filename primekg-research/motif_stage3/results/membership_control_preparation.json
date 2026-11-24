@@ -1,0 +1,8 @@
+{
+  "training_queries": 2984,
+  "changed_graphs": 1493,
+  "membership_edges_preserved": true,
+  "edge_counts_matched": true,
+  "seconds": 19.733143137999832,
+  "scope": "Follow-up sensitivity control after P19, not its original primary comparator"
+}

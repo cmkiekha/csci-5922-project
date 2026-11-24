@@ -1,0 +1,613 @@
+{
+  "pathway_primekg_index": 62376,
+  "condition": "hard",
+  "clue_primekg_indices": [
+    5891,
+    4997,
+    8296,
+    7811,
+    2301
+  ],
+  "supplied_clue_positions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "candidate_count": 104,
+  "hidden_count": 29,
+  "models": [
+    {
+      "model": "merged",
+      "hits": 17,
+      "recall": 0.5862068965517241,
+      "top20": [
+        {
+          "rank": 1,
+          "protein_primekg_index": 5099,
+          "score": 3.427438497543335,
+          "name": "ATP6V1A",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 2,
+          "protein_primekg_index": 3897,
+          "score": 3.4230356216430664,
+          "name": "ATP6V1F",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 3,
+          "protein_primekg_index": 9370,
+          "score": 3.4151196479797363,
+          "name": "ATP6V1E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 4,
+          "protein_primekg_index": 246,
+          "score": 3.0343265533447266,
+          "name": "ATP6V1B2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 5,
+          "protein_primekg_index": 2091,
+          "score": 2.5633416175842285,
+          "name": "ATP6V0D1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 6,
+          "protein_primekg_index": 1898,
+          "score": 2.483152389526367,
+          "name": "ATP6V1G1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 7,
+          "protein_primekg_index": 3427,
+          "score": 2.454728126525879,
+          "name": "ATP6V1C1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 8,
+          "protein_primekg_index": 3937,
+          "score": 2.2457070350646973,
+          "name": "ATP6V0A2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 9,
+          "protein_primekg_index": 9303,
+          "score": 1.8789492845535278,
+          "name": "ATP6V1G2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 10,
+          "protein_primekg_index": 12231,
+          "score": 1.7008143663406372,
+          "name": "ATP6V0D2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 11,
+          "protein_primekg_index": 97,
+          "score": 1.6246594190597534,
+          "name": "ATP6AP2",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 12,
+          "protein_primekg_index": 7803,
+          "score": 1.572927713394165,
+          "name": "ATP6V1E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 13,
+          "protein_primekg_index": 6662,
+          "score": 1.547780156135559,
+          "name": "TCIRG1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 14,
+          "protein_primekg_index": 2458,
+          "score": 1.0892620086669922,
+          "name": "ATP6V0A1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 15,
+          "protein_primekg_index": 5816,
+          "score": 0.9408159852027893,
+          "name": "ATP6V0E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 16,
+          "protein_primekg_index": 1103,
+          "score": 0.17985518276691437,
+          "name": "ATP6V0C",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 17,
+          "protein_primekg_index": 13137,
+          "score": -0.4428742825984955,
+          "name": "SLC30A5",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 18,
+          "protein_primekg_index": 57770,
+          "score": -0.4932149648666382,
+          "name": "ATP6V0E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 19,
+          "protein_primekg_index": 2268,
+          "score": -0.6177259087562561,
+          "name": "ATP6V0B",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 20,
+          "protein_primekg_index": 8638,
+          "score": -0.7898899912834167,
+          "name": "ATP6AP1",
+          "recorded_hidden_member": false
+        }
+      ]
+    },
+    {
+      "model": "gate",
+      "hits": 18,
+      "recall": 0.6206896551724138,
+      "top20": [
+        {
+          "rank": 1,
+          "protein_primekg_index": 5099,
+          "score": 5.784628868103027,
+          "name": "ATP6V1A",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 2,
+          "protein_primekg_index": 9370,
+          "score": 5.755777359008789,
+          "name": "ATP6V1E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 3,
+          "protein_primekg_index": 3897,
+          "score": 5.696415901184082,
+          "name": "ATP6V1F",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 4,
+          "protein_primekg_index": 246,
+          "score": 5.541872978210449,
+          "name": "ATP6V1B2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 5,
+          "protein_primekg_index": 2091,
+          "score": 4.932056427001953,
+          "name": "ATP6V0D1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 6,
+          "protein_primekg_index": 3937,
+          "score": 4.682919502258301,
+          "name": "ATP6V0A2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 7,
+          "protein_primekg_index": 1898,
+          "score": 4.503105163574219,
+          "name": "ATP6V1G1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 8,
+          "protein_primekg_index": 3427,
+          "score": 4.4198408126831055,
+          "name": "ATP6V1C1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 9,
+          "protein_primekg_index": 97,
+          "score": 4.13835334777832,
+          "name": "ATP6AP2",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 10,
+          "protein_primekg_index": 6662,
+          "score": 4.120939254760742,
+          "name": "TCIRG1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 11,
+          "protein_primekg_index": 2458,
+          "score": 4.038979530334473,
+          "name": "ATP6V0A1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 12,
+          "protein_primekg_index": 9303,
+          "score": 3.9780426025390625,
+          "name": "ATP6V1G2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 13,
+          "protein_primekg_index": 12231,
+          "score": 3.78060245513916,
+          "name": "ATP6V0D2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 14,
+          "protein_primekg_index": 7803,
+          "score": 3.714165687561035,
+          "name": "ATP6V1E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 15,
+          "protein_primekg_index": 5816,
+          "score": 3.068246841430664,
+          "name": "ATP6V0E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 16,
+          "protein_primekg_index": 1103,
+          "score": 2.768308639526367,
+          "name": "ATP6V0C",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 17,
+          "protein_primekg_index": 13137,
+          "score": 2.3594985008239746,
+          "name": "SLC30A5",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 18,
+          "protein_primekg_index": 57770,
+          "score": 1.8979518413543701,
+          "name": "ATP6V0E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 19,
+          "protein_primekg_index": 2268,
+          "score": 1.8931925296783447,
+          "name": "ATP6V0B",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 20,
+          "protein_primekg_index": 58267,
+          "score": 1.6898330450057983,
+          "name": "ATP6V1G3",
+          "recorded_hidden_member": true
+        }
+      ],
+      "clue_weights_top20": [
+        [
+          0.2273888736963272,
+          0.05607995763421059,
+          0.2489243447780609,
+          0.2388731688261032,
+          0.22873364388942719
+        ],
+        [
+          0.2393999844789505,
+          0.05466091260313988,
+          0.2041446715593338,
+          0.24157291650772095,
+          0.2602214813232422
+        ],
+        [
+          0.2441636174917221,
+          0.05362654849886894,
+          0.28380513191223145,
+          0.19196942448616028,
+          0.2264353334903717
+        ],
+        [
+          0.22062373161315918,
+          0.05709540843963623,
+          0.23297180235385895,
+          0.1966167688369751,
+          0.29269230365753174
+        ],
+        [
+          0.25012511014938354,
+          0.06619642674922943,
+          0.26494887471199036,
+          0.18480230867862701,
+          0.23392724990844727
+        ],
+        [
+          0.27185434103012085,
+          0.07050778716802597,
+          0.2126695066690445,
+          0.22820442914962769,
+          0.2167639583349228
+        ],
+        [
+          0.2318335920572281,
+          0.0669335275888443,
+          0.25651922821998596,
+          0.2571161687374115,
+          0.18759748339653015
+        ],
+        [
+          0.2536754608154297,
+          0.06868808716535568,
+          0.25986427068710327,
+          0.2307361662387848,
+          0.18703599274158478
+        ],
+        [
+          0.2389289140701294,
+          0.07736966013908386,
+          0.1868744194507599,
+          0.23554518818855286,
+          0.2612818479537964
+        ],
+        [
+          0.2611492872238159,
+          0.07165545225143433,
+          0.22464634478092194,
+          0.20732679963111877,
+          0.23522214591503143
+        ],
+        [
+          0.3078933358192444,
+          0.0782131776213646,
+          0.2019144892692566,
+          0.186263307929039,
+          0.22571566700935364
+        ],
+        [
+          0.22086890041828156,
+          0.07688722014427185,
+          0.23396112024784088,
+          0.2693060636520386,
+          0.19897671043872833
+        ],
+        [
+          0.2975764572620392,
+          0.08023998141288757,
+          0.2098885178565979,
+          0.18785127997398376,
+          0.22444377839565277
+        ],
+        [
+          0.2124043107032776,
+          0.08166906237602234,
+          0.2194923609495163,
+          0.27890172600746155,
+          0.20753253996372223
+        ],
+        [
+          0.24479715526103973,
+          0.0843803808093071,
+          0.222703218460083,
+          0.20484739542007446,
+          0.2432718276977539
+        ],
+        [
+          0.2607799470424652,
+          0.08983621746301651,
+          0.2449353039264679,
+          0.1966584175825119,
+          0.20779012143611908
+        ],
+        [
+          0.2574813663959503,
+          0.0896039828658104,
+          0.19130557775497437,
+          0.18566381931304932,
+          0.2759453058242798
+        ],
+        [
+          0.21810884773731232,
+          0.0832618996500969,
+          0.24106542766094208,
+          0.22944799065589905,
+          0.22811588644981384
+        ],
+        [
+          0.220562145113945,
+          0.10124969482421875,
+          0.28265470266342163,
+          0.22273962199687958,
+          0.17279379069805145
+        ],
+        [
+          0.23513120412826538,
+          0.08771997690200806,
+          0.25427889823913574,
+          0.24347276985645294,
+          0.17939718067646027
+        ]
+      ]
+    },
+    {
+      "model": "global",
+      "hits": 18,
+      "recall": 0.6206896551724138,
+      "top20": [
+        {
+          "rank": 1,
+          "protein_primekg_index": 5099,
+          "score": 7.876197814941406,
+          "name": "ATP6V1A",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 2,
+          "protein_primekg_index": 3897,
+          "score": 7.536340713500977,
+          "name": "ATP6V1F",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 3,
+          "protein_primekg_index": 9370,
+          "score": 7.507309436798096,
+          "name": "ATP6V1E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 4,
+          "protein_primekg_index": 246,
+          "score": 7.156292915344238,
+          "name": "ATP6V1B2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 5,
+          "protein_primekg_index": 2091,
+          "score": 5.875434875488281,
+          "name": "ATP6V0D1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 6,
+          "protein_primekg_index": 1898,
+          "score": 5.274664878845215,
+          "name": "ATP6V1G1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 7,
+          "protein_primekg_index": 3427,
+          "score": 5.0417070388793945,
+          "name": "ATP6V1C1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 8,
+          "protein_primekg_index": 3937,
+          "score": 4.992500305175781,
+          "name": "ATP6V0A2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 9,
+          "protein_primekg_index": 6662,
+          "score": 4.434420108795166,
+          "name": "TCIRG1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 10,
+          "protein_primekg_index": 9303,
+          "score": 4.307326793670654,
+          "name": "ATP6V1G2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 11,
+          "protein_primekg_index": 7803,
+          "score": 3.861621856689453,
+          "name": "ATP6V1E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 12,
+          "protein_primekg_index": 97,
+          "score": 3.7346224784851074,
+          "name": "ATP6AP2",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 13,
+          "protein_primekg_index": 2458,
+          "score": 3.7157721519470215,
+          "name": "ATP6V0A1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 14,
+          "protein_primekg_index": 12231,
+          "score": 3.6044559478759766,
+          "name": "ATP6V0D2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 15,
+          "protein_primekg_index": 5816,
+          "score": 2.517803907394409,
+          "name": "ATP6V0E1",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 16,
+          "protein_primekg_index": 1103,
+          "score": 1.570920705795288,
+          "name": "ATP6V0C",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 17,
+          "protein_primekg_index": 13137,
+          "score": 0.4744662642478943,
+          "name": "SLC30A5",
+          "recorded_hidden_member": false
+        },
+        {
+          "rank": 18,
+          "protein_primekg_index": 2268,
+          "score": 0.11333942413330078,
+          "name": "ATP6V0B",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 19,
+          "protein_primekg_index": 57770,
+          "score": -0.15989726781845093,
+          "name": "ATP6V0E2",
+          "recorded_hidden_member": true
+        },
+        {
+          "rank": 20,
+          "protein_primekg_index": 58267,
+          "score": -0.47999078035354614,
+          "name": "ATP6V1G3",
+          "recorded_hidden_member": true
+        }
+      ]
+    }
+  ],
+  "pathway_name": "ROS and RNS production in phagocytes",
+  "clue_names": [
+    "ATP6V1D",
+    "MST1",
+    "ATP6V1H",
+    "ATP6V1C2",
+    "ATP6V1B1"
+  ]
+}

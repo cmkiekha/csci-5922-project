@@ -1,0 +1,14 @@
+{
+  "purpose": "Test whether the P19 family-deletion advantage persists when random deletion preserves all background pathway memberships.",
+  "timing": "Development follow-up specified after P19 results in the implementation before preparation; this record was saved while preparation was running, before any fit or evaluation of this arm.",
+  "control": "Delete only PPI and molecular-function links at random, matched to original family-arm message-edge count. Preserve all membership and query links, PPI symmetry and reciprocal roles.",
+  "seeds": [
+    11,
+    17,
+    31
+  ],
+  "schedule": "Same four epochs, clue draws, initial weights, optimizer and paired training order.",
+  "primary_followup": "family_drop minus random_bio_drop averaged across no_ppi and no_functions on draw110.",
+  "evaluation": "All original development conditions, no reserved predictions.",
+  "interpretation": "Sensitivity analysis, not independent confirmation or replacement of the original P19 comparison."
+}

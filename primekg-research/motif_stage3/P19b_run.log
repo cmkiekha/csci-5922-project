@@ -1,0 +1,17 @@
+{'arm': 'random_bio_drop', 'seed': 11, 'epoch': 1, 'draw': 20, 'loss': 0.3588122940459728, 'updates': 742, 'skipped': 4, 'seconds': 3.0271107449998453}
+{'arm': 'random_bio_drop', 'seed': 17, 'epoch': 1, 'draw': 20, 'loss': 0.35936602100860476, 'updates': 742, 'skipped': 4, 'seconds': 3.243150018999586}
+{'arm': 'random_bio_drop', 'seed': 31, 'epoch': 1, 'draw': 20, 'loss': 0.3586589793155015, 'updates': 742, 'skipped': 4, 'seconds': 3.407519332999982}
+{'arm': 'random_bio_drop', 'seed': 11, 'epoch': 2, 'draw': 21, 'loss': 0.2962681028258929, 'updates': 742, 'skipped': 4, 'seconds': 4.109893955000189}
+{'arm': 'random_bio_drop', 'seed': 17, 'epoch': 2, 'draw': 21, 'loss': 0.29649406223529023, 'updates': 742, 'skipped': 4, 'seconds': 4.146145739000531}
+{'arm': 'random_bio_drop', 'seed': 31, 'epoch': 2, 'draw': 21, 'loss': 0.2971456191170524, 'updates': 742, 'skipped': 4, 'seconds': 4.018080040000314}
+{'arm': 'random_bio_drop', 'seed': 11, 'epoch': 3, 'draw': 22, 'loss': 0.3008630351877671, 'updates': 740, 'skipped': 6, 'seconds': 4.528933847999724}
+{'arm': 'random_bio_drop', 'seed': 17, 'epoch': 3, 'draw': 22, 'loss': 0.29958159962096376, 'updates': 740, 'skipped': 6, 'seconds': 4.2263560089995735}
+{'arm': 'random_bio_drop', 'seed': 31, 'epoch': 3, 'draw': 22, 'loss': 0.3007363833273081, 'updates': 740, 'skipped': 6, 'seconds': 4.201291675999528}
+{'arm': 'random_bio_drop', 'seed': 11, 'epoch': 4, 'draw': 23, 'loss': 0.28504772257441896, 'updates': 741, 'skipped': 5, 'seconds': 4.051819569000145}
+{'arm': 'random_bio_drop', 'seed': 17, 'epoch': 4, 'draw': 23, 'loss': 0.28363609011190744, 'updates': 741, 'skipped': 5, 'seconds': 4.167321636999986}
+{'arm': 'random_bio_drop', 'seed': 31, 'epoch': 4, 'draw': 23, 'loss': 0.2846774068439829, 'updates': 741, 'skipped': 5, 'seconds': 4.780904958000065}
+evaluated hard 402 queries for ['random_bio_drop']
+evaluated clean 402 queries for ['random_bio_drop']
+evaluated three_clues 134 queries for ['random_bio_drop']
+evaluated no_ppi 134 queries for ['random_bio_drop']
+evaluated no_functions 134 queries for ['random_bio_drop']

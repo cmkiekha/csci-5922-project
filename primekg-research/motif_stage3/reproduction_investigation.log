@@ -1,0 +1,14 @@
+                           mismatch  new_mean  old_mean
+mode         condition                                 
+frozen_motif clean              0.0  0.470186  0.470186
+             hard               0.0  0.417937  0.417937
+             no_functions       0.0  0.395316  0.395316
+             no_ppi             0.0  0.437191  0.437191
+             three_clues        0.0  0.377897  0.377897
+merged       clean              0.0  0.520554  0.520554
+             hard               0.0  0.477781  0.477781
+             no_functions       0.0  0.441524  0.441524
+             no_ppi             0.0  0.437813  0.437813
+             three_clues        0.0  0.425978  0.425978
+node mismatches 0 edge mismatches 0
+manifest order same True

@@ -1,0 +1,2 @@
+{'arm': 'rank_only', 'seed': 11, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.37165796242006666, 'auxiliary_loss': 0.8968836396856381, 'seconds': 4.999561434999123}
+{'arm': 'rank_only', 'seed': 17, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3706409428005089, 'auxiliary_loss': 0.8487872345673154, 'seconds': 4.4777599690005445}

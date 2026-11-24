@@ -1,0 +1,9 @@
+{
+  "explicit_operator_max_error": 4.76837158203125e-07,
+  "explicit_gradient_max_error": 1.9073486328125e-06,
+  "mean_gate_initial_error": 1.1920928955078125e-07,
+  "permutation_max_error": 1.1920928955078125e-07,
+  "overlap_group_rows_removed": 34,
+  "reserved_queries": 0,
+  "checks_passed": 8
+}

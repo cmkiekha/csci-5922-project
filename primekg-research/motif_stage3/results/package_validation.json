@@ -1,0 +1,7 @@
+{
+  "archive_payload_hashes_verified": 199,
+  "relocated_query_ranking_rows": 140,
+  "exact_rank_score_and_label_match": true,
+  "dependency": "Pinned upstream repository reused by local symlink; no new dependency download or training.",
+  "reserved_predictions": 0
+}

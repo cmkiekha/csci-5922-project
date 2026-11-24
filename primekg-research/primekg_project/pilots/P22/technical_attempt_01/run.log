@@ -1,0 +1,44 @@
+{'arm': 'rank_only', 'seed': 11, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.37165796242006666, 'auxiliary_loss': 0.8968836396856381, 'seconds': 4.391795100000309}
+{'arm': 'rank_only', 'seed': 17, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3706409428005089, 'auxiliary_loss': 0.8487872345673154, 'seconds': 4.370019859999957}
+{'arm': 'rank_only', 'seed': 31, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.36989634493278023, 'auxiliary_loss': 1.0848811636190585, 'seconds': 5.028887733000374}
+{'arm': 'latent_aligned', 'seed': 11, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3714325297134364, 'auxiliary_loss': 0.2551544172036678, 'seconds': 4.784940336001455}
+{'arm': 'latent_aligned', 'seed': 17, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.37041785389892856, 'auxiliary_loss': 0.260663938434685, 'seconds': 4.190068384999904}
+{'arm': 'latent_aligned', 'seed': 31, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3701159810193004, 'auxiliary_loss': 0.30015746444997277, 'seconds': 4.221607925001081}
+{'arm': 'latent_shuffled', 'seed': 11, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3714971572149424, 'auxiliary_loss': 0.26413418606037986, 'seconds': 4.54715615600071}
+{'arm': 'latent_shuffled', 'seed': 17, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.37042147330588326, 'auxiliary_loss': 0.2660189754403461, 'seconds': 4.350209840999014}
+{'arm': 'latent_shuffled', 'seed': 31, 'epoch': 1, 'updates': 742, 'ranking_loss': 0.3701179994325432, 'auxiliary_loss': 0.3075347292186964, 'seconds': 4.4067932320012915}
+{'arm': 'rank_only', 'seed': 11, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30194952879339515, 'auxiliary_loss': 0.9051521019415653, 'seconds': 5.442369355001574}
+{'arm': 'rank_only', 'seed': 17, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30164016693399975, 'auxiliary_loss': 0.8437015539471139, 'seconds': 5.102799225998751}
+{'arm': 'rank_only', 'seed': 31, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30180065901046293, 'auxiliary_loss': 1.1006984193908407, 'seconds': 5.216677297999922}
+{'arm': 'latent_aligned', 'seed': 11, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30219791812076663, 'auxiliary_loss': 0.08703915986846736, 'seconds': 5.354799136999645}
+{'arm': 'latent_aligned', 'seed': 17, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.3015902227686964, 'auxiliary_loss': 0.08315286533708902, 'seconds': 5.6868185860002995}
+{'arm': 'latent_aligned', 'seed': 31, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.3019559776038308, 'auxiliary_loss': 0.08601085540462047, 'seconds': 5.417415183999765}
+{'arm': 'latent_shuffled', 'seed': 11, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.302247906768333, 'auxiliary_loss': 0.11936247392379223, 'seconds': 5.437636995000503}
+{'arm': 'latent_shuffled', 'seed': 17, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30157022616472046, 'auxiliary_loss': 0.11934745642653805, 'seconds': 5.277511031999893}
+{'arm': 'latent_shuffled', 'seed': 31, 'epoch': 2, 'updates': 742, 'ranking_loss': 0.30209893069632926, 'auxiliary_loss': 0.11906118320420067, 'seconds': 5.026876141000685}
+{'arm': 'rank_only', 'seed': 11, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.2992184531484806, 'auxiliary_loss': 0.9087732031666195, 'seconds': 5.037085093999849}
+{'arm': 'rank_only', 'seed': 17, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29969807750344074, 'auxiliary_loss': 0.8497241603353093, 'seconds': 5.12018672799968}
+{'arm': 'rank_only', 'seed': 31, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29953969886551635, 'auxiliary_loss': 1.0922840141683896, 'seconds': 5.230516010999054}
+{'arm': 'latent_aligned', 'seed': 11, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29925520273642864, 'auxiliary_loss': 0.07213419670912395, 'seconds': 5.696249194999837}
+{'arm': 'latent_aligned', 'seed': 17, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29961838062028273, 'auxiliary_loss': 0.06620234784751265, 'seconds': 5.326555015999475}
+{'arm': 'latent_aligned', 'seed': 31, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.2995274836719791, 'auxiliary_loss': 0.06936810206926593, 'seconds': 5.3186997339998925}
+{'arm': 'latent_shuffled', 'seed': 11, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29935040954387165, 'auxiliary_loss': 0.11666163542654395, 'seconds': 5.540672072000234}
+{'arm': 'latent_shuffled', 'seed': 17, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.29947250487685606, 'auxiliary_loss': 0.11528398133912628, 'seconds': 5.118683941000199}
+{'arm': 'latent_shuffled', 'seed': 31, 'epoch': 3, 'updates': 740, 'ranking_loss': 0.2995582790519866, 'auxiliary_loss': 0.11526394336629354, 'seconds': 5.217012958000851}
+{'arm': 'rank_only', 'seed': 11, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.2892395262022009, 'auxiliary_loss': 0.9069507399723155, 'seconds': 5.705452352998691}
+{'arm': 'rank_only', 'seed': 17, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.290495715030518, 'auxiliary_loss': 0.8571611446513621, 'seconds': 5.257432241998686}
+{'arm': 'rank_only', 'seed': 31, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.28974053505010017, 'auxiliary_loss': 1.0930392795217496, 'seconds': 5.47080229599851}
+{'arm': 'latent_aligned', 'seed': 11, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.28927960165671995, 'auxiliary_loss': 0.06407069228036821, 'seconds': 5.357755107999765}
+{'arm': 'latent_aligned', 'seed': 17, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.29061129133690866, 'auxiliary_loss': 0.059372563462273306, 'seconds': 5.333097628999894}
+{'arm': 'latent_aligned', 'seed': 31, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.28962591288462985, 'auxiliary_loss': 0.06163842879368396, 'seconds': 5.574536005999107}
+{'arm': 'latent_shuffled', 'seed': 11, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.28927726075292015, 'auxiliary_loss': 0.11412228431652137, 'seconds': 5.509193517000313}
+{'arm': 'latent_shuffled', 'seed': 17, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.2904584270989329, 'auxiliary_loss': 0.11281315246127126, 'seconds': 5.677325984001072}
+{'arm': 'latent_shuffled', 'seed': 31, 'epoch': 4, 'updates': 741, 'ranking_loss': 0.2897556793201066, 'auxiliary_loss': 0.1134000875785372, 'seconds': 5.585880930999338}
+Traceback (most recent call last):
+  File "/workspace/scratch/94952591798e/primekg_project/pilots/P22/run_p22.py", line 128, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/94952591798e/primekg_project/pilots/P22/run_p22.py", line 123, in main
+    mismatches=int((joined.hits_new!=joined.hits_old).sum());assert len(joined)==3618 and mismatches==0
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

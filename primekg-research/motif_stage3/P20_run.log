@@ -1,0 +1,29 @@
+{'arm': 'static_gate', 'seed': 11, 'epoch': 1, 'draw': 20, 'loss': 0.3200540884066564, 'updates': 742, 'skipped': 4, 'seconds': 9.710128191999502}
+{'arm': 'static_gate', 'seed': 17, 'epoch': 1, 'draw': 20, 'loss': 0.3194028722618724, 'updates': 742, 'skipped': 4, 'seconds': 9.045171699000093}
+{'arm': 'static_gate', 'seed': 31, 'epoch': 1, 'draw': 20, 'loss': 0.32164962528928653, 'updates': 742, 'skipped': 4, 'seconds': 9.539158436000434}
+{'arm': 'message_gate', 'seed': 11, 'epoch': 1, 'draw': 20, 'loss': 0.31992559962638595, 'updates': 742, 'skipped': 4, 'seconds': 10.852021964999949}
+{'arm': 'message_gate', 'seed': 17, 'epoch': 1, 'draw': 20, 'loss': 0.3192986367663213, 'updates': 742, 'skipped': 4, 'seconds': 11.159199081999759}
+{'arm': 'message_gate', 'seed': 31, 'epoch': 1, 'draw': 20, 'loss': 0.3215705962096042, 'updates': 742, 'skipped': 4, 'seconds': 10.87912101099937}
+{'arm': 'static_gate', 'seed': 11, 'epoch': 2, 'draw': 21, 'loss': 0.26660733588662433, 'updates': 742, 'skipped': 4, 'seconds': 10.193586499000048}
+{'arm': 'static_gate', 'seed': 17, 'epoch': 2, 'draw': 21, 'loss': 0.26616884405992053, 'updates': 742, 'skipped': 4, 'seconds': 10.16282504299943}
+{'arm': 'static_gate', 'seed': 31, 'epoch': 2, 'draw': 21, 'loss': 0.26684577945328625, 'updates': 742, 'skipped': 4, 'seconds': 10.114350666999599}
+{'arm': 'message_gate', 'seed': 11, 'epoch': 2, 'draw': 21, 'loss': 0.2665560904048092, 'updates': 742, 'skipped': 4, 'seconds': 11.251379891000397}
+{'arm': 'message_gate', 'seed': 17, 'epoch': 2, 'draw': 21, 'loss': 0.26612461524365366, 'updates': 742, 'skipped': 4, 'seconds': 11.557968868999524}
+{'arm': 'message_gate', 'seed': 31, 'epoch': 2, 'draw': 21, 'loss': 0.2667318097453168, 'updates': 742, 'skipped': 4, 'seconds': 12.055682008000076}
+{'arm': 'static_gate', 'seed': 11, 'epoch': 3, 'draw': 22, 'loss': 0.2601920187998739, 'updates': 740, 'skipped': 6, 'seconds': 9.262088864000361}
+{'arm': 'static_gate', 'seed': 17, 'epoch': 3, 'draw': 22, 'loss': 0.25941955161664787, 'updates': 740, 'skipped': 6, 'seconds': 10.669838924999567}
+{'arm': 'static_gate', 'seed': 31, 'epoch': 3, 'draw': 22, 'loss': 0.2603850812251629, 'updates': 740, 'skipped': 6, 'seconds': 10.525946486000066}
+{'arm': 'message_gate', 'seed': 11, 'epoch': 3, 'draw': 22, 'loss': 0.2603261597322401, 'updates': 740, 'skipped': 6, 'seconds': 12.769899736000298}
+{'arm': 'message_gate', 'seed': 17, 'epoch': 3, 'draw': 22, 'loss': 0.25941923910789694, 'updates': 740, 'skipped': 6, 'seconds': 12.805133142000159}
+{'arm': 'message_gate', 'seed': 31, 'epoch': 3, 'draw': 22, 'loss': 0.26029709250464833, 'updates': 740, 'skipped': 6, 'seconds': 12.340137127999697}
+{'arm': 'static_gate', 'seed': 11, 'epoch': 4, 'draw': 23, 'loss': 0.2533601888737612, 'updates': 741, 'skipped': 5, 'seconds': 11.498841132999587}
+{'arm': 'static_gate', 'seed': 17, 'epoch': 4, 'draw': 23, 'loss': 0.2535859221409046, 'updates': 741, 'skipped': 5, 'seconds': 10.826377041000342}
+{'arm': 'static_gate', 'seed': 31, 'epoch': 4, 'draw': 23, 'loss': 0.25373537843392135, 'updates': 741, 'skipped': 5, 'seconds': 11.131758058000742}
+{'arm': 'message_gate', 'seed': 11, 'epoch': 4, 'draw': 23, 'loss': 0.2533859930141966, 'updates': 741, 'skipped': 5, 'seconds': 12.967915318999985}
+{'arm': 'message_gate', 'seed': 17, 'epoch': 4, 'draw': 23, 'loss': 0.2533330906100204, 'updates': 741, 'skipped': 5, 'seconds': 13.981498796000778}
+{'arm': 'message_gate', 'seed': 31, 'epoch': 4, 'draw': 23, 'loss': 0.25361488385166214, 'updates': 741, 'skipped': 5, 'seconds': 12.762062000000697}
+evaluated hard 402 queries for ['static_gate', 'message_gate']
+evaluated clean 402 queries for ['static_gate', 'message_gate']
+evaluated three_clues 134 queries for ['static_gate', 'message_gate']
+evaluated no_ppi 134 queries for ['static_gate', 'message_gate']
+evaluated no_functions 134 queries for ['static_gate', 'message_gate']

@@ -1,0 +1,32 @@
+{
+  "stage": "P18 P19 P19b P20",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.8.0+cpu",
+    "torch-geometric": "2.4.0",
+    "torch-scatter": "2.1.2+pt28cpu",
+    "torch-sparse": "0.6.18+pt28cpu"
+  },
+  "sha256": {
+    "data/pilot/common.py": "8efd39e0e4fe4d7227dc0f1c9578cf1abdd50313b9f000e4afc28f809db80b31",
+    "data/pilot/edges.npz": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+    "motif_core.py": "92ee0f4d8633a7b641cf9dfec90bd956253f20574ddd565b5d0a7e6a321f966a",
+    "stage2.py": "b9b98c7b5b22c2a5e3a2a92e7fb504f872234817114b38a20fae30438b996070",
+    "next_stage.py": "cab3b7413b4c1fdeb90989bbc4183949bb056121b26c5e1747e63781f6e84041",
+    "next_protocol.json": "d72f9d49341988f15e46f9edee0ce68f15158fbf4380649e70b9ea043d631a89",
+    "analyze_next.py": "57893f7fe22e6450f1efc0eebd2691caa7adc0deb1c9a0cef2e163d2ce2c98c7",
+    "prepare_membership_control.py": "e5be8345df02d4e5ff21c5ba6bc7e592ec9b0fcc76ea67c6d92fc1e980babca0"
+  },
+  "upstream_commit": "30b2ff3c64892a14f1715b3e929855fc1abd2c81",
+  "checkpoint_sha256": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c",
+  "source": "Real reduced PrimeKG graph carried forward from the audited P15-P17 package; no synthetic graph used.",
+  "executed_experimental_fits": 21,
+  "separate_original_trainer_audit_replays": 1,
+  "reserved_predictions": 0
+}

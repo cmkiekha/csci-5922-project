@@ -1,0 +1,32 @@
+[
+  {
+    "file": "PrimeKG_Experiment_Register.html",
+    "unique_ids": 5,
+    "embedded_images": 0,
+    "references_valid": true
+  },
+  {
+    "file": "PrimeKG_Research_Proposal_and_Pilots.html",
+    "unique_ids": 14,
+    "embedded_images": 4,
+    "references_valid": true
+  },
+  {
+    "file": "PrimeKG_MOTIF_Experiments_P18_P20.html",
+    "unique_ids": 24,
+    "embedded_images": 5,
+    "references_valid": true
+  },
+  {
+    "file": "MOTIF_Explained_Models_Data_and_Experiments.html",
+    "unique_ids": 30,
+    "embedded_images": 5,
+    "references_valid": true
+  },
+  {
+    "file": "MOTIF_Next_Stage_Student_Guide.html",
+    "unique_ids": 16,
+    "embedded_images": 5,
+    "references_valid": true
+  }
+]

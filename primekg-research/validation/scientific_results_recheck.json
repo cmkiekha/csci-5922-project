@@ -1,0 +1,22 @@
+{
+  "P21": {
+    "rows": 19296,
+    "pathways": 134,
+    "groups": 93,
+    "recall_accounting": true
+  },
+  "P22": {
+    "rows": 10854,
+    "pathways": 134,
+    "groups": 93,
+    "recall_accounting": true
+  },
+  "rank_only_max_weight_change_from_saved_reference": {
+    "11": 0.0,
+    "17": 0.0,
+    "31": 0.0
+  },
+  "teacher_frozen_components_exact": true,
+  "retrieval_ceiling_and_hits_valid": true,
+  "reserved_predictions": 0
+}
