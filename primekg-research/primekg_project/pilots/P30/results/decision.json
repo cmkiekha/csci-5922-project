@@ -1,0 +1,21 @@
+{
+  "primary": {
+    "contrast": "coverage at matched list size, learned retriever with evidence by clue minus rule list, hard input, four clue draws",
+    "estimate": -0.049413241972664425,
+    "low": -0.06296389784075372,
+    "high": -0.03543744293809824,
+    "pathways": 746,
+    "passed": false
+  },
+  "final_recall_learned_matched_minus_today": {
+    "estimate": 0.00013962370405486962,
+    "low": -0.005069483398187536,
+    "high": 0.0057404075652695554,
+    "pathways": 746
+  },
+  "verdict": "primary not passed: learning from these features does not beat the rules at equal list size; keep the rule retriever",
+  "hidden_member_instances": 76792,
+  "share_with_a_counted_path_to_a_supplied_protein": 0.9955594332742994,
+  "share_with_a_nonzero_rule_score": 1.0,
+  "note": "Training pathways, strict evidence policy, hard input. Stage C uses clue draw 20 and frozen weights. Development and reserved pathways were not read."
+}

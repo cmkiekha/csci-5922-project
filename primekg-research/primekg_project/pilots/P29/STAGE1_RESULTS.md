@@ -156,3 +156,18 @@ committed: the share of path weight kept is 84.8% over all queries, not the 91% 
 `results/real_data_timing_gate.json`, `results/stage1/` (`summary.csv`, `contrasts.csv`, `decision.json`,
 `fits.json`, `query_scores.csv.gz`, `scores/`, `checkpoints/`, `independent_recheck.json`),
 `figures/fig1_stage1.{png,svg}`.
+
+## Correction after review
+
+Added 22 November 2026 after an external review (`../P30/review_sources/`). The text above is left as first
+written. No number changes.
+
+- **"Close to exhausted" is withdrawn.** Interpretation point 4 read three small results as a sign that the
+  P27a scorer "already extracts most of what these path counts hold". The evidence is narrower: three
+  particular extensions of the ranker added little. A perfect ordering of today's candidate lists would reach
+  57.50% against 45.68% now, so 11.82 points of ranking room remain in principle. Candidate selection is a
+  larger and less explored limit, and that is the reason for P30; it is not shown that ranking cannot improve.
+- **The summary model's interval is not a positive finding.** Its unrounded lower end is +0.001 points, the
+  interval's calibration is open, and six contrasts were examined.
+- **Supported one-sentence summary:** at the amended training budget, explicitly connecting shared evidence
+  records did not improve pathway completion beyond a comparably sized model given evidence summaries.

@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 22 November 2026, after P29 stage 1.** This page states only what stands now. It
+**Last updated 22 November 2026, after P30.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -36,6 +36,7 @@ membership record of the held-out pathways deleted first. The 125 reserved pathw
 | A promoted prediction depends on the records on its heaviest paths: deleting three of them lowers its lead far more than deleting three matched records | +1.07 [1.02, 1.13] units of the query's score spread; 94% leave the top 20 against 14% | P28 | `P28/results/contrasts.csv` |
 | One record is usually enough to undo a promoted prediction | 82% leave the top 20 against 13% for a matched record | P28 | `P28/results/contrasts.csv` |
 | Path weight alone picks those records as well as the trained scorer does | −0.04 [−0.07, −0.01], trained minus weight-only | P28 | `P28/results/contrasts.csv` |
+| A longer rule list holds more hidden members, and the unchanged ranker turns part of that into final answers (secondary result, one clue draw) | 256 candidates: 72.9% of hidden members on the list against 63.4%; final Recall@20 +0.77 [0.38, 1.19] | P30 | `P30/results/contrasts.csv` |
 
 **The best system so far** is a frozen fine-tuned MOTIF, the two rules, and path evidence added at the end by
 a small scorer trained on held-out scores. On hard input, step by step: learned rules 38.63%, MOTIF 43.66%,
@@ -59,6 +60,7 @@ still use the permitted pathway records.
 | Evidence added to candidates' nodes before the last two graph layers, instead of at the end | −0.08 [−0.20, +0.05] | P27b |
 | A graph network over each candidate's evidence with every record as a node, added to the best system (reduced training budget) | +0.14 [−0.03, +0.31] | P29 stage 1 |
 | A same-sized summary model given concentration statistics of the same evidence (reduced training budget) | +0.15 [0.00, 0.32] hard; −0.12 [−0.29, +0.05] clean | P29 stage 1 |
+| A small trained retriever over all 10,843 proteins (rule scores and path evidence), against the rule list at the same size | −4.94 [−6.30, −3.54] points of hidden members on the list | P30 |
 | Jointly training network and evidence scorer, against the frozen system | −0.28 [−0.49, −0.09] | P27b |
 | A learned gate on the network's messages | −0.07 [−0.20, +0.05] | P20 |
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
@@ -86,13 +88,13 @@ still use the permitted pathway records.
 
 ## Next
 
-1. **Decide what P29 stage 1 means for the architecture work.** At a quarter of the declared training the
-   shared-record network showed no demonstrated gain and did not beat a same-sized summary model
-   (`primekg_project/pilots/P29/STAGE1_RESULTS.md`). The declared budget needs about two days of an 8-core
-   machine. Three attempts to get more from the same path evidence (P27b, the summary model, the
-   shared-record network) have stayed within about 0.15 points of the P27a scorer.
+1. **Decide the follow-up to P30.** The measured lead is the longer rule list: 256 candidates instead of
+   about 115 gave +0.77 points of final Recall@20 through a ranker that was never trained on such lists. The
+   direct test is to refit the ranker on 256-candidate lists and compare the complete procedure with P27a.
+   A second attempt at a learned retriever would need the rule ordering as an input and a training target
+   aimed at the top of the list (`primekg_project/pilots/P30/RESULTS_NOTE.md`).
 2. Settle the interval's calibration, fix how many further development experiments precede confirmation,
    then freeze the protocol for the single reserved-pathway confirmation. Prediction and explanation remain
-   separate declared claims. P28's targeted-deletion sensitivity is not a database-error rate.
-3. Not yet justified: a sufficiency test that keeps whole paths; a learned candidate retriever (only 63% of
-   hidden members reach the candidate list).
+   separate declared claims.
+3. P29's declared training budget (about two days of an 8-core machine) remains unrun; stage 1 gave no
+   reason to prioritise it.

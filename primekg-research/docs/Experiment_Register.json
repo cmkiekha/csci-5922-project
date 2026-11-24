@@ -506,6 +506,17 @@
     "source": "primekg_project/pilots/P29/STAGE1_RESULTS.md; P29/AMENDMENT_1.md; P29/EXPERIMENT_PLAN.md; P29/P28_TO_P29_EXPLAINED.md; P29/results/stage1/*"
   },
   {
+    "experiment": "P30",
+    "track": "Pathway",
+    "status": "Completed; training pathways, strict evidence policy, hard input; nothing confirmed",
+    "objective": "Separate considering more candidate proteins from choosing them better: extend the rule list, train small retrievers over the whole protein universe, and pass new lists through the frozen ranker.",
+    "implementation": "Plan committed before any code, code and gates before any measurement; developed from an external review's proposal (stored unedited). Stage A: rule list at today's size, 128, 256, 512. Stage B: three trained retrievers (rule scores; plus path evidence merged; plus path evidence by supplied protein; 97, 425, 425 weights), nested strict folds, three seeds, compared with the rule list at equal size on all four clue draws. Stage C: frozen MOTIF, rules and P27a scorer rebuilt around each list, clue draw 20.",
+    "result": "Coverage at today's size: rule list 63.4%, trained with evidence by clue 58.4%; primary contrast −4.94 (−6.30,−3.54), not passed. Rule list at 256: coverage 72.9%, list ceiling 63.7%; at 512: 79.4%, 67.5%. Evidence by clue minus trained rule scores only: +1.30 (+0.20,+2.35). Stage C final Recall@20: today's list 45.11%, rule list of 256 45.88% (+0.77 (+0.38,+1.19)), trained list same size 45.12% (+0.01 (−0.51,+0.57)). 99.6% of hidden members have a counted path to a supplied protein.",
+    "interpretation": "Keep the rule retriever: every trained retriever was worse at equal size. The loss is plausibly due to the design of these retrievers (inputs with little resolution at the top of a 10,843-protein ranking, a loss not aimed at the top of the list, unstable fits), so it is not evidence against learned retrieval in general. A longer rule list is the first change since path evidence to raise the final number, obtained with a ranker outside its training conditions; it is a secondary result on one clue draw.",
+    "next_step": "Investigators decide: refit the ranker on 256-candidate rule lists and test the complete procedure against P27a; a second learned retriever only with the rule ordering as input and a top-of-list objective. Settle interval calibration before the reserved-pathway confirmation. Reserved pathways stay closed.",
+    "source": "primekg_project/pilots/P30/RESULTS_NOTE.md; P30/EXPERIMENT_PLAN.md; P30/REVIEW_ASSESSMENT.md; P30/results/*; P30/figures/*"
+  },
+  {
     "experiment": "D-PRIOR",
     "track": "Cold-drug history",
     "status": "Source-reported; not independently rerun in this update",
