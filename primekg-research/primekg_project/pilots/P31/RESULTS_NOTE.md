@@ -281,8 +281,35 @@ movement is about two and a half times the net figure this note reported. Two fu
   not recorded members. A newly listed protein that reaches the top 20 is a recorded member about one time
   in five. Unrecorded is not the same as wrong.
 
-The same audit on all four clue draws needs system A's per-candidate scores, which were saved only for
-draw 20. Rebuilding them takes about ten minutes of computation and is listed as a follow-up.
+### The same audit on all four clue draws (added the same evening)
+
+`audit_identities_all_draws.py`, `results/identity_audit_all_draws.json`. Both lists' scores come from the
+refactored package's strict run, in which every model was refitted from scratch; its hit counts equal the
+committed ones for all 17,904 rows of each system. Draw 20 agrees exactly with the table above, which was
+computed from different saved files.
+
+| Hidden members in the top 20, four draws, three seeds | Hard input | Recall@20 (points) | Clean input | Recall@20 (points) |
+| --- | --- | --- | --- | --- |
+| In A's top 20 | 81,343 | | 87,410 | |
+| Kept by B | 77,139 | | 83,378 | |
+| **Lost** | 4,204 | −1.69 | 4,032 | −1.62 |
+| **Gained from today's list** | 2,324 | +0.93 | 2,558 | +0.96 |
+| **Gained from the newly listed proteins** | 2,562 | +1.22 | 2,333 | +1.23 |
+| In B's top 20 | 82,025 | net +0.46 | 88,269 | net +0.57 |
+
+By clue draw, hard input (lost / gained from today's list / gained from newly listed / net): draw 20, 1,031 /
+613 / 651 / +233; draw 21, 1,032 / 581 / 585 / +134; draw 22, 1,059 / 527 / 661 / +129; draw 23, 1,082 /
+603 / 665 / +186. The gross movement is steady across draws; the net varies.
+
+- The net reduction of 1,880 among members on today's list is 4,204 lost less 2,324 gained. About 5% of the
+  members A recovered are not recovered by B, and somewhat more than half of that is made up from the same
+  list.
+- Of the newly listed proteins that B places in the top 20, 2,562 are recorded members and 9,395 are not
+  (hard input): about one in five is a recorded member. On clean input it is 2,333 against 6,487, about one
+  in four.
+- For P32 this gives a concrete target. A network that helps must either raise the share of recorded members
+  among the proteins it promotes, or stop promoted non-members from displacing members the system already
+  had. Both are properties of the ordering as well as of the list.
 
 ## Limits
 

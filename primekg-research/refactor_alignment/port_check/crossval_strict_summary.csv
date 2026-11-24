@@ -1,0 +1,13 @@
+condition,arm,estimate,low,high
+clean,motif_rules,48.66,44.626,52.864
+clean,motif_rules_evidence,49.187,45.134,53.386
+clean,motif_rules_evidence_256,49.754,45.655,53.937
+hard,motif_alone,43.664,39.967,47.695
+hard,motif_rules,44.653,40.837,48.745
+hard,motif_rules_evidence,45.685,41.851,49.779
+hard,motif_rules_evidence_256,46.142,42.236,50.309
+hard,motif_rules_linear_pairwise,44.64,40.771,48.742
+hard,motif_rules_linear_pointwise,44.571,40.69,48.704
+hard,rules_only,38.627,35.037,42.361
+hard,ultra_alone,42.655,39.109,46.445
+hard,ultra_rules,43.88,40.164,47.815

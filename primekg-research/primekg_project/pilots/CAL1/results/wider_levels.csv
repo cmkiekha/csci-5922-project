@@ -1,0 +1,21 @@
+contrast,nominal,coverage,lower_end_above_truth
+1 network over learned rules (P26 strict),95.0,94.45,2.225
+1 network over learned rules (P26 strict),96.0,95.65,1.6
+1 network over learned rules (P26 strict),97.0,96.72500000000001,1.0
+1 network over learned rules (P26 strict),98.0,97.425,0.7000000000000001
+2 path evidence (P27a),95.0,93.5,3.15
+2 path evidence (P27a),96.0,94.85,2.5250000000000004
+2 path evidence (P27a),97.0,96.3,1.8499999999999999
+2 path evidence (P27a),98.0,97.35000000000001,1.4000000000000001
+"3 wider list, hard (P31 B-A)",95.0,94.825,2.0500000000000003
+"3 wider list, hard (P31 B-A)",96.0,95.92500000000001,1.7000000000000002
+"3 wider list, hard (P31 B-A)",97.0,96.75,1.4000000000000001
+"3 wider list, hard (P31 B-A)",98.0,97.8,0.9249999999999999
+"4 wider list, clean (P31 B-A)",95.0,92.675,2.325
+"4 wider list, clean (P31 B-A)",96.0,93.75,1.875
+"4 wider list, clean (P31 B-A)",97.0,94.975,1.4749999999999999
+"4 wider list, clean (P31 B-A)",98.0,96.25,1.05
+5 refitted scorer (P31 C-B),95.0,94.5,2.9000000000000004
+5 refitted scorer (P31 C-B),96.0,95.575,2.4
+5 refitted scorer (P31 C-B),97.0,96.625,1.9
+5 refitted scorer (P31 C-B),98.0,97.625,1.325

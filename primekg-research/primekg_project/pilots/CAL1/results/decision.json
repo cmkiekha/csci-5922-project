@@ -1,0 +1,33 @@
+{
+  "rule": "simplest method with coverage >= 94.0% and lower-end error <= 3.5% on all five contrasts",
+  "worst_case_by_method": {
+    "percentile": {
+      "lowest_coverage": 92.4,
+      "highest_lower_end_error": 3.15
+    },
+    "t with group SE": {
+      "lowest_coverage": 93.2,
+      "highest_lower_end_error": 2.28
+    },
+    "basic": {
+      "lowest_coverage": 91.55,
+      "highest_lower_end_error": 2.85
+    },
+    "bootstrap-t": {
+      "lowest_coverage": 89.5,
+      "highest_lower_end_error": 3.28
+    }
+  },
+  "method_kept": null,
+  "monte_carlo_error_points": 0.34,
+  "outer": 4000,
+  "inner": 1000,
+  "seed": 20261122,
+  "fallback_percentile_worst_case_coverage_by_nominal_level": {
+    "95.0": 92.68,
+    "96.0": 93.75,
+    "97.0": 94.98,
+    "98.0": 96.25
+  },
+  "fallback_smallest_nominal_level_with_95_coverage_on_all_contrasts": 98.0
+}
