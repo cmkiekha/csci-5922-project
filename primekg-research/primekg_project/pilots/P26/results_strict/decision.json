@@ -1,0 +1,39 @@
+{
+  "policy": "strict-v1",
+  "primary": {
+    "contrast": "MOTIF plus rules minus learned rules alone, strict evidence policy",
+    "difference": 0.06025962239568443,
+    "low": 0.05234898954161086,
+    "high": 0.06814355734075071,
+    "by_seed": {
+      "11": 0.0611039041244954,
+      "17": 0.06007784517359677,
+      "31": 0.059597117888961215
+    },
+    "rule": "Unchanged from P26. Difference: at least 1.0 point with the 95% interval above zero. Equivalence: the whole interval within 0.5 points. Otherwise unresolved.",
+    "verdict": "the graph network adds value",
+    "lenient": {
+      "difference": 0.06296164051499276
+    }
+  },
+  "change_in_primary_strict_minus_lenient": {
+    "difference": -0.0027020181193083363,
+    "low": -0.006444753357935854,
+    "high": 0.0011213270015145644
+  },
+  "candidate_list": {
+    "coverage_strict": 0.6334693852875937,
+    "coverage_lenient": 0.6431290087595657,
+    "ceiling_strict": 0.5750303240003917,
+    "ceiling_lenient": 0.5838604432959424,
+    "outer_queries_with_identical_list": 386,
+    "outer_queries": 2984
+  },
+  "rows_built": {
+    "total": 44760,
+    "held_out_sets": 15,
+    "mean_deleted_pathway_records_single_fold": 157.05201072386058,
+    "mean_deleted_pathway_records_two_folds": 304.28900804289543
+  },
+  "note": "Training pathways only, nested group folds, strict evidence policy. No development or reserved pathway was read."
+}

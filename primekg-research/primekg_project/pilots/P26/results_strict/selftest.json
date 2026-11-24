@@ -1,0 +1,122 @@
+{
+  "policy": "strict-v1",
+  "deletion_off_reproduces_cached_rows": {
+    "queries": 40,
+    "same_list": 40,
+    "same_labels": 40,
+    "same_rule_scores": 40,
+    "same_motif_states": 40,
+    "same_ultra_states": 40
+  },
+  "deletion_on": {
+    "checks": 120,
+    "held_out_records_left": 0,
+    "own_group_records_left": 0,
+    "kept_records_changed": 0,
+    "held_out_pathway_nodes_in_graph": 0,
+    "interaction_and_function_edges_changed": 0,
+    "membership_edges_removed": 23818,
+    "lists_changed": 114,
+    "mean_records_deleted": 253.95
+  },
+  "four_node_graph": {
+    "final_node_has_connection": true,
+    "rows_where_project_code_differs_from_loop": [],
+    "rows_where_index_add_reference_differs_from_loop": [],
+    "rows_where_released_routine_differs_from_loop": [
+      3
+    ],
+    "rows_where_padded_released_routine_differs_from_loop": []
+  },
+  "query_graphs_full_size": {
+    "motif": {
+      "graphs": 40,
+      "final_node_connected": 40,
+      "max_score_diff_vs_reference": 2.384185791015625e-06,
+      "max_layer_state_diff_vs_reference": 4.76837158203125e-06,
+      "max_score_diff_vs_padded_release": 2.205371856689453e-06,
+      "same_top20_order_vs_reference": 40,
+      "same_top20_order_vs_padded_release": 40,
+      "same_full_ranking_vs_reference": 36,
+      "same_full_ranking_vs_padded_release": 35,
+      "earliest_rank_where_full_rankings_differ": 26,
+      "largest_score_gap_between_reordered_candidates": 2.384185791015625e-07,
+      "unpadded_release_differs": 39
+    },
+    "ultra": {
+      "graphs": 40,
+      "final_node_connected": 40,
+      "max_score_diff_vs_reference": 7.510185241699219e-06,
+      "max_layer_state_diff_vs_reference": 7.62939453125e-06,
+      "max_score_diff_vs_padded_release": 6.020069122314453e-06,
+      "same_top20_order_vs_reference": 40,
+      "same_top20_order_vs_padded_release": 40,
+      "same_full_ranking_vs_reference": 35,
+      "same_full_ranking_vs_padded_release": 32,
+      "earliest_rank_where_full_rankings_differ": 36,
+      "largest_score_gap_between_reordered_candidates": 2.384185791015625e-07,
+      "unpadded_release_differs": 40
+    }
+  },
+  "query_graphs_small": {
+    "motif": {
+      "graphs": 40,
+      "final_node_connected": 40,
+      "max_score_diff_vs_reference": 1.6689300537109375e-06,
+      "max_layer_state_diff_vs_reference": 3.337860107421875e-06,
+      "max_score_diff_vs_padded_release": 1.6689300537109375e-06,
+      "same_top20_order_vs_reference": 40,
+      "same_top20_order_vs_padded_release": 40,
+      "same_full_ranking_vs_reference": 40,
+      "same_full_ranking_vs_padded_release": 40,
+      "earliest_rank_where_full_rankings_differ": null,
+      "largest_score_gap_between_reordered_candidates": 0.0,
+      "unpadded_release_differs": 39
+    },
+    "ultra": {
+      "graphs": 40,
+      "final_node_connected": 40,
+      "max_score_diff_vs_reference": 3.5762786865234375e-06,
+      "max_layer_state_diff_vs_reference": 9.059906005859375e-06,
+      "max_score_diff_vs_padded_release": 3.635883331298828e-06,
+      "same_top20_order_vs_reference": 40,
+      "same_top20_order_vs_padded_release": 40,
+      "same_full_ranking_vs_reference": 40,
+      "same_full_ranking_vs_padded_release": 40,
+      "earliest_rank_where_full_rankings_differ": null,
+      "largest_score_gap_between_reordered_candidates": 0.0,
+      "unpadded_release_differs": 40
+    }
+  },
+  "small_graph_nodes": {
+    "smallest": 34,
+    "largest": 348
+  },
+  "gradients_of_trained_parameters": {
+    "motif": {
+      "queries": 10,
+      "trained_tensors": 20,
+      "frozen_tensors_with_gradient": 0,
+      "max_abs_gradient": 0.38078078627586365,
+      "max_diff_vs_reference": 1.341104507446289e-07,
+      "max_diff_vs_padded_release": 1.4156103134155273e-07
+    },
+    "ultra": {
+      "queries": 10,
+      "trained_tensors": 20,
+      "frozen_tensors_with_gradient": 0,
+      "max_abs_gradient": 0.7151809334754944,
+      "max_diff_vs_reference": 4.842877388000488e-07,
+      "max_diff_vs_padded_release": 1.1920928955078125e-06
+    }
+  },
+  "tolerance": 0.0001,
+  "criteria": "Scores, layer states and gradients within the tolerance; the top 20 identical and in the same order; any difference in the full ranking confined to candidates whose scores differ by less than the tolerance. The count of identical full rankings is reported, not gated: two correct implementations that add the same numbers in a different order differ by rounding, which can reorder near-ties.",
+  "passed": true,
+  "passed_parts": {
+    "evidence_policy": true,
+    "four_node_graph": true,
+    "networks": true,
+    "gradients": true
+  }
+}
