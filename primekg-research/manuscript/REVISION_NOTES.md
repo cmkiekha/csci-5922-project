@@ -102,8 +102,8 @@ Section 5 now lists the models that were not run as a limitation.
 
 | Suggested reference | Check | Decision |
 |---|---|---|
-| BioPathNet | Published as "Enhancing link prediction in biomedical knowledge graphs with BioPathNet", Nature Biomedical Engineering, DOI 10.1038/s41551-025-01598-z; the publisher's release of January 2026 cites it as Hu et al., 2026. Volume and pages not found | Added to Section 2 |
-| Leakage benchmark for biomedical link prediction | Verified as Brière, Stosskopf, Loire and Baudot, bioRxiv 2025, DOI 10.1101/2025.01.23.634511. The suggestion cites a 2026 Bioinformatics version; the journal page could not be opened from here | Added to Section 3.3 as the preprint. **Replace with the journal record once confirmed** |
+| BioPathNet | Published as "Enhancing link prediction in biomedical knowledge graphs with BioPathNet", Nature Biomedical Engineering, DOI 10.1038/s41551-025-01598-z; the publisher's release of January 2026 cites it as Hu et al., 2026. Volume and pages not found | Added to Section 2; author order and pages 1-23 now follow the record the first author supplied on 24 November |
+| Leakage benchmark for biomedical link prediction | Verified as Brière, Stosskopf, Loire and Baudot, bioRxiv 2025, DOI 10.1101/2025.01.23.634511. The suggestion cites a 2026 Bioinformatics version; the journal page could not be opened from here | Added to Section 3.3. Now cited as Bioinformatics 42(8):btag608, 2026, from the record the first author supplied on 24 November |
 | PINNACLE | Li et al., Nature Methods 21:1546-1557, 2024 | Added to Section 5 (context-specific limitation) |
 | Reactome graph network study | Burkhart et al., Patterns 4(7):100758, 2023 | Added to Section 4.2 as precedent for a random-network control |
 | Huttlin et al., Cell 2021 | Offered as a visual precedent only | Not cited |

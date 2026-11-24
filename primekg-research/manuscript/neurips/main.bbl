@@ -16,13 +16,12 @@ Kenza Amara, Zhitao Ying, Zitao Zhang, Zhichao Han, Yang Zhao, Yinan Shan,
   44:1--44:23, 2022.
 \newblock URL \url{https://proceedings.mlr.press/v198/amara22a.html}.
 
-\bibitem[Bri{\`e}re et~al.(2025)Bri{\`e}re, Stosskopf, Loire, and
+\bibitem[Bri{\`e}re et~al.(2026)Bri{\`e}re, Stosskopf, Loire, and
   Baudot]{kgleakage}
-Galadriel Bri{\`e}re, Thomas Stosskopf, Benjamin Loire, and Ana{\"i}s Baudot.
+Galadriel Bri{\`e}re, Thomas Stosskopf, Benjamin Loire, and Ana{\"\i}s Baudot.
 \newblock Benchmarking the impact of data leakage on the performance of
   knowledge graph embedding models for biomedical link prediction.
-\newblock \emph{bioRxiv}, 2025.
-\newblock \doi{10.1101/2025.01.23.634511}.
+\newblock \emph{Bioinformatics}, 42\penalty0 (8):\penalty0 btag608, 2026.
 
 \bibitem[Burkhart et~al.(2023)Burkhart, Wu, Song, Raimondi, McWeeney, Wong, and
   Deng]{reactomegnn}
@@ -67,14 +66,14 @@ Daniel~Scott Himmelstein, Antoine Lizee, Christine Hessler, Leo Brueggeman,
 \newblock \emph{eLife}, 6:\penalty0 e26726, 2017.
 \newblock \doi{10.7554/eLife.26726}.
 
-\bibitem[Hu et~al.(2026)Hu, Oleshko, Firmani, Zhu, Cheng, Ulmer, Arnold,
-  Colom{\'e}-Tatch{\'e}, Tang, Xhonneux, and Marsico]{biopathnet}
-Yue Hu, Svitlana Oleshko, Samuele Firmani, Zhaocheng Zhu, Hui Cheng, Maria
+\bibitem[Hu et~al.(2026)Hu, Oleshko, Firmani, Cheng, Zhu, Ulmer, Arnold,
+  Colom{\'e}-Tatch{\'e}, Tang, Xhonneux, et~al.]{biopathnet}
+Emy~Yue Hu, Svitlana Oleshko, Samuele Firmani, Hui Cheng, Zhaocheng Zhu, Maria
   Ulmer, Matthias Arnold, Maria Colom{\'e}-Tatch{\'e}, Jian Tang, Sophie
-  Xhonneux, and Annalisa Marsico.
+  Xhonneux, et~al.
 \newblock Enhancing link prediction in biomedical knowledge graphs with
   {BioPathNet}.
-\newblock \emph{Nature Biomedical Engineering}, 2026.
+\newblock \emph{Nature Biomedical Engineering}, pages 1--23, 2026.
 \newblock \doi{10.1038/s41551-025-01598-z}.
 
 \bibitem[Huang et~al.(2024)Huang, Chandak, Wang, Havaldar, Vaid, Leskovec,
