@@ -1,0 +1,284 @@
+path_id,pathway,ref,status,protein_id,protein,student_rank,ref_rank
+62404,Degradation of the extracellular matrix,labels,gained,5668,CAPN11,18,30.0
+62404,Degradation of the extracellular matrix,labels,displaced,58095,ADAMTS16,22,19.0
+62415,G0 and Early G1,labels,gained,251,CCNA2,19,24.0
+62415,G0 and Early G1,current,gained,251,CCNA2,19,21.0
+62467,Interleukin-1 signaling,labels,gained,8122,PSMD13,19,26.0
+62467,Interleukin-1 signaling,labels,displaced,1765,PSMC1,22,19.0
+62467,Interleukin-1 signaling,current,gained,8122,PSMD13,19,21.0
+62467,Interleukin-1 signaling,current,displaced,1765,PSMC1,22,19.0
+62552,Degradation of beta-catenin by the destruction complex,labels,gained,3136,PSMD8,19,22.0
+62552,Degradation of beta-catenin by the destruction complex,labels,displaced,529,PSMC5,21,18.0
+62552,Degradation of beta-catenin by the destruction complex,current,gained,1765,PSMC1,20,24.0
+62552,Degradation of beta-catenin by the destruction complex,current,displaced,529,PSMC5,21,18.0
+62594,DAP12 interactions,labels,gained,7499,KLRK1,20,21.0
+62594,DAP12 interactions,current,gained,7499,KLRK1,20,30.0
+62594,DAP12 interactions,current,displaced,59251,SIGLEC14,24,17.0
+62672,ABC-family proteins mediated transport,labels,gained,3542,PSMD12,19,24.0
+62672,ABC-family proteins mediated transport,labels,displaced,58712,PSMA8,22,20.0
+62672,ABC-family proteins mediated transport,current,gained,3542,PSMD12,19,22.0
+62672,ABC-family proteins mediated transport,current,displaced,58712,PSMA8,22,20.0
+62692,Circadian Clock,labels,displaced,5622,TGS1,21,20.0
+62692,Circadian Clock,current,displaced,5622,TGS1,21,18.0
+62734,Transcriptional regulation of pluripotent stem cells,current,displaced,12792,SALL4,23,18.0
+62747,RIPK1-mediated regulated necrosis,current,gained,4334,FLOT1,11,
+62756,Hedgehog ligand biogenesis,current,gained,1765,PSMC1,20,21.0
+62756,Hedgehog ligand biogenesis,current,displaced,2588,PSMA1,22,20.0
+62759,Signaling by Retinoic Acid,labels,displaced,2481,CPT1A,21,20.0
+62759,Signaling by Retinoic Acid,current,displaced,740,RARA,24,20.0
+62759,Signaling by Retinoic Acid,current,displaced,2481,CPT1A,21,18.0
+62768,CLEC7A (Dectin-1) signaling,labels,gained,3542,PSMD12,18,26.0
+62768,CLEC7A (Dectin-1) signaling,labels,displaced,175,PSMD2,23,20.0
+62768,CLEC7A (Dectin-1) signaling,current,gained,3542,PSMD12,18,22.0
+62768,CLEC7A (Dectin-1) signaling,current,gained,4085,PSMD14,20,21.0
+62768,CLEC7A (Dectin-1) signaling,current,displaced,175,PSMD2,23,17.0
+62768,CLEC7A (Dectin-1) signaling,current,displaced,4126,PSMD1,21,20.0
+62777,Hedgehog 'on' state,labels,gained,1720,PSMC2,19,23.0
+62777,Hedgehog 'on' state,labels,displaced,8716,PSMF1,22,18.0
+62777,Hedgehog 'on' state,current,gained,879,PSMD6,20,22.0
+62777,Hedgehog 'on' state,current,displaced,8716,PSMF1,22,17.0
+62805,TNFR2 non-canonical NF-kB pathway,labels,gained,3457,PSMA5,18,22.0
+62805,TNFR2 non-canonical NF-kB pathway,labels,displaced,1248,PSMB1,22,20.0
+62809,Regulation of necroptotic cell death,labels,gained,699,XIAP,20,23.0
+62866,G2/M Checkpoints,labels,gained,3136,PSMD8,18,25.0
+62866,G2/M Checkpoints,labels,displaced,2769,PSMB2,23,19.0
+62866,G2/M Checkpoints,current,gained,1710,PSMB8,20,24.0
+62866,G2/M Checkpoints,current,gained,3457,PSMA5,17,22.0
+62866,G2/M Checkpoints,current,displaced,614,PSMC3,25,17.0
+62866,G2/M Checkpoints,current,displaced,5495,PSMC6,21,14.0
+62923,Mitochondrial Fatty Acid Beta-Oxidation,current,displaced,8414,DBI,27,14.0
+62942,"GABA synthesis, release, reuptake and degradation",current,displaced,2077,RAB3A,26,16.0
+62998,O-linked glycosylation of mucins,labels,gained,2520,GALNT16,15,21.0
+62998,O-linked glycosylation of mucins,labels,gained,12365,GALNT10,20,23.0
+62998,O-linked glycosylation of mucins,labels,displaced,11402,MUC12,21,17.0
+62998,O-linked glycosylation of mucins,labels,displaced,57948,MUC20,23,20.0
+62998,O-linked glycosylation of mucins,current,gained,2520,GALNT16,15,21.0
+62998,O-linked glycosylation of mucins,current,displaced,11402,MUC12,21,16.0
+62999,Iron uptake and transport,current,gained,13951,HEPH,13,
+127598,Dissolution of Fibrin Clot,current,displaced,538,PLAUR,27,19.0
+127651,Calcineurin activates NFAT,current,displaced,6574,NFATC2,26,20.0
+127677,Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha,labels,gained,5945,PSMD10,19,26.0
+127677,Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha,current,gained,6025,LIMD1,20,35.0
+127677,Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha,current,displaced,614,PSMC3,21,13.0
+127677,Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha,current,displaced,1720,PSMC2,35,18.0
+127677,Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha,current,displaced,8122,PSMD13,27,20.0
+127685,Cross-presentation of soluble exogenous antigens (endosomes),current,gained,8586,PSME2,18,21.0
+127685,Cross-presentation of soluble exogenous antigens (endosomes),current,displaced,614,PSMC3,21,19.0
+127749,Synthesis of PA,labels,displaced,1102,PLA2G10,21,20.0
+127749,Synthesis of PA,current,displaced,1102,PLA2G10,21,19.0
+127749,Synthesis of PA,current,displaced,11528,PLA2G1B,22,20.0
+127785,Transcription of E2F targets under negative control by p107 (RBL1) and p130 (RBL2) in complex with HDAC1,labels,gained,251,CCNA2,18,21.0
+127786,Methylation,current,gained,34047,AS3MT,11,23.0
+127826,Vpu mediated degradation of CD4,current,gained,2588,PSMA1,19,23.0
+127826,Vpu mediated degradation of CD4,current,displaced,1936,PSMA7,22,19.0
+127827,Vif-mediated degradation of APOBEC3G,labels,gained,2242,PSMA6,17,23.0
+127827,Vif-mediated degradation of APOBEC3G,labels,displaced,3457,PSMA5,21,20.0
+127827,Vif-mediated degradation of APOBEC3G,current,gained,5838,PSMB10,16,21.0
+127827,Vif-mediated degradation of APOBEC3G,current,displaced,3457,PSMA5,21,20.0
+127866,Regulation of Complement cascade,current,displaced,1148,CFB,23,20.0
+127927,Regulation of activated PAK-2p34 by proteasome mediated degradation,labels,gained,4126,PSMD1,20,21.0
+127927,Regulation of activated PAK-2p34 by proteasome mediated degradation,labels,displaced,14,PSMC4,22,20.0
+127927,Regulation of activated PAK-2p34 by proteasome mediated degradation,labels,displaced,1294,PSMA3,29,19.0
+127927,Regulation of activated PAK-2p34 by proteasome mediated degradation,current,gained,4126,PSMD1,20,23.0
+127927,Regulation of activated PAK-2p34 by proteasome mediated degradation,current,displaced,8122,PSMD13,23,20.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,gained,4646,ANAPC10,16,23.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,gained,6008,ANAPC15,18,24.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,displaced,2657,PSMB7,29,16.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,displaced,3396,PSMB6,30,17.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,displaced,3457,PSMA5,24,12.0
+127929,Autodegradation of Cdh1 by Cdh1:APC/C,current,displaced,4361,PSMA4,25,14.0
+127939,SCF-beta-TrCP mediated degradation of Emi1,labels,gained,3136,PSMD8,19,21.0
+127939,SCF-beta-TrCP mediated degradation of Emi1,labels,displaced,1710,PSMB8,22,20.0
+127939,SCF-beta-TrCP mediated degradation of Emi1,current,gained,3136,PSMD8,19,23.0
+127939,SCF-beta-TrCP mediated degradation of Emi1,current,displaced,8586,PSME2,21,20.0
+127942,APC/C:Cdc20 mediated degradation of Securin,labels,gained,4126,PSMD1,20,24.0
+127942,APC/C:Cdc20 mediated degradation of Securin,current,gained,4126,PSMD1,20,23.0
+127942,APC/C:Cdc20 mediated degradation of Securin,current,displaced,1084,PSMB4,22,20.0
+127942,APC/C:Cdc20 mediated degradation of Securin,current,displaced,1936,PSMA7,23,18.0
+127953,Cdc20:Phospho-APC/C mediated degradation of Cyclin A,labels,gained,1648,BUB1B,18,22.0
+127953,Cdc20:Phospho-APC/C mediated degradation of Cyclin A,labels,displaced,6549,ANAPC11,21,18.0
+127953,Cdc20:Phospho-APC/C mediated degradation of Cyclin A,current,gained,5594,BUB3,19,21.0
+127953,Cdc20:Phospho-APC/C mediated degradation of Cyclin A,current,displaced,6549,ANAPC11,21,18.0
+128021,RHO GTPases activate PAKs,current,gained,3537,MYL9,16,21.0
+128026,WNT ligand biogenesis and trafficking,current,displaced,13535,WNT2B,23,19.0
+128041,NOTCH1 Intracellular Domain Regulates Transcription,labels,gained,2248,HDAC4,17,21.0
+128043,NOTCH2 intracellular domain regulates transcription,labels,displaced,35038,MAMLD1,27,19.0
+128051,Cargo concentration in the ER,current,gained,12398,LMAN2L,20,21.0
+128053,Translocation of SLC2A4 (GLUT4) to the plasma membrane,current,gained,5942,TUBB2A,20,26.0
+128055,Lysosome Vesicle Biogenesis,labels,displaced,2534,AP1G1,24,17.0
+128055,Lysosome Vesicle Biogenesis,current,gained,3999,ARF1,19,21.0
+128055,Lysosome Vesicle Biogenesis,current,displaced,2534,AP1G1,24,18.0
+128060,Degradation of AXIN,labels,gained,3953,PSMD5,20,22.0
+128060,Degradation of AXIN,labels,displaced,58712,PSMA8,21,18.0
+128060,Degradation of AXIN,current,gained,3953,PSMD5,20,23.0
+128060,Degradation of AXIN,current,gained,4085,PSMD14,19,24.0
+128060,Degradation of AXIN,current,displaced,5495,PSMC6,22,18.0
+128060,Degradation of AXIN,current,displaced,58712,PSMA8,21,17.0
+128061,Degradation of DVL,labels,gained,3248,PSMD3,19,25.0
+128061,Degradation of DVL,labels,gained,3444,PSMD11,18,22.0
+128061,Degradation of DVL,labels,gained,4126,PSMD1,16,21.0
+128061,Degradation of DVL,labels,gained,8122,PSMD13,15,23.0
+128061,Degradation of DVL,labels,displaced,692,PSMB9,22,17.0
+128061,Degradation of DVL,labels,displaced,1248,PSMB1,25,19.0
+128061,Degradation of DVL,labels,displaced,2242,PSMA6,21,18.0
+128061,Degradation of DVL,labels,displaced,8716,PSMF1,29,15.0
+128061,Degradation of DVL,current,gained,1543,PSMB3,20,28.0
+128061,Degradation of DVL,current,gained,3444,PSMD11,18,22.0
+128061,Degradation of DVL,current,displaced,1720,PSMC2,24,19.0
+128061,Degradation of DVL,current,displaced,5495,PSMC6,23,18.0
+128063,Regulation of FZD by ubiquitination,current,gained,34583,WNT3A,13,29.0
+128071,Downstream TCR signaling,labels,displaced,13053,HLA-DRB4,21,16.0
+128071,Downstream TCR signaling,current,gained,529,PSMC5,19,
+128071,Downstream TCR signaling,current,gained,614,PSMC3,12,
+128071,Downstream TCR signaling,current,gained,879,PSMD6,20,
+128071,Downstream TCR signaling,current,gained,1720,PSMC2,14,
+128071,Downstream TCR signaling,current,gained,5495,PSMC6,9,
+128071,Downstream TCR signaling,current,displaced,750,LCK,25,18.0
+128071,Downstream TCR signaling,current,displaced,13053,HLA-DRB4,21,17.0
+128110,CYP2E1 reactions,labels,gained,2124,CYP2S1,18,22.0
+128128,Hyaluronan uptake and degradation,labels,gained,8004,HYAL3,15,23.0
+128170,FCERI mediated NF-kB activation,current,gained,8122,PSMD13,18,21.0
+128172,Activation of the phototransduction cascade,labels,displaced,6381,GNGT1,24,19.0
+128179,Constitutive Signaling by NOTCH1 PEST Domain Mutants,labels,gained,2734,NCOR2,18,24.0
+128179,Constitutive Signaling by NOTCH1 PEST Domain Mutants,labels,displaced,7717,ADAM10,23,19.0
+128179,Constitutive Signaling by NOTCH1 PEST Domain Mutants,current,displaced,851,HDAC3,25,19.0
+128182,TRP channels,labels,gained,59334,TRPV2,19,21.0
+128182,TRP channels,current,displaced,9010,TRPV6,26,18.0
+128182,TRP channels,current,displaced,35312,TRPV3,25,17.0
+128188,Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants,labels,gained,1813,SNW1,20,26.0
+128188,Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants,labels,displaced,6727,HEY2,21,20.0
+128188,Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants,current,gained,1813,SNW1,20,21.0
+128188,Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants,current,displaced,6727,HEY2,21,17.0
+128188,Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants,current,displaced,13761,NEURL1,24,19.0
+128208,SUMOylation of DNA methylation proteins,labels,displaced,164,UBE2I,21,20.0
+128250,Regulation of ornithine decarboxylase (ODC),current,gained,5838,PSMB10,20,21.0
+128250,Regulation of ornithine decarboxylase (ODC),current,displaced,529,PSMC5,21,20.0
+128347,ABC transporters in lipid homeostasis,labels,displaced,2099,APOA1,24,16.0
+128347,ABC transporters in lipid homeostasis,current,gained,6000,ABCA3,14,21.0
+128360,Association of TriC/CCT with target proteins during biosynthesis,current,gained,1785,TP53,20,35.0
+128396,"BMAL1:CLOCK,NPAS2 activates circadian gene expression",labels,displaced,5622,TGS1,21,19.0
+128396,"BMAL1:CLOCK,NPAS2 activates circadian gene expression",current,gained,4477,CARM1,18,21.0
+128396,"BMAL1:CLOCK,NPAS2 activates circadian gene expression",current,displaced,5622,TGS1,21,18.0
+128403,Asymmetric localization of PCP proteins,labels,gained,3953,PSMD5,20,24.0
+128403,Asymmetric localization of PCP proteins,labels,displaced,1248,PSMB1,21,20.0
+128403,Asymmetric localization of PCP proteins,current,gained,3953,PSMD5,20,24.0
+128403,Asymmetric localization of PCP proteins,current,displaced,1248,PSMB1,21,19.0
+128414,Tight junction interactions,labels,gained,7900,CLDN11,19,22.0
+128414,Tight junction interactions,current,displaced,4168,CLDN7,21,17.0
+128442,Deadenylation of mRNA,labels,gained,10441,PAN2,18,21.0
+128442,Deadenylation of mRNA,current,gained,10441,PAN2,18,23.0
+128444,mRNA decay by 5' to 3' exoribonuclease,current,gained,11587,DCP2,19,22.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,gained,2588,PSMA1,19,21.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,gained,8122,PSMD13,20,25.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,gained,8586,PSME2,16,22.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,displaced,765,RPS27A,23,17.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,displaced,1532,UBA52,25,18.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,labels,displaced,1710,PSMB8,27,19.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,current,gained,438,UBB,15,21.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,current,gained,3136,PSMD8,17,22.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,current,gained,8122,PSMD13,20,25.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,current,displaced,1284,PSME1,21,17.0
+128490,AUF1 (hnRNP D0) binds and destabilizes mRNA,current,displaced,1710,PSMB8,27,20.0
+128543,Hh mutants are degraded by ERAD,labels,gained,1936,PSMA7,18,21.0
+128543,Hh mutants are degraded by ERAD,labels,displaced,1710,PSMB8,23,19.0
+128543,Hh mutants are degraded by ERAD,labels,displaced,9908,DERL2,22,18.0
+128543,Hh mutants are degraded by ERAD,current,displaced,2588,PSMA1,21,19.0
+128602,Dectin-1 mediated noncanonical NF-kB signaling,labels,displaced,6015,BTRC,22,19.0
+128602,Dectin-1 mediated noncanonical NF-kB signaling,current,displaced,2227,PSMD4,23,20.0
+128620,Degradation of GLI1 by the proteasome,labels,gained,1720,PSMC2,20,22.0
+128620,Degradation of GLI1 by the proteasome,labels,displaced,1710,PSMB8,21,19.0
+128620,Degradation of GLI1 by the proteasome,current,gained,1720,PSMC2,20,22.0
+128620,Degradation of GLI1 by the proteasome,current,displaced,1710,PSMB8,21,19.0
+128621,Degradation of GLI2 by the proteasome,current,displaced,2588,PSMA1,22,20.0
+128622,GLI3 is processed to GLI3R by the proteasome,labels,gained,3248,PSMD3,19,22.0
+128622,GLI3 is processed to GLI3R by the proteasome,labels,gained,4085,PSMD14,20,21.0
+128622,GLI3 is processed to GLI3R by the proteasome,labels,displaced,14,PSMC4,21,18.0
+128622,GLI3 is processed to GLI3R by the proteasome,labels,displaced,1720,PSMC2,23,20.0
+128622,GLI3 is processed to GLI3R by the proteasome,current,gained,4085,PSMD14,20,23.0
+128622,GLI3 is processed to GLI3R by the proteasome,current,displaced,14,PSMC4,21,20.0
+128628,Defective CFTR causes cystic fibrosis,current,gained,1765,PSMC1,20,27.0
+128723,TP53 Regulates Transcription of Genes Involved in Cytochrome C Release,current,gained,3666,ATM,18,24.0
+128724,TP53 regulates transcription of several additional cell death genes whose specific roles in p53-dependent apoptosis remain uncertain,current,gained,2639,CHM,3,
+128765,Regulation of RAS by GAPs,labels,gained,4361,PSMA4,19,22.0
+128765,Regulation of RAS by GAPs,labels,displaced,2242,PSMA6,32,19.0
+128765,Regulation of RAS by GAPs,current,displaced,2242,PSMA6,32,20.0
+128770,CASP8 activity is inhibited,labels,gained,6996,TNFSF10,19,27.0
+128770,CASP8 activity is inhibited,current,gained,6996,TNFSF10,19,21.0
+128770,CASP8 activity is inhibited,current,displaced,4676,FASLG,29,19.0
+128771,MAPK6/MAPK4 signaling,labels,gained,2227,PSMD4,20,27.0
+128771,MAPK6/MAPK4 signaling,labels,displaced,3457,PSMA5,21,15.0
+128771,MAPK6/MAPK4 signaling,current,gained,189,UBC,10,21.0
+128771,MAPK6/MAPK4 signaling,current,gained,4361,PSMA4,19,22.0
+128771,MAPK6/MAPK4 signaling,current,displaced,614,PSMC3,23,18.0
+128771,MAPK6/MAPK4 signaling,current,displaced,3457,PSMA5,21,15.0
+128771,MAPK6/MAPK4 signaling,current,displaced,5495,PSMC6,24,14.0
+128798,Protein methylation,current,gained,11470,METTL21A,12,33.0
+128816,TP53 Regulates Transcription of Genes Involved in G2 Cell Cycle Arrest,labels,displaced,1546,PRMT1,24,20.0
+128842,Regulation of TP53 Degradation,current,displaced,1785,TP53,22,20.0
+128854,Regulation of PTEN stability and activity,labels,gained,5327,SEM1,20,22.0
+128854,Regulation of PTEN stability and activity,labels,displaced,2242,PSMA6,22,20.0
+128854,Regulation of PTEN stability and activity,labels,displaced,58712,PSMA8,21,19.0
+128854,Regulation of PTEN stability and activity,current,gained,2769,PSMB2,19,21.0
+128854,Regulation of PTEN stability and activity,current,gained,4361,PSMA4,17,22.0
+128854,Regulation of PTEN stability and activity,current,gained,5327,SEM1,20,25.0
+128854,Regulation of PTEN stability and activity,current,displaced,529,PSMC5,23,19.0
+128854,Regulation of PTEN stability and activity,current,displaced,1765,PSMC1,33,20.0
+128854,Regulation of PTEN stability and activity,current,displaced,6344,PSME4,29,15.0
+128859,CDT1 association with the CDC6:ORC:origin complex,current,gained,8586,PSME2,19,21.0
+128859,CDT1 association with the CDC6:ORC:origin complex,current,displaced,1765,PSMC1,24,19.0
+128870,Orc1 removal from chromatin,current,gained,775,ORC6,15,28.0
+128870,Orc1 removal from chromatin,current,gained,879,PSMD6,18,
+128870,Orc1 removal from chromatin,current,gained,4126,PSMD1,19,
+128870,Orc1 removal from chromatin,current,displaced,1936,PSMA7,27,16.0
+128870,Orc1 removal from chromatin,current,displaced,2227,PSMD4,21,13.0
+128870,Orc1 removal from chromatin,current,displaced,4085,PSMD14,23,17.0
+128870,Orc1 removal from chromatin,current,displaced,5226,PSMA2,22,14.0
+128871,CDK-mediated phosphorylation and removal of Cdc6,labels,gained,3248,PSMD3,20,21.0
+128871,CDK-mediated phosphorylation and removal of Cdc6,labels,displaced,14,PSMC4,21,20.0
+128875,SCF(Skp2)-mediated degradation of p27/p21,labels,gained,4085,PSMD14,18,22.0
+128875,SCF(Skp2)-mediated degradation of p27/p21,labels,displaced,5838,PSMB10,21,18.0
+128875,SCF(Skp2)-mediated degradation of p27/p21,current,gained,4085,PSMD14,18,21.0
+128875,SCF(Skp2)-mediated degradation of p27/p21,current,displaced,5838,PSMB10,21,20.0
+128881,Ubiquitin-dependent degradation of Cyclin D,labels,gained,2608,PSMD7,18,21.0
+128881,Ubiquitin-dependent degradation of Cyclin D,labels,displaced,692,PSMB9,21,20.0
+128885,The role of GTSE1 in G2/M progression after G2 checkpoint,labels,gained,3136,PSMD8,18,21.0
+128885,The role of GTSE1 in G2/M progression after G2 checkpoint,labels,displaced,1248,PSMB1,21,19.0
+128885,The role of GTSE1 in G2/M progression after G2 checkpoint,current,gained,8122,PSMD13,20,21.0
+128885,The role of GTSE1 in G2/M progression after G2 checkpoint,current,displaced,1248,PSMB1,21,19.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,labels,gained,2608,PSMD7,18,22.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,labels,gained,3542,PSMD12,15,26.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,labels,displaced,615,PSMB5,22,18.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,labels,displaced,692,PSMB9,21,20.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,current,gained,2608,PSMD7,18,24.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,current,gained,4085,PSMD14,20,25.0
+128886,FBXL7 down-regulates AURKA during mitotic entry and in early mitosis,current,displaced,615,PSMB5,22,20.0
+128892,Autodegradation of the E3 ubiquitin ligase COP1,labels,gained,3136,PSMD8,18,21.0
+128892,Autodegradation of the E3 ubiquitin ligase COP1,labels,gained,3542,PSMD12,20,25.0
+128892,Autodegradation of the E3 ubiquitin ligase COP1,current,gained,3542,PSMD12,20,23.0
+128894,Ubiquitin Mediated Degradation of Phosphorylated Cdc25A,labels,gained,3136,PSMD8,18,23.0
+128894,Ubiquitin Mediated Degradation of Phosphorylated Cdc25A,labels,displaced,5838,PSMB10,22,18.0
+128894,Ubiquitin Mediated Degradation of Phosphorylated Cdc25A,current,gained,8122,PSMD13,19,21.0
+128894,Ubiquitin Mediated Degradation of Phosphorylated Cdc25A,current,displaced,5838,PSMB10,22,19.0
+129035,MET activates PTK2 signaling,labels,gained,4182,COL3A1,19,22.0
+129035,MET activates PTK2 signaling,current,gained,4182,COL3A1,19,21.0
+129035,MET activates PTK2 signaling,current,displaced,7299,LAMA2,33,15.0
+129042,Regulation of RUNX3 expression and activity,labels,gained,2242,PSMA6,17,22.0
+129042,Regulation of RUNX3 expression and activity,labels,displaced,1248,PSMB1,21,20.0
+129042,Regulation of RUNX3 expression and activity,current,gained,2242,PSMA6,17,21.0
+129042,Regulation of RUNX3 expression and activity,current,gained,2769,PSMB2,18,22.0
+129042,Regulation of RUNX3 expression and activity,current,displaced,1248,PSMB1,21,20.0
+129049,Regulation of RUNX2 expression and activity,current,gained,5327,SEM1,18,22.0
+129049,Regulation of RUNX2 expression and activity,current,displaced,2227,PSMD4,21,20.0
+129049,Regulation of RUNX2 expression and activity,current,displaced,5226,PSMA2,22,19.0
+129147,RHOU GTPase cycle,labels,gained,1237,CDC42,18,23.0
+129147,RHOU GTPase cycle,current,gained,1237,CDC42,18,21.0
+129157,Negative regulation of NOTCH4 signaling,labels,gained,2242,PSMA6,19,28.0
+129157,Negative regulation of NOTCH4 signaling,labels,gained,3136,PSMD8,13,22.0
+129157,Negative regulation of NOTCH4 signaling,labels,displaced,782,RBX1,26,17.0
+129157,Negative regulation of NOTCH4 signaling,labels,displaced,2769,PSMB2,22,18.0
+129157,Negative regulation of NOTCH4 signaling,current,gained,1936,PSMA7,15,21.0
+129157,Negative regulation of NOTCH4 signaling,current,displaced,782,RBX1,26,19.0
+129157,Negative regulation of NOTCH4 signaling,current,displaced,2769,PSMB2,22,13.0
+129348,RHOBTB2 GTPase cycle,current,gained,2161,CDC37,9,22.0
+129350,ROS sensing by NFE2L2,labels,gained,5495,PSMC6,20,21.0
+129350,ROS sensing by NFE2L2,labels,displaced,1284,PSME1,25,19.0

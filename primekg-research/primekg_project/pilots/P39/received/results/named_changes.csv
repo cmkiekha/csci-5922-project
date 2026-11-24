@@ -1,0 +1,242 @@
+path_id,pathway,ref,change,protein_id,protein,joint_rank,ref_rank
+62347,Apoptotic cleavage of cellular proteins,current,displaced,6201,CASP7,24,10
+62347,Apoptotic cleavage of cellular proteins,disabled,displaced,6201,CASP7,24,13
+62465,MyD88:MAL(TIRAP) cascade initiated on plasma membrane,current,gained,292,S100A8,19,21
+62465,MyD88:MAL(TIRAP) cascade initiated on plasma membrane,current,gained,499,IRAK2,18,24
+62465,MyD88:MAL(TIRAP) cascade initiated on plasma membrane,current,displaced,4063,HMGB1,28,18
+62465,MyD88:MAL(TIRAP) cascade initiated on plasma membrane,disabled,gained,499,IRAK2,18,28
+62812,HDR through Homologous Recombination (HRR),current,gained,3735,RBBP8,19,21
+62812,HDR through Homologous Recombination (HRR),current,displaced,7442,RFC2,21,16
+62812,HDR through Homologous Recombination (HRR),disabled,gained,3666,ATM,16,23
+62812,HDR through Homologous Recombination (HRR),disabled,gained,3735,RBBP8,19,24
+62812,HDR through Homologous Recombination (HRR),disabled,gained,7587,POLK,17,25
+62812,HDR through Homologous Recombination (HRR),disabled,displaced,4834,RFC4,26,18
+62812,HDR through Homologous Recombination (HRR),disabled,displaced,7442,RFC2,21,20
+62812,HDR through Homologous Recombination (HRR),disabled,displaced,8969,RFC3,23,19
+127689,Myogenesis,current,gained,2321,CTNNA1,17,21
+127689,Myogenesis,current,displaced,1961,TCF12,22,11
+127689,Myogenesis,current,displaced,3757,CDH2,21,17
+127689,Myogenesis,disabled,gained,2321,CTNNA1,17,21
+127689,Myogenesis,disabled,displaced,1961,TCF12,22,11
+127852,Collagen chain trimerization,current,gained,1764,COL8A2,10,22
+127852,Collagen chain trimerization,current,gained,2814,COL6A2,18,21
+127852,Collagen chain trimerization,current,gained,7983,COL6A1,13,23
+127852,Collagen chain trimerization,current,gained,13550,COL6A3,20,31
+127852,Collagen chain trimerization,current,displaced,841,COL5A1,21,18
+127852,Collagen chain trimerization,current,displaced,6978,COL16A1,27,19
+127852,Collagen chain trimerization,current,displaced,11718,COL5A2,26,15
+127852,Collagen chain trimerization,current,displaced,57247,COL6A5,23,17
+127852,Collagen chain trimerization,disabled,gained,1764,COL8A2,10,25
+127852,Collagen chain trimerization,disabled,gained,2814,COL6A2,18,21
+127852,Collagen chain trimerization,disabled,gained,13550,COL6A3,20,32
+127852,Collagen chain trimerization,disabled,displaced,170,COL8A1,25,19
+127852,Collagen chain trimerization,disabled,displaced,841,COL5A1,21,20
+127852,Collagen chain trimerization,disabled,displaced,11718,COL5A2,26,16
+128225,HDMs demethylate histones,current,gained,8012,H4C8,19,21
+128225,HDMs demethylate histones,current,gained,10382,H3C15,11,23
+128225,HDMs demethylate histones,current,gained,12009,H3C14,10,22
+128225,HDMs demethylate histones,current,displaced,2586,H4C3,21,19
+128225,HDMs demethylate histones,disabled,gained,2291,H4C14,8,21
+128225,HDMs demethylate histones,disabled,gained,10382,H3C15,11,24
+128225,HDMs demethylate histones,disabled,gained,12009,H3C14,10,23
+128225,HDMs demethylate histones,disabled,gained,57593,H3C13,9,25
+128225,HDMs demethylate histones,disabled,displaced,2586,H4C3,21,14
+128225,HDMs demethylate histones,disabled,displaced,2847,H4C9,24,18
+128225,HDMs demethylate histones,disabled,displaced,5377,H4C5,22,17
+128225,HDMs demethylate histones,disabled,displaced,6272,H4C2,23,19
+128451,Long-term potentiation,disabled,gained,1927,GRIA1,7,25
+128451,Long-term potentiation,disabled,displaced,3265,DLG2,26,18
+128462,Sialic acid metabolism,current,gained,3775,NEU1,20,37
+128462,Sialic acid metabolism,current,gained,9064,ST3GAL5,17,26
+128462,Sialic acid metabolism,current,gained,13179,ST3GAL6,11,28
+128462,Sialic acid metabolism,current,gained,59782,ST8SIA6,18,23
+128462,Sialic acid metabolism,disabled,gained,3775,NEU1,20,32
+128462,Sialic acid metabolism,disabled,gained,13179,ST3GAL6,11,25
+128550,Organic cation transport,disabled,gained,5481,SLC22A2,10,21
+128768,RAS processing,current,displaced,56714,ABHD17C,27,19
+128793,DNA Damage Recognition in GG-NER,current,gained,2356,COPS2,20,23
+128793,DNA Damage Recognition in GG-NER,current,gained,4664,COPS8,18,22
+128793,DNA Damage Recognition in GG-NER,disabled,displaced,816,COPS6,21,20
+129246,Sensory processing of sound by inner hair cells of the cochlea,current,displaced,8708,MYO3A,23,18
+129355,Detoxification of Reactive Oxygen Species,current,gained,1456,GPX7,16,24
+129355,Detoxification of Reactive Oxygen Species,disabled,gained,1456,GPX7,16,23
+62479,Signalling to RAS,current,displaced,5307,NRAS,30,17
+62479,Signalling to RAS,disabled,displaced,2621,KRAS,26,15
+62479,Signalling to RAS,disabled,displaced,5307,NRAS,30,16
+62819,Homologous DNA Pairing and Strand Exchange,current,gained,3666,ATM,18,23
+62819,Homologous DNA Pairing and Strand Exchange,current,gained,3966,RAD50,17,25
+62819,Homologous DNA Pairing and Strand Exchange,current,gained,5869,RAD51C,15,21
+62819,Homologous DNA Pairing and Strand Exchange,disabled,gained,3966,RAD50,17,22
+127763,Synthesis of IP3 and IP4 in the cytosol,current,gained,10017,PLCD4,20,21
+127763,Synthesis of IP3 and IP4 in the cytosol,disabled,gained,10017,PLCD4,20,25
+127948,EGFR downregulation,current,gained,6408,TGFA,17,28
+127948,EGFR downregulation,current,gained,10285,AREG,20,27
+127948,EGFR downregulation,current,gained,57240,EPGN,18,25
+127948,EGFR downregulation,disabled,gained,6408,TGFA,17,24
+128253,GRB2:SOS provides linkage to MAPK signaling for Integrins ,disabled,displaced,1170,SRC,21,12
+128291,Recycling pathway of L1,current,displaced,3103,MSN,21,5
+128291,Recycling pathway of L1,disabled,displaced,3103,MSN,21,11
+128476,Type I hemidesmosome assembly,current,displaced,9184,LAMC2,27,17
+128476,Type I hemidesmosome assembly,disabled,displaced,9184,LAMC2,27,20
+128593,MyD88 deficiency (TLR2/4),current,displaced,337,BTK,24,19
+128593,MyD88 deficiency (TLR2/4),current,displaced,1091,CD36,27,13
+128593,MyD88 deficiency (TLR2/4),disabled,displaced,1091,CD36,27,8
+128785,Resolution of D-loop Structures through Synthesis-Dependent Strand Annealing (SDSA),current,gained,3666,ATM,19,25
+128785,Resolution of D-loop Structures through Synthesis-Dependent Strand Annealing (SDSA),disabled,gained,3666,ATM,19,23
+128797,RAB geranylgeranylation,current,gained,2218,RAB6A,20,24
+128797,RAB geranylgeranylation,current,gained,8305,RAB18,14,21
+128797,RAB geranylgeranylation,current,gained,8822,RAB21,16,28
+128797,RAB geranylgeranylation,current,gained,9158,RAB14,19,35
+128797,RAB geranylgeranylation,current,gained,12440,RAB12,17,23
+128797,RAB geranylgeranylation,current,displaced,82,CHML,31,19
+128797,RAB geranylgeranylation,current,displaced,5893,RAB6B,28,16
+128797,RAB geranylgeranylation,disabled,gained,2218,RAB6A,20,22
+128797,RAB geranylgeranylation,disabled,gained,8305,RAB18,14,25
+128797,RAB geranylgeranylation,disabled,gained,9158,RAB14,19,28
+128797,RAB geranylgeranylation,disabled,gained,12440,RAB12,17,24
+129145,RHOG GTPase cycle,current,gained,2286,EMD,20,28
+129145,RHOG GTPase cycle,current,displaced,709,TFRC,23,19
+129145,RHOG GTPase cycle,current,displaced,7832,STBD1,22,17
+129145,RHOG GTPase cycle,disabled,gained,2286,EMD,20,23
+129145,RHOG GTPase cycle,disabled,displaced,709,TFRC,23,18
+129145,RHOG GTPase cycle,disabled,displaced,12923,OPHN1,21,17
+129303,EGR2 and SOX10-mediated initiation of Schwann cell myelination,current,gained,6218,TEAD1,15,26
+62707,"Transport of bile salts and organic acids, metal ions and amine compounds",current,displaced,56984,SLC44A3,21,19
+127617,Apoptotic cleavage of cell adhesion  proteins,current,gained,6005,TJP1,15,21
+127617,Apoptotic cleavage of cell adhesion  proteins,disabled,gained,6005,TJP1,15,24
+127719,Common Pathway of Fibrin Clot Formation,disabled,displaced,4105,FGG,21,20
+127768,Synthesis of PIPs at the plasma membrane,current,gained,9067,PIK3C2B,8,21
+128002,p75NTR recruits signalling complexes,current,gained,2618,IRAK1,11,27
+128054,Endosomal Sorting Complex Required For Transport (ESCRT),current,gained,1717,CHMP5,20,21
+128054,Endosomal Sorting Complex Required For Transport (ESCRT),disabled,gained,1717,CHMP5,20,25
+128054,Endosomal Sorting Complex Required For Transport (ESCRT),disabled,gained,7131,VPS36,19,21
+128054,Endosomal Sorting Complex Required For Transport (ESCRT),disabled,displaced,12534,MVB12B,24,17
+128101,Fatty acids,current,gained,58628,CYP4A22,14,22
+128101,Fatty acids,disabled,gained,58628,CYP4A22,14,23
+128101,Fatty acids,disabled,displaced,56709,CYP4F11,21,20
+128138,Downregulation of SMAD2/3:SMAD4 transcriptional activity,current,displaced,2942,SKI,22,18
+128138,Downregulation of SMAD2/3:SMAD4 transcriptional activity,current,displaced,10949,TRIM33,48,15
+128138,Downregulation of SMAD2/3:SMAD4 transcriptional activity,disabled,gained,912,SKIL,18,33
+128138,Downregulation of SMAD2/3:SMAD4 transcriptional activity,disabled,displaced,2942,SKI,22,19
+128336,Mitochondrial tRNA aminoacylation,disabled,gained,7348,IARS2,5,46
+128501,Interleukin receptor SHC signaling,disabled,gained,2486,PTPN6,19,21
+128786,Resolution of D-loop Structures through Holliday Junction Intermediates,disabled,displaced,3735,RBBP8,24,20
+129020,E3 ubiquitin ligases ubiquitinate target proteins,current,gained,583,H2BC5,16,29
+129020,E3 ubiquitin ligases ubiquitinate target proteins,disabled,displaced,1532,UBA52,22,20
+129207,Class I peroxisomal membrane protein import,current,displaced,56593,PXMP4,24,19
+62422,Elastic fibre formation,disabled,displaced,8568,MFAP2,30,19
+62563,ERK/MAPK targets,disabled,gained,197,MAPK14,18,21
+62862,Cyclin A/B1/B2 associated events during G2/M transition,current,gained,336,CDC25B,12,29
+62862,Cyclin A/B1/B2 associated events during G2/M transition,disabled,gained,336,CDC25B,12,31
+127728,Collagen degradation,current,gained,4556,COL9A2,16,26
+127728,Collagen degradation,current,gained,8208,COL10A1,19,24
+127728,Collagen degradation,current,displaced,3698,COL9A1,22,20
+127728,Collagen degradation,current,displaced,7277,COL2A1,23,11
+127728,Collagen degradation,disabled,gained,4556,COL9A2,16,22
+127728,Collagen degradation,disabled,gained,59581,COL6A6,13,25
+127728,Collagen degradation,disabled,displaced,3698,COL9A1,22,19
+127728,Collagen degradation,disabled,displaced,7277,COL2A1,23,15
+127814,Signaling by Hippo,current,gained,1489,SAV1,17,27
+127814,Signaling by Hippo,current,gained,6494,MOB1A,11,31
+127918,Regulation of TLR by endogenous ligand,current,gained,1770,TLR2,18,27
+127918,Regulation of TLR by endogenous ligand,disabled,gained,1770,TLR2,18,34
+127918,Regulation of TLR by endogenous ligand,disabled,gained,7755,TLR1,20,26
+127918,Regulation of TLR by endogenous ligand,disabled,displaced,4063,HMGB1,22,18
+127918,Regulation of TLR by endogenous ligand,disabled,displaced,6188,S100A1,25,20
+128056,Golgi Associated Vesicle Biogenesis,current,displaced,10416,DNAJC6,26,17
+128103,Eicosanoids,current,gained,34060,TBXAS1,19,22
+128103,Eicosanoids,disabled,gained,34060,TBXAS1,19,28
+128169,FCERI mediated Ca+2 mobilization,current,gained,152,GRB2,18,21
+128274,TP53 Regulates Metabolic Genes,current,gained,1472,LAMTOR3,16,22
+128274,TP53 Regulates Metabolic Genes,current,gained,4691,LAMTOR5,19,24
+128274,TP53 Regulates Metabolic Genes,current,gained,7863,RRAGB,15,25
+128274,TP53 Regulates Metabolic Genes,current,gained,57453,LAMTOR4,18,21
+128274,TP53 Regulates Metabolic Genes,current,displaced,4554,AGO2,22,17
+128274,TP53 Regulates Metabolic Genes,disabled,gained,1472,LAMTOR3,16,22
+128274,TP53 Regulates Metabolic Genes,disabled,gained,4691,LAMTOR5,19,21
+128351,G alpha (z) signalling events,current,gained,1067,GNB2,16,30
+128351,G alpha (z) signalling events,current,gained,4617,GNB5,18,37
+128351,G alpha (z) signalling events,current,gained,4757,GNB3,17,31
+128351,G alpha (z) signalling events,current,gained,5053,GNG13,14,27
+128351,G alpha (z) signalling events,current,gained,6381,GNGT1,15,24
+128351,G alpha (z) signalling events,current,gained,10209,GNG12,13,26
+128351,G alpha (z) signalling events,current,gained,10399,GNB4,19,33
+128351,G alpha (z) signalling events,current,displaced,1825,ADCY6,21,19
+128351,G alpha (z) signalling events,current,displaced,2157,GNAI3,22,18
+128351,G alpha (z) signalling events,current,displaced,3203,ADCY3,27,16
+128351,G alpha (z) signalling events,current,displaced,5388,RGS4,24,15
+128351,G alpha (z) signalling events,current,displaced,9690,ADCY1,28,17
+128351,G alpha (z) signalling events,current,displaced,10654,ADCY5,23,14
+128351,G alpha (z) signalling events,disabled,gained,99,GNAI1,20,22
+128351,G alpha (z) signalling events,disabled,gained,1067,GNB2,16,24
+128351,G alpha (z) signalling events,disabled,gained,4617,GNB5,18,29
+128351,G alpha (z) signalling events,disabled,gained,4757,GNB3,17,25
+128351,G alpha (z) signalling events,disabled,gained,10399,GNB4,19,21
+128351,G alpha (z) signalling events,disabled,displaced,1825,ADCY6,21,18
+128351,G alpha (z) signalling events,disabled,displaced,2157,GNAI3,22,20
+128351,G alpha (z) signalling events,disabled,displaced,3203,ADCY3,27,19
+128351,G alpha (z) signalling events,disabled,displaced,5388,RGS4,24,16
+128351,G alpha (z) signalling events,disabled,displaced,9690,ADCY1,28,17
+128457,Assembly and cell surface presentation of NMDA receptors,current,displaced,4410,TUBB4B,24,17
+128457,Assembly and cell surface presentation of NMDA receptors,current,displaced,4719,TUBB1,25,19
+128457,Assembly and cell surface presentation of NMDA receptors,current,displaced,10269,TUBB6,30,20
+128624,Intraflagellar transport,current,displaced,12727,IFT43,21,16
+128624,Intraflagellar transport,disabled,displaced,12727,IFT43,21,17
+128788,HDR through Single Strand Annealing (SSA),current,gained,69,RAD1,11,22
+128788,HDR through Single Strand Annealing (SSA),current,gained,6965,HUS1,15,26
+128788,HDR through Single Strand Annealing (SSA),current,gained,57049,RAD9B,18,45
+128788,HDR through Single Strand Annealing (SSA),disabled,gained,57049,RAD9B,18,23
+129212,Late endosomal microautophagy,disabled,displaced,8339,MVB12A,26,19
+62459,Collagen biosynthesis and modifying enzymes,current,gained,1764,COL8A2,11,38
+62459,Collagen biosynthesis and modifying enzymes,current,gained,4556,COL9A2,19,35
+62459,Collagen biosynthesis and modifying enzymes,current,gained,7983,COL6A1,16,26
+62459,Collagen biosynthesis and modifying enzymes,current,gained,12573,COL9A3,10,30
+62459,Collagen biosynthesis and modifying enzymes,current,gained,13550,COL6A3,15,34
+62459,Collagen biosynthesis and modifying enzymes,current,gained,35120,COL25A1,17,22
+62459,Collagen biosynthesis and modifying enzymes,current,displaced,1905,COL11A1,30,18
+62459,Collagen biosynthesis and modifying enzymes,current,displaced,4182,COL3A1,25,14
+62459,Collagen biosynthesis and modifying enzymes,current,displaced,5897,COL11A2,24,16
+62459,Collagen biosynthesis and modifying enzymes,current,displaced,35359,COL27A1,21,15
+62459,Collagen biosynthesis and modifying enzymes,disabled,gained,1764,COL8A2,11,24
+62459,Collagen biosynthesis and modifying enzymes,disabled,gained,7983,COL6A1,16,23
+62459,Collagen biosynthesis and modifying enzymes,disabled,gained,35120,COL25A1,17,21
+62459,Collagen biosynthesis and modifying enzymes,disabled,displaced,4182,COL3A1,25,12
+62459,Collagen biosynthesis and modifying enzymes,disabled,displaced,35359,COL27A1,21,17
+62573,Assembly of collagen fibrils and other multimeric structures,current,gained,8378,COL12A1,20,28
+62573,Assembly of collagen fibrils and other multimeric structures,current,displaced,4182,COL3A1,24,15
+62573,Assembly of collagen fibrils and other multimeric structures,current,displaced,11718,COL5A2,27,14
+62573,Assembly of collagen fibrils and other multimeric structures,disabled,gained,8378,COL12A1,20,37
+62573,Assembly of collagen fibrils and other multimeric structures,disabled,displaced,4182,COL3A1,24,12
+62573,Assembly of collagen fibrils and other multimeric structures,disabled,displaced,8571,COL4A3,28,17
+62573,Assembly of collagen fibrils and other multimeric structures,disabled,displaced,11718,COL5A2,27,7
+127731,Integrin cell surface interactions,current,gained,3698,COL9A1,15,23
+127731,Integrin cell surface interactions,current,gained,12573,COL9A3,20,35
+127731,Integrin cell surface interactions,current,displaced,6978,COL16A1,84,17
+127731,Integrin cell surface interactions,current,displaced,11172,COL18A1,22,16
+127731,Integrin cell surface interactions,current,displaced,57247,COL6A5,32,20
+127731,Integrin cell surface interactions,disabled,displaced,3849,ITGA2,26,20
+127731,Integrin cell surface interactions,disabled,displaced,4556,COL9A2,23,19
+127823,Budding and maturation of HIV virion,current,gained,8339,MVB12A,18,24
+127823,Budding and maturation of HIV virion,current,displaced,189,UBC,24,19
+128016,RHO GTPases activate CIT,disabled,displaced,2002,RHOA,27,19
+128116,Nuclear Receptor transcription pathway,current,gained,1611,THRA,11,22
+128116,Nuclear Receptor transcription pathway,current,gained,5739,RORA,20,30
+128116,Nuclear Receptor transcription pathway,current,displaced,2138,ESRRG,37,20
+128116,Nuclear Receptor transcription pathway,current,displaced,7105,PGR,26,15
+128116,Nuclear Receptor transcription pathway,disabled,gained,286,NR4A2,19,24
+128116,Nuclear Receptor transcription pathway,disabled,gained,3568,RXRB,18,22
+128116,Nuclear Receptor transcription pathway,disabled,displaced,740,RARA,22,15
+128116,Nuclear Receptor transcription pathway,disabled,displaced,7105,PGR,26,17
+128116,Nuclear Receptor transcription pathway,disabled,displaced,11134,NR1H4,24,19
+128415,Glucagon-like Peptide-1 (GLP1) regulates insulin secretion,current,displaced,948,RAP1A,29,20
+128458,Negative regulation of NMDA receptor-mediated neuronal transmission,current,gained,61,CALM1,17,21
+128458,Negative regulation of NMDA receptor-mediated neuronal transmission,current,gained,5000,DLG3,19,23
+128458,Negative regulation of NMDA receptor-mediated neuronal transmission,current,displaced,3265,DLG2,24,18
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,current,displaced,69,RAD1,24,16
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,current,displaced,6965,HUS1,25,19
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,disabled,gained,554,BRCA1,13,24
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,disabled,displaced,6965,HUS1,25,15
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,disabled,displaced,8969,RFC3,22,17
+128790,Presynaptic phase of homologous DNA pairing and strand exchange,disabled,displaced,57049,RAD9B,27,13
+129347,STAT5 activation downstream of FLT3 ITD mutants,current,gained,3512,STAT5A,18,23
+129347,STAT5 activation downstream of FLT3 ITD mutants,disabled,gained,3512,STAT5A,18,24

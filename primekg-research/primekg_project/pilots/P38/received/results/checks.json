@@ -1,0 +1,23 @@
+{
+  "train_paths": 596,
+  "test_paths": 150,
+  "train_groups": 349,
+  "test_groups": 87,
+  "train_queries": 1192,
+  "eligible_queries": 1182,
+  "test_queries": 1500,
+  "rankings": 22500,
+  "student_params": 877,
+  "student_models": 9,
+  "reference_seed": 11,
+  "reference_rows": 1200,
+  "historical_match": 1158,
+  "clue_permutation_max_abs_error": 4.76837158203125e-07,
+  "protocol_sha256": "c17e000a9e4e116eeeb51bf63d5ff4f15ec7348609cbad667cfd82af1a7d52af",
+  "edges_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "motif_checkpoint_sha256": "0f2e4f7d21e01dc7c54d10b0db1a5de55c467a76f4ea2708f3ce6556a7654f8c",
+  "n_reserved": 125,
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "python": "3.12.14"
+}

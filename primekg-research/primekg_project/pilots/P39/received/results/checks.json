@@ -1,0 +1,21 @@
+{
+  "train_paths": 628,
+  "test_paths": 118,
+  "train_groups": 349,
+  "test_groups": 87,
+  "train_queries": 2512,
+  "usable": 2505,
+  "test_queries": 1180,
+  "reserved": 125,
+  "params": 666,
+  "rankings": 17700,
+  "historical_rows": 944,
+  "historical_match": 900,
+  "protocol_sha256": "389d1dd408263e65965e280b8f50453c06d9f51735046b44e06ff80165ec2380",
+  "edge_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "python": "3.12.14",
+  "advance": false,
+  "iterative_lower_above_zero": false
+}

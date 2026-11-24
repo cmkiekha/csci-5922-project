@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P34, P34b and the reviews of P35, P37 and P41.** This page states only what stands now. It
+**Last updated 23 November 2026, after P34, P34b and the reviews of P35 and P37 to P41.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -88,6 +88,8 @@ still use the permitted pathway records.
 | Training the P34b graph correction with contrast pairs (answers that should switch, answers that should stay), against ordinary training (external pilot, one fold, 48 or 84 training pathways) | −0.18 [−0.38, −0.01] hard; −0.34 [−0.57, −0.17] clean | P35 |
 | A network that reads the five inputs six ways (all five, and each four) and learns a weighting, against the full reading alone (external pilot, one fold, one seed) | −0.015 [−0.110, +0.080] hard; largest learned weight 16.8% against 16.7% for an equal share | P35 |
 | A graph network trained to predict a description of the missing members, against a plain average of the inputs' descriptions (external pilot, one fold; scored by choosing the true hidden set over a decoy, not by Recall@20) | −1.15 [−3.74, +1.45] points of pair accuracy; stopped before protein ranking | P41 |
+| A five-input student taught the preferences of a teacher given two extra true members, against the current system (external pilot, one fold) | −0.05 [−0.35, +0.35] hard | P38 |
+| Pretraining an encoder of the supplied proteins to predict a code for hidden members (JEPA style), against the same model trained on ranking alone (external pilot, one fold) | 0.00 [−0.35, +0.32] hard; +0.08 [−0.52, +0.72] against the current system | P40 |
 
 ## What the wrong input costs (P33)
 
@@ -117,6 +119,18 @@ P31-B at 46.14% and 49.75%.
 A substitute that interacts with the member it replaces costs the current system 0.42 points less
 [+0.17, +0.69] than a random substitute, although it is detected far less well (P34).
 
+## A lead from external pilots: candidates informing one another (P39, P40)
+
+A 666-weight network lets each of the 256 candidates read its closest fellow candidates under direct
+interaction, shared function and shared pathway, and adds a bounded correction to the current system's
+score. On one fold it scored +0.68 points [+0.22, +1.10] above the frozen current system on hard input
+(P39, fold 2) and, rerun on another fold, +0.76 [+0.19, +1.40] (P40, fold 3); on clean input +0.44
+[−0.08, +1.00] and +0.43 [−0.24, +1.26]. Scored here with its messages switched off, or with neighbours
+replaced at random, the fitted model loses the hard-input gain (+0.08 and +0.09 against the current
+system; `primekg_project/pilots/P39/results_check/message_ablation.json`). This is exploratory: one fold
+and one reference seed each, run by another assistant, and the message check is an intervention on a
+trained model. No system change follows until it is confirmed on five folds.
+
 ## Not yet established
 
 - Nothing has been confirmed on untouched data. The reserved pathways are closed and the development pathways
@@ -143,6 +157,9 @@ A substitute that interacts with the member it replaces costs the current system
 
 ## Next
 
+0. **Proposed after the review of P39: a five-fold confirmation of the candidate-to-candidate network**,
+   declared in advance, with the same network trained with messages off and with random neighbours, and
+   three reference seeds (`primekg_project/pilots/P39/REVIEW.md`). It is small enough to run on CPU.
 1. **P32, the architectural experiment, is designed and not run.** A query-conditioned graph network over
    the whole graph, scored as fixed rule score plus a learned correction that starts at zero, built as arms
    in `../primekg-pathway-completion/`. Primary comparison: the complete procedure (the network used both to

@@ -1,0 +1,25 @@
+{
+  "train_paths": 610,
+  "train_groups": 349,
+  "training_queries": 2440,
+  "eligible": 2438,
+  "test_paths": 136,
+  "test_groups": 87,
+  "test_queries": 1360,
+  "reserved": 125,
+  "development": 134,
+  "rankings": 24480,
+  "reference_rows": 1088,
+  "reference_matches": 1034,
+  "reference_minus_archive": {
+    "clean": -0.045916702568599595,
+    "hard": 0.05199687688971202
+  },
+  "rank_gate": false,
+  "edge_sha256": "545b43df21cc8c335f5508a9896ef5f3bb2d7abc45f559032da364813afd2906",
+  "protocol_sha256": "65840a5345da4d10802dccfe156664ba87b4610ccc67eb1a48ce9d497cc9209c",
+  "python": "3.12.14",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "pairing_gate": false
+}
