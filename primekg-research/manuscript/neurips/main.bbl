@@ -1,0 +1,112 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amara et~al.(2022)Amara, Ying, Zhang, Han, Zhao, Shan, Brandes,
+  Schemm, and Zhang]{graphframex}
+Kenza Amara, Zhitao Ying, Zitao Zhang, Zhichao Han, Yang Zhao, Yinan Shan,
+  Ulrik Brandes, Sebastian Schemm, and Ce~Zhang.
+\newblock {GraphFramEx}: Towards systematic evaluation of explainability
+  methods for graph neural networks.
+\newblock In \emph{Proceedings of the First Learning on Graphs Conference},
+  volume 198 of \emph{Proceedings of Machine Learning Research}, pages
+  44:1--44:23, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v198/amara22a.html}.
+
+\bibitem[Chandak et~al.(2023)Chandak, Huang, and Zitnik]{primekg}
+Payal Chandak, Kexin Huang, and Marinka Zitnik.
+\newblock Building a knowledge graph to enable precision medicine.
+\newblock \emph{Scientific Data}, 10\penalty0 (1):\penalty0 67, 2023.
+\newblock \doi{10.1038/s41597-023-01960-3}.
+
+\bibitem[Galkin et~al.(2024)Galkin, Yuan, Mostafa, Tang, and Zhu]{ultra}
+Mikhail Galkin, Xinyu Yuan, Hesham Mostafa, Jian Tang, and Zhaocheng Zhu.
+\newblock Towards foundation models for knowledge graph reasoning.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.04562}.
+
+\bibitem[Himmelstein et~al.(2017)Himmelstein, Lizee, Hessler, Brueggeman, Chen,
+  Hadley, Green, Khankhanian, and Baranzini]{hetionet}
+Daniel~Scott Himmelstein, Antoine Lizee, Christine Hessler, Leo Brueggeman,
+  Sabrina~L. Chen, Dexter Hadley, Ari Green, Pouya Khankhanian, and Sergio~E.
+  Baranzini.
+\newblock Systematic integration of biomedical knowledge prioritizes drugs for
+  repurposing.
+\newblock \emph{eLife}, 6:\penalty0 e26726, 2017.
+\newblock \doi{10.7554/eLife.26726}.
+
+\bibitem[Huang et~al.(2024)Huang, Chandak, Wang, Havaldar, Vaid, Leskovec,
+  Nadkarni, Glicksberg, Gehlenborg, and Zitnik]{txgnn}
+Kexin Huang, Payal Chandak, Qianwen Wang, Shreyas Havaldar, Akhil Vaid, Jure
+  Leskovec, Girish~N. Nadkarni, Benjamin~S. Glicksberg, Nils Gehlenborg, and
+  Marinka Zitnik.
+\newblock A foundation model for clinician-centered drug repurposing.
+\newblock \emph{Nature Medicine}, 30:\penalty0 3601--3613, 2024.
+\newblock \doi{10.1038/s41591-024-03233-x}.
+
+\bibitem[Huang et~al.(2025{\natexlab{a}})Huang, Barcel{\'o}, Bronstein, Ceylan,
+  Galkin, Reutter, and Romero~Orth]{motif}
+Xingyue Huang, Pablo Barcel{\'o}, Michael~M. Bronstein,
+  {\.{I}}smail~{\.{I}}lkan Ceylan, Mikhail Galkin, Juan~L. Reutter, and Miguel
+  Romero~Orth.
+\newblock How expressive are knowledge graph foundation models?
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 25021--25058, 2025{\natexlab{a}}.
+\newblock URL \url{https://proceedings.mlr.press/v267/huang25a.html}.
+
+\bibitem[Huang et~al.(2025{\natexlab{b}})]{motifcode}
+Xingyue Huang et~al.
+\newblock {MOTIF}: Official code and pretrained checkpoints.
+\newblock GitHub repository, revision 30b2ff3c, 2025{\natexlab{b}}.
+\newblock URL \url{https://github.com/HxyScotthuang/MOTIF/tree/30b2ff3c}.
+
+\bibitem[Kapoor and Narayanan(2023)]{leakage}
+Sayash Kapoor and Arvind Narayanan.
+\newblock Leakage and the reproducibility crisis in machine-learning-based
+  science.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Kiekhaefer and collaborators(2026)]{studycode}
+Carol~M. Kiekhaefer and collaborators.
+\newblock Prime{KG} pathway-completion research: experiment protocols,
+  implementations, and development results.
+\newblock Project repository; manuscript source snapshot
+  32ab6ba58b086a30dface2d47cf0be7e33dea1f5, 2026.
+\newblock URL \url{https://github.com/cmkiekha/csci-5922-project}.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, Poczos, Salakhutdinov,
+  and Smola]{deepsets}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan
+  Salakhutdinov, and Alexander~J. Smola.
+\newblock Deep sets.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.neurips.cc/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html}.
+
+\bibitem[Zhu et~al.(2021)Zhu, Zhang, Xhonneux, and Tang]{nbfnet}
+Zhaocheng Zhu, Zuobai Zhang, Louis-Pascal Xhonneux, and Jian Tang.
+\newblock Neural {Bellman-Ford} networks: A general graph neural network
+  framework for link prediction.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
+\newblock URL
+  \url{https://papers.neurips.cc/paper/2021/hash/f6a673f09493afcd8b129a0bcf1cd5bc-Abstract.html}.
+
+\bibitem[Zhu et~al.(2023)Zhu, Yuan, Galkin, Xhonneux, Zhang, Gazeau, and
+  Tang]{astarnet}
+Zhaocheng Zhu, Xinyu Yuan, Mikhail Galkin, Louis-Pascal Xhonneux, Ming Zhang,
+  Maxime Gazeau, and Jian Tang.
+\newblock {A*Net}: A scalable path-based reasoning approach for knowledge
+  graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/b9e98316cb72fee82cc1160da5810abc-Abstract-Conference.html}.
+
+\end{thebibliography}

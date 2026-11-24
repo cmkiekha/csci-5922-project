@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (-.1,0) rectangle (17.3,8.2);
+\tikzset{box/.append style={font=\sffamily\fontsize{8}{10}\selectfont}}
+\node[box,fill=PaleAmber,draw=Amber,text width=3.35cm,minimum height=1.45cm] (input) at (1.95,7.25) {\textbf{Five supplied proteins}\\Hard input: four recorded members\\and one substituted protein};
+\node[box,fill=PaleBlue,draw=Blue,text width=5.1cm,minimum height=1.45cm] (kg) at (7.15,7.25) {\textbf{Permitted PrimeKG relationships}\\Interactions; molecular functions;\\visible training-pathway memberships};
+\node[box,fill=PaleTeal,draw=Teal,text width=4.65cm,minimum height=1.45cm] (retr) at (14.4,7.25) {\textbf{Two fixed search rules}\\Shared-pathway support + graph walk\\10,843 eligible proteins $\rightarrow$ 256 candidates};
+\draw[arr] (input)--(kg); \draw[arr] (kg)--(retr);
+\node[box,fill=PaleBlue,draw=Blue,text width=6.35cm,minimum height=2.4cm] (gnn) at (4.05,4.65) {\textbf{MOTIF: published graph reasoning}\\Relation encoder + six entity-message layers\\\textcolor{Slate}{Keep relation encoder and layers 1--4 fixed.}\\\textcolor{Teal}{Adapt layers 5--6 and the neural scoring head.}\\Freeze all backbone weights before evidence fitting.};
+\node[box,fill=PaleTeal,draw=Teal,text width=5.1cm,minimum height=2.4cm] (path) at (11.15,4.65) {\textbf{Path evidence from the permitted graph}\\Per candidate: 5 supplied proteins\\$\times$ 8 connection patterns\\Encode each source; pool by mean and maximum.};
+\node[box,text width=2.1cm,minimum height=2.4cm] (rule) at (15.8,4.65) {\textbf{Rule scores}\\Support score\\Walk score};
+\draw[arr] (retr.south)--(14.4,6.2)-| (gnn.north);
+\draw[arr] (14.4,6.2)-| (path.north);
+\draw[arr] (14.4,6.2)-| (rule.north);
+\node[box,fill=PaleTeal,draw=Teal,text width=7.9cm,minimum height=1.25cm] (fuse) at (7.95,1.65) {\textbf{Small final scorer: 457 trainable parameters}\\Fits held-out-fold network and rule scores plus path evidence};
+\node[box,fill=Ink,draw=Ink,text=white,text width=2.35cm,minimum height=1.25cm] (out) at (15.5,1.65) {\textbf{Top 20 proteins}\\Prioritized proteins};
+\draw[arr] (gnn.south)--(4.05,2.95)-| ([xshift=-2cm]fuse.north);
+\draw[arr] (path.south)--(11.15,2.95)-| ([xshift=1cm]fuse.north);
+\draw[arr] (rule.south)--(15.8,2.7)-| ([xshift=3cm]fuse.north);
+\draw[arr] (fuse)--(out);
+\node[figlabel,anchor=west,text width=17cm] at (0,.25) {\textbf{Evidence policy:} held-out membership records are removed before every computation. All weights stay fixed when widening to 256.};
+\end{tikzpicture}

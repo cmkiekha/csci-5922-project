@@ -1,0 +1,280 @@
+\documentclass{article}
+
+% Numbered citations, as in the earlier draft.
+\PassOptionsToPackage{numbers,compress}{natbib}
+% "preprint" shows the author and prints "Preprint." in the footer.
+% For a NeurIPS submission remove the option (anonymous, with line numbers).
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx,array,tabularx}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,backgrounds}
+\pgfplotsset{compat=1.18}
+\input{figure_style}
+\newcommand{\Rtwenty}{\mathrm{Recall}@20}
+\newcommand{\pp}{\,\text{pp}}
+
+\title{Traceable Graph Evidence for Biological Pathway Completion from Incomplete Inputs}
+
+\author{%
+  Carol M.~Kiekhaefer \\
+  Department of Mathematical and Statistical Sciences \\
+  University of Colorado Denver \\
+  \texttt{carol.kiekhaefer@cuanschutz.edu}
+  % \And
+  % Second author \\ Affiliation \\ \texttt{email}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Biological pathways are recorded incompletely, and the proteins a researcher starts from may include one that does not belong. We study pathway completion under these conditions: given five proteins, one of which may be wrong, rank the remaining proteins of a knowledge graph so that the pathway's other recorded members appear among the first twenty. On a reduced PrimeKG graph of protein interactions, molecular functions and pathway memberships, we group overlapping pathways, remove every held-out membership before any computation, and build a ranking system in stages, measuring each stage against a matched alternative on 746 pathways. Adding a partly fine-tuned pretrained graph network (MOTIF) to two fixed graph rules raises Recall@20 by 6.0 points. Explicit path evidence read by a 457-parameter scorer adds 1.0 point, and the same scorer given another candidate's evidence adds nothing. A longer candidate list adds 0.5 points. The resulting system recovers 46.1\% of hidden members with one wrong input and 49.8\% with none, against a chance level of 0.2\% and an attainable maximum of 79.4\%. Two analyses isolate what the system uses. Keeping each supplied protein's signal separate inside a graph network adds 0.13 points over merging them. Deleting one record on a prediction's heaviest path removes that prediction from the first twenty in 82\% of cases, against 13\% for a matched record. Learned candidate selection, learned input reliability, joint training and latent prediction did not improve on the system under the same controls. All results are cross-fitted on training pathways; 125 reserved pathways remain unopened for confirmation.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+A biological pathway is a set of molecules that act together in a cellular process. Curated pathway databases list the members that have been documented, and these lists are incomplete and uneven: well-studied processes are recorded in more detail than others. A researcher who wants to extend a pathway usually starts from a handful of proteins believed to take part in it, and part of that starting set may be mistaken.
+
+A knowledge graph records such biology as typed links: two proteins interact, a protein performs a molecular function, a protein belongs to a pathway. PrimeKG assembles these links from many sources~\cite{primekg}. This paper asks whether explicit, checkable relationships of this kind help a neural network make better predictions when its input is incomplete or partly incorrect. The question has three parts, and we keep them separate throughout. Is the missing protein among the candidates the system considers? Is it ranked near the top? Can the records behind a prediction be named and tested?
+
+We pose the task as ranking under a fixed budget (Figure~\ref{fig:task}). A query supplies five proteins from one pathway; in the primary condition one of the five is replaced by a protein that is not a recorded member. The system returns twenty proteins, and we measure the share of the pathway's remaining recorded members among them, Recall@20. Three reference points help in reading this measure. Twenty proteins drawn at random from the 10{,}843 eligible ones recover 0.18\% of hidden members. Because 325 of the 746 pathways have more than twenty hidden members, no system can exceed 79.35\%. Two fixed graph rules with no neural component reach 38.63\%. The system retained in this paper reaches 46.14\%, which is 58\% of the attainable maximum.
+
+\begin{figure}[t]
+\centering\resizebox{\linewidth}{!}{\input{figures/task}}
+\caption{The task. Five proteins are supplied; in the primary condition one is a substitute that is not a member of the pathway. The system may use recorded interactions, molecular functions and memberships of other pathways to rank every eligible protein, and returns twenty. Links are schematic, not claims about specific biology.}
+\label{fig:task}
+\end{figure}
+
+The system is built in stages, and a stage is kept only if it improves on a matched alternative that differs from it in one respect. Two fixed rules select 256 candidate proteins. MOTIF, a pretrained knowledge-graph foundation model~\cite{motif}, scores the candidates after its last two layers and its scoring head are fine-tuned on the task; we chose it over ULTRA~\cite{ultra} after a matched comparison. A scorer with 457 parameters then combines the network's score, the rule scores and counts of eight kinds of path between each supplied protein and each candidate. To prevent leakage~\cite{leakage}, pathways that share many members are grouped, every membership of a held-out group is removed before retrieval, graph construction and training, and every reported difference is paired, with an interval obtained by resampling pathway groups.
+
+The ingredients are established. Degree-weighted path features~\cite{hetionet}, pretrained relational reasoning~\cite{nbfnet,ultra,motif} and permutation-invariant networks over sets~\cite{deepsets} all predate this work. The contribution is their adaptation to pathway completion from imperfect input, together with a measurement of what each one adds over a matched alternative:
+\begin{itemize}
+  \item A pathway-completion task with one deliberately wrong input, a protocol that removes held-out memberships before every computation, and reference points for reading Recall@20 (Section~\ref{sec:methods}).
+  \item A staged system in which each component's contribution is measured: 6.03 points for the network over the rules, 1.03 for path evidence and 0.46 for a longer candidate list (Table~\ref{tab:results}).
+  \item Experiments that isolate one change at a time: evidence against scrambled evidence, kinds of path, separate against merged input signals inside a graph network, and deletion of the records behind a prediction (Tables~\ref{tab:evidence} and~\ref{tab:network}).
+  \item Negative results reported under the same controls, including learned candidate selection, learned input reliability and joint training (Table~\ref{tab:negative}).
+\end{itemize}
+
+Two limits apply to everything that follows. A path in the graph is a recorded connection that can be inspected; it is not a verified biological mechanism. And every result is cross-fitted on training pathways: a reserved set of 125 pathways has not been opened.
+
+\section{Related work}
+\label{sec:related}
+Weighted path features have a substantial history in biomedical graph learning. Hetionet used degree-weighted path counts to reduce the influence of highly connected nodes in drug-repurposing prediction~\cite{hetionet}. We adopt that general principle rather than claim that weighted paths are new. Our implementation retains evidence separately for each of five supplied proteins and evaluates it alongside a pretrained graph backbone on a different task.
+
+Neural Bellman--Ford Networks learn how to combine path information for link prediction~\cite{nbfnet}. ULTRA constructs relation representations that can transfer across graphs with different vocabularies~\cite{ultra}. MOTIF extends relational reasoning through higher-order relational motifs and supplies the main backbone used here~\cite{motif}. Its official implementation combines a relational hypergraph encoder with a neural Bellman--Ford entity encoder~\cite{motifcode}. We reuse these components and published weights; our task is held-out pathway completion within a shared protein universe, not a new demonstration of universal cross-graph transfer.
+
+TxGNN illustrates the medical relevance of knowledge-graph learning for drug repurposing~\cite{txgnn}. Its drug--disease task, supervision, and evaluation differ from ours, so its numerical results are not a comparator for pathway Recall@20. Our matched comparisons instead give each method the same permitted evidence and, where the question concerns ranking, the same candidates.
+
+Our evidence scorer uses a shared transformation and symmetric pooling across supplied proteins, following the general principle of permutation-invariant set learning~\cite{deepsets}. For explanation, GraphFramEx distinguishes necessity from sufficiency under graph interventions~\cite{graphframex}. We adapt a deletion-based test to ranked candidates and compare named records with matched records on other supporting paths. These precedents locate the contribution in the task-specific design and empirical tests, rather than in inventing path weighting, set pooling, or deletion-based explanation.
+
+\begin{table}[t]
+\caption{What is reused, and what this project adds to it. Tested methods are separated from proposed architectural work.}
+\label{tab:attribution}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{2.7cm}p{4.65cm}X@{}}\toprule
+Component & Reused foundation & Project-specific adaptation or test \\\midrule
+Biomedical evidence & PrimeKG nodes and typed relationships~\cite{primekg} & A protein--function--pathway task; grouped membership withholding before every evidence-dependent computation. \\
+Graph backbone & MOTIF/ULTRA architectures, motif builders and released weights~\cite{motif,ultra,motifcode} & Anonymous pathway queries; local query graphs; adaptation of the last two entity layers and neural head; matched rules-only and backbone comparisons. \\
+Explicit paths & Degree weighting of paths~\cite{hetionet}; invariant set encoding~\cite{deepsets} & Eight defined connection patterns per supplied protein; a 457-parameter scorer; summed, scrambled, molecular-only and integration controls. \\
+Evidence attribution & Deletion-based necessity/sufficiency framework~\cite{graphframex} & Candidate-fixed rescoring; matched records on other paths; examination of predictions promoted into the top 20. \\
+Retrieval and ranking & Rule-based candidate selection; learned ranking & Separate candidate coverage from achievable top-20 recall; compare 115 versus 256 candidates and refitting versus frozen scoring. \\
+Next architecture (planned) & Relation-aware GNN reasoning and learned graph search~\cite{nbfnet,astarnet} & A whole-graph scorer tested for candidate selection, ranking, and both roles. No performance result for the proposed architecture is claimed. \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Methods}
+\label{sec:methods}
+\subsection{Study scope and data representation}
+The analysis uses a reduced PrimeKG export containing protein--protein interactions, protein--molecular-function annotations, and protein--pathway memberships. A \emph{record} is a unique interacting pair or a unique annotation pair. Reciprocal storage copies represent the same record for counting and deletion, while forward and inverse relation types are available to message passing. Drugs, diseases, sequence embeddings, and text embeddings are not inputs to the current retained procedure.
+
+The processed protein universe contains 10,849 proteins with at least one recorded pathway membership. The eligible pathway set comprises 1,005 pathways with 10--100 recorded members. Within this protein universe, the interaction matrix has 343,630 directed nonzero entries, corresponding to 171,815 undirected pairs, and there are 48,837 protein--function links. The eligible pathways contain 30,531 membership records before splitting. These are analysis-graph counts, not counts for the full PrimeKG release. The restriction to already annotated proteins defines the population to which the results apply.
+
+\subsection{Grouping pathways and constructing queries}
+For pathway member sets $M_a$ and $M_b$, membership overlap is
+\begin{equation}
+J(a,b)=\frac{|M_a\cap M_b|}{|M_a\cup M_b|}.
+\end{equation}
+We connect pathways when $J\geq0.5$ and define groups as the connected components. Thus overlapping chains stay together; not every pair within a group necessarily has overlap at least 0.5. Group-based splitting gives 746 training pathways in 436 groups, 134 development pathways in 93 groups, and 125 reserved pathways in 94 groups. Split seeds are 19 and 23. Development pathways supported earlier design choices; reserved pathways have not been evaluated in the current record.
+
+Each query samples five recorded members $A_q\subset M_q$. In the \emph{clean-input} condition these five are supplied. In the \emph{hard-input} condition one is replaced by a protein absent from the target's recorded membership list. The substitute is selected from proteins with similar binned interaction degree and function-annotation count, and input order is shuffled. Degree means the number of recorded neighbors, not biological importance. The substitute represents uncertain or conflicting input relative to the annotation; annotation absence does not establish biological nonmembership.
+
+Both conditions use the same hidden target set $H_q=M_q\setminus A_q$. The five originally sampled members and the substitute are excluded from possible outputs in both conditions, leaving 10,843 eligible proteins. In particular, the omitted fifth member is not silently added to the hard condition's target set. This keeps the answer set and denominator matched across conditions. Four input draws (20--23) and three training seeds (11, 17, 31) assess variation from supplied proteins and optimization. A seed fixes random choices in a repeated fit; it does not create a new pathway.
+
+\subsection{Strict evidence withholding and nested cross-fitting}
+The target pathway and its entire overlap group's membership records are removed from the background graph. Under the current \texttt{strict-v1} policy, all membership records of a held-out fold are additionally removed before candidate retrieval, path features, local graphs, relation structures, fitting, or scoring. Development and reserved memberships are excluded from the training background throughout. Protein interactions and molecular-function annotations remain available. This prevents direct membership transfer from a withheld pathway while retaining permitted biological context.
+
+Five folds are assigned at the group level using the project's fixed hash-based assignment. In an outer test fold $o$, the backbone is fitted without $o$. To train a final score combiner, rows from another fold $j$ are generated by a backbone fitted without either $o$ or $j$, with both held-out sets removed from its evidence. The combiner is fitted without $o$ and then applied to $o$. These \emph{out-of-fold scores} represent predictions for pathways excluded from the corresponding model's training, rather than predictions on its own fitted examples. This design is motivated by the risk of leakage in machine-learning-based science~\cite{leakage}. Proteins can recur across folds; pathway groups, not all protein identities, are held out.
+
+\subsection{Two fixed rules and the candidate list}
+A \emph{candidate list} is the subset of eligible proteins considered by the final scorer. The first rule, \emph{shared-pathway voting}, gives support to proteins in visible training pathways that overlap the supplied set $C_q$:
+\begin{equation}
+v_q(p)=\sum_{a\in\mathcal A_q}\left(\frac{|C_q\cap M_a|}{|C_q\cup M_a|}\right)^2\mathbf{1}[p\in M_a],
+\end{equation}
+where $\mathcal A_q$ contains only permitted training pathways. The second rule is a \emph{graph walk}: a restarting walk begins at each supplied protein over interactions, functions, and visible memberships. For each starting protein, 20 updates use restart probability 0.5. Visit scores are divided by node link count, and a geometric mean combines the five starting-protein scores, with $10^{-12}$ added before logarithms. Neither rule learns parameters. They are meaningful baselines because they use pathway overlap and network proximity, two plausible sources of biological support.
+
+The original list is the union of each rule's top 64 proteins, typically about 115 unique candidates. The retained procedure selects 256 eligible proteins. It orders proteins by the better of their two rule-rank positions, resolves ties by voting rank and then the fixed implementation order, and retains the first 256. Final score ties use a fixed seeded tie key. The prediction budget is always 20; increasing the candidate budget does not increase the number of reported answers.
+
+\begin{figure}[t]
+\centering\resizebox{\textwidth}{!}{\input{figures/architecture}}
+\caption{The retained procedure. Blue identifies the published backbone and biomedical graph; teal identifies project-specific selection and evidence combination. During initial adaptation, only the final two entity-message layers and neural head are trained. During evidence-scorer fitting, the adapted backbone is frozen. At evaluation, all learned parameters remain frozen, although the local graph and numerical representations are recalculated for the 256-candidate list. Arrows show information flow, not causal biological relationships.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Pretrained backbone and task adaptation}
+The checkpoint source is the official MOTIF repository, revision \texttt{30b2ff3c}, with file hashes recorded in the project configuration~\cite{motifcode,studycode}. The authors report that \texttt{motif\_3g.pth} and \texttt{ultra\_3g.pth} were pretrained on FB15k237, WN18RR, and CoDExMedium for 40,000 and 800,000 steps, respectively. Both use six-layer, 64-dimensional relation and entity networks. Consequently, our MOTIF--ULTRA comparison includes different pretrained checkpoints and a shared adaptation recipe; it is not an isolated test of architectural expressivity at equal pretraining cost.
+
+For each query, an anonymous query node connects to the five supplied proteins. The local graph includes those proteins, candidate proteins, their function terms, and permitted training-pathway nodes. It includes protein interactions among local proteins, function annotations, and memberships. Query attachments use the membership relation; three relation types plus their inverses give six computational relation types. Relation motifs are rebuilt after masking. Entity states start with the query-boundary vector at the anonymous node and zeros elsewhere; no protein-specific learned identity vector or sequence feature is injected.
+
+The implemented entity update uses relation-dependent, elementwise-product messages, sum aggregation, a query boundary input, a linear transformation, layer normalization, a rectified linear activation, and a residual connection. Writing the boundary as $b_v$ and relation representation as $r$, its schematic form is
+\begin{align}
+u_v^{(\ell)} &= b_v+\sum_r\sum_{u\in\mathcal N_r(v)}h_u^{(\ell)}\odot \psi_{\ell}(r_r),\\
+h_v^{(\ell+1)} &= h_v^{(\ell)}+\mathrm{ReLU}\!\left(\mathrm{LN}\!\left(W^{(\ell)}[h_v^{(\ell)};u_v^{(\ell)}]+b^{(\ell)}\right)\right).
+\end{align}
+Here $\psi_\ell$ is a learned affine projection shared across relation types, and $r_r$ is the encoded representation for type $r$. The actual checkpoint supplies the relation encoder and parameterization. A neural head converts the candidate representation and query relation representation into a scalar score. Higher scores mean higher predicted priority, not calibrated biological probability.
+
+The relation encoder and first four entity layers remain fixed during adaptation. The last two entity layers and head, totaling 50,049 trainable parameters, are fitted using AdamW (learning rate $10^{-4}$, weight decay $10^{-4}$, gradient-norm limit 1). Four training passes use one input draw each. The loss averages pairwise ordering errors between retrieved recorded members $p$ and unrecorded comparison candidates $n$:
+\begin{equation}
+\mathcal L_q=\frac{1}{|P_q||N_q|}\sum_{p\in P_q}\sum_{n\in N_q}\log\bigl(1+\exp(s_q(n)-s_q(p))\bigr).
+\label{eq:loss}
+\end{equation}
+Queries lacking either class are omitted from fitting this loss. Backpropagation adjusts trainable weights to increase recorded members' relative scores. Unrecorded comparison candidates may include undiscovered members, so they are not treated as experimentally verified biological negatives. After adaptation, the backbone is frozen for the evidence experiments and the retained system.
+
+\subsection{Eight path types and the final evidence scorer}
+A \emph{path} is a sequence of recorded links from a supplied protein to a candidate. Table~\ref{tab:paths} defines the eight types chosen to cover direct interactions, shared partners, shared functions, shared permitted pathways, and their shortest mixed combinations. This is a bounded, interpretable vocabulary, not an exhaustive or biologically optimal set.
+
+For a link of type $r$ between $u$ and $v$, the weight is $(d_r(u)d_r(v))^{-1/2}$, where $d_r$ counts neighbors for that relation. A path weight is the product of its link weights. For each supplied protein $c$, candidate $p$, and type $t$, the feature is
+\begin{equation}
+e_{q,c,p,t}=\sum_{\pi\in\Pi_t(c,p;G_q)}\ \prod_{(u,r,v)\in\pi}(d_r(u)d_r(v))^{-1/2}.
+\end{equation}
+Only simple paths are counted; mixed three-link types subtract walks that revisit an endpoint. A query therefore produces a candidate-by-5-by-8 evidence tensor. The code divides each type by its query mean and applies an inverse hyperbolic sine transform before training-fold standardization. Zero-evidence types remain zero before standardization.
+
+\begin{table}[t]\centering\small
+\caption{Eight path types. $c$ is a supplied protein, $p$ a candidate, $x$ an intermediate protein, $f$ a function, and $a$ a visible training pathway. Each arrow is a graph record.}
+\label{tab:paths}
+\begin{tabular}{@{}llp{3.3cm}@{}}\toprule
+Code & Route & Meaning \\\midrule
+P & $c\to p$ & Direct protein interaction \\
+PP & $c\to x\to p$ & Shared interaction partner \\
+F & $c\to f\to p$ & Shared molecular function \\
+M & $c\to a\to p$ & Shared visible pathway \\
+PF & $c\to x\to f\to p$ & Interaction, then shared function \\
+FP & $c\to f\to x\to p$ & Shared function, then interaction \\
+PM & $c\to x\to a\to p$ & Interaction, then shared pathway \\
+MP & $c\to a\to x\to p$ & Shared pathway, then interaction \\\bottomrule
+\end{tabular}
+\end{table}
+
+The final scorer receives six base features: standardized scores and normalized ranks for MOTIF, voting, and the graph walk. A shared $8\to8$ linear layer with ReLU encodes each supplied protein's evidence vector. Mean and maximum pooling across the five proteins yield 16 values; concatenating the six base features gives 22 inputs to a $22\to16\to1$ network with one ReLU. This 457-parameter model preserves source-specific patterns before pooling and is invariant to the order of supplied proteins. Its score is
+\begin{equation}
+s_q(p)=\rho\bigl([x_q(p);\operatorname{mean}_c\phi(e_{q,c,p});\operatorname{max}_c\phi(e_{q,c,p})]\bigr).
+\end{equation}
+It is trained on nested out-of-fold scores with the pairwise loss in Eq.~\ref{eq:loss}, AdamW (learning rate 0.003, weight decay $10^{-4}$), 15 passes, and batches of 64 queries. Scaling parameters are fitted only on training rows. The retained system reuses this scorer without refitting on longer lists.
+
+Controls sum sources before encoding, exchange candidate evidence, supply only link-count descriptors, restrict the path types, or merge them into one total. A second experiment compares late evidence with injection before the last two entity updates under matched joint training. A third compares a shared-record graph network with a similarly sized summary model under its amended, reduced training budget. These tests assess specific implementations rather than all possible integrations.
+
+\subsection{Prediction metrics and uncertainty}
+For the top-20 output $T_q$ and candidate set $L_q$, query recall is $|T_q\cap H_q|/|H_q|$. For example, retrieving 8 of 20 hidden recorded members gives 40\% recall. This measures recovered annotations, not the proportion of predictions that are biologically correct. We average draws and seeds within each pathway, then average pathways equally. Candidate coverage is $|L_q\cap H_q|/|H_q|$; the best possible Recall@20 within the list is $\min(20,|L_q\cap H_q|)/|H_q|$. The latter distinction matters for large pathways.
+
+Contrasts are paired on the same pathways, inputs, and fitting seeds. Reported 95\% intervals use 5,000 bootstrap resamples of overlap groups, retaining the pathways and repeated measurements within each sampled group. These are unadjusted development intervals; calibration and the final confirmation protocol remain to be settled. Repeated model fits are not counted as independent pathways. A difference of 1 percentage point means, on average, one additional recovered member per 100 hidden members under this macro-averaged measure; it does not mean one extra recovery on every pathway.
+
+\subsection{Record-deletion test of prediction dependence}
+The deletion test examines predictions that path evidence promoted into the top 20 relative to MOTIF plus rules. For each pathway--seed pair on one hard-input draw, it selects the candidate with the largest rank improvement without consulting its membership label. This yields 2,211 selected instances covering 1,115 distinct proteins across 745 queries. The selection limits the population addressed by the explanation test.
+
+We rank supporting records either by a local sensitivity estimate from the trained scorer or by their normalized path weight. Budgets of 1, 3, and 10 records are deleted, with three prespecified as primary. The primary matched analysis includes 2,182 instances in 743 pathways. The primary comparator deletes equally many distinct records of the same kinds on the candidate's other paths, matched approximately on endpoint connectivity; three random matches are averaged at the primary budget. Cases without a valid match are omitted from that comparison and counted. Reciprocal copies of a record are deleted together.
+
+With candidate identities fixed and model weights unchanged, we recompute rule scores, local graph representations, path features, and all candidate scores. The margin is the candidate's score minus the twentieth-highest score among the other candidates. The outcome is the fall in this margin, divided by the original query's score standard deviation, alongside the proportion leaving the top 20. A greater fall after named-record deletion supports model dependence on those records. It does not prove that the records are sufficient, causal, or experimentally correct. A keep-only-records check did not retain complete paths and was not interpreted as a sufficiency test.
+
+\begin{figure}[t]\centering\resizebox{\linewidth}{!}{\input{figures/evidence}}
+\caption{Traceable evidence and its test. Two different routes support candidate C. Removing a named record changes the evidence available to the scorer. Recomputing all candidate scores, while keeping the candidate list fixed, tests whether that record supports C's position more than a matched record does. The schematic illustrates the intervention, not a measured biological mechanism.}
+\label{fig:evidence}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+Table~\ref{tab:results} builds the retained system step by step, Table~\ref{tab:evidence} isolates the path evidence, and Figure~\ref{fig:contrasts} shows the matched comparisons together. Under the strict policy, MOTIF plus rules exceeds learned rules alone by 6.03 points (95\% interval 5.23--6.81). This supports useful learned graph computation in this task. The smaller MOTIF--ULTRA difference should be read as a comparison of pretrained and adapted pipelines, given their unequal pretraining histories.
+
+Keeping the type and supplied-protein source of path evidence adds 1.03 points (0.72--1.41). Exchanging evidence between candidates produces essentially no improvement: $-0.01$ points ($-0.09$ to 0.07). Molecular-only evidence adds 0.75 points (0.44--1.09), while all eight types outperform molecular-only evidence by 0.28 points (0.11--0.45). Thus the added evidence is not useful solely because of other pathway memberships, although those routes retain incremental value. The underlying network and rules still use permitted pathway records in the molecular-only arm.
+
+\input{tables/tab_system}
+
+\input{tables/tab_evidence}
+
+Adding evidence inside the last part of the network did not improve on late addition: $-0.08$ points ($-0.20$ to 0.05). The shared-record network added 0.14 points ($-0.03$ to 0.31) under a reduced training budget and did not outperform its summary-model comparator. These outcomes favor the smaller retained procedure within the tested designs; they do not establish that deeper architectural changes cannot help.
+
+The retained system widens the candidate list with unchanged weights and gains 0.46 points (0.24--0.71) on hard input and 0.57 points (0.26--0.94) on clean input. Refitting the final scorer adds $-0.01$ points ($-0.15$ to 0.13) and $-0.08$ points ($-0.21$ to 0.06), respectively. Hard-input candidate coverage increases from approximately 63.35\% to 72.92\%, considerably more than final recall. More available answers therefore do not automatically become higher-ranked answers.
+
+The deletion test provides a different kind of evidence. Deleting three records selected by the trained attribution rule lowers the standardized candidate margin by 1.07 units more than its matched control (1.02--1.13); 94\% of selected candidates leave the top 20, compared with 14\% under matched deletion. These are score-margin and rank-dependence outcomes, not recall gains or estimates of database-error prevalence. The simpler path-weight selector is supported by its own matched comparison and is retained for subsequent explanation work.
+
+\begin{figure}[t]\centering\resizebox{\linewidth}{!}{\input{figures/contrasts}}
+\caption{What matched experiments add with one input wrong. Each row compares two systems that differ in one respect; bars are paired 95\% intervals over pathway groups. Circles mark intervals above zero. Path evidence helps only when it belongs to the candidate, and the single positive change inside a network is keeping the supplied proteins' signals separate.}
+\label{fig:contrasts}
+\end{figure}
+
+\subsection{A change inside the network}
+\label{sec:network}
+
+The retained system reads the five supplied proteins as one set. To test whether a network benefits from knowing which supplied protein a signal came from, we trained a small graph network from scratch to add a correction to the frozen system's score on the fixed 256 candidates. It has three message-passing layers and 23{,}745 weights, and its correction starts at zero. In one version each supplied protein sends its own signal and the five are pooled only at the end; in the other the five send one merged signal. The two versions have the same architecture, the same number of weights and the same training, with no training length selected.
+
+Keeping the signals separate gains 0.13 points with one input wrong (Table~\ref{tab:network}). The gain is positive for all three seeds and at every training length, and it grows with training. With all inputs genuine no difference is shown, and no advantage over a model of the same size without graph steps is shown ($+0.15$ points, interval $-0.11$ to $+0.44$). The retained system is unchanged by this experiment. Its value is that it isolates one architectural property and measures its effect.
+
+\input{tables/tab_network}
+
+\subsection{What the wrong input costs}
+\label{sec:input}
+
+Telling the retained system which supplied protein is wrong, and giving that protein zero weight in the rules, the network and the path evidence, gains 1.11 points (Table~\ref{tab:input}). This measures what the intervention is worth in this system; it is not a bound on other architectures. About 2.5 points then remain between the two input conditions, which is the cost of having four genuine inputs in place of five. A trained detector separates the wrong input from the genuine ones with an area under the curve of 0.93, yet using its estimates as weights lowers recall. Detecting the wrong input is therefore easier than benefiting from the detection.
+
+\input{tables/tab_input}
+
+\subsection{Ideas that did not improve the system}
+\label{sec:negative}
+
+Table~\ref{tab:negative} lists changes that were tested under the same protocol and did not improve the retained system. In addition, a small trained selector over all eligible proteins placed fewer hidden members on the candidate list than the two rules did, and latent-prediction objectives gave no advantage over matched controls. These results narrow the search: with the ranking network frozen, changes to candidate selection and to the weighting of inputs have not helped, while the one positive architectural effect (Section~\ref{sec:network}) came from how the network processes the supplied proteins.
+
+\input{tables/tab_negative}
+
+% TODO (pending the five-fold confirmation, P39b): a subsection on messages exchanged among the candidates.
+
+\section{Interpretation, limitations and next architecture}
+The strongest finding is the value of adapted graph reasoning over learned combinations of the two rules. The next contribution is smaller but mechanistically more specific: retaining path kind and source improves ranking beyond the backbone and rules, and exchanged evidence fails to reproduce that gain. The architectural null results are informative because they direct effort toward unresolved limitations rather than imply that adding complexity is beneficial.
+
+Several boundaries remain. Pathway annotations are incomplete and unevenly studied. Candidate eligibility excludes proteins without any recorded pathway annotation. The hard-input substitution is a controlled proxy for imperfect evidence, not a model of every experimental error. Shared proteins and function annotations remain across splits, so this is not a fully unseen-protein evaluation. The deletion test concerns selected promoted predictions and tests computational dependence, not biological mechanism. The record-level network's training budget was reduced, and later variants have repeatedly used the same development pathways. Reported intervals do not correct for the full history of design exploration. Reserved-pathway confirmation and interval-calibration decisions are outstanding.
+
+The next architectural study should test a relation-aware model over the permitted whole graph, allowing its output to affect which proteins enter the list, their final ordering, or both. A proposed residual design adds a learned correction to the fixed-rule score; a zero-initialized correction would reproduce the reference ordering before training, providing a direct software gate and a stable starting point. This is a design proposal, not a fitted result. Learned graph search has precedent in A*Net~\cite{astarnet}; the proposed contribution would be the specific evidence-preserving design and controlled role comparison, not the invention of learned graph search. The reference is the retained system with 256 candidates. The primary endpoint should be final Recall@20 for the complete proposed procedure, with selection-only and ranking-only arms isolating where any gain occurs. A matched non-graph model and a refitted scorer without the new signal would control for capacity and retraining. The final protocol, feasibility gate, and clean-input safeguard must be fixed before evaluation. A hard top-$k$ selector is discrete; a differentiable joint training claim would require an additional defined mechanism.
+
+\section{Reproducibility, ethics and AI use}
+The source snapshot is the project repository at revision \texttt{32ab6ba58b08} (full hash in the source manifest)~\cite{studycode}. The accompanying manuscript package records the source of each major result and distinguishes the mentor's refactored package from the later strict-policy procedure. Numerical checks include reproduction of saved baseline hits, comparison of backbone scores and gradients with reference computations, and independent recomputation of reported hit counts. These checks concern implementation consistency; they do not replace independent data or confirmation.
+
+Biomedical databases overrepresent well-studied proteins and processes. Recovery of existing annotations may therefore reward documentation patterns as well as biological relevance. Subsequent evaluation should examine performance by pathway size and annotation density, report mapping and exclusion coverage, and preserve unrecorded candidates as research hypotheses. The intended application is prioritization for investigation, with experimental and clinical evaluation required for downstream medical use. There are no patient-level intervention results in this study.
+
+Generative AI tools, including ChatGPT/OpenAI tools and Anthropic Claude in the documented project workflow, assisted with code development, experimental planning, drafting, and explanation. This manuscript and its original diagrams were prepared with AI assistance. The human authors are responsible for verifying implementation, references, reported results, and final wording; the author list and contribution statement must be confirmed before submission. Model names and versions should be completed from the team's usage record. No new model fits were performed in preparing this manuscript package.
+
+\section{Conclusion}
+The current development evidence supports a compact procedure combining adapted graph reasoning, fixed search rules, and source-resolved path evidence for pathway completion. Matched experiments clarify what contributes to recall, what remains limited by candidate selection and ordering, and which recorded links support selected predictions. The next architectural comparison should build on this verified reference and test distinct roles for whole-graph learning before reserved-pathway confirmation.
+
+\begin{ack}
+% TODO: name the mentor and any support. The \texttt{ack} environment is hidden in an anonymous submission.
+The author thanks her research mentor for the refactored software package on which the experiments run, and the instructor of CSCI 5922 at the University of Colorado Boulder for the framing of the architectural question.
+\end{ack}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% The NeurIPS paper checklist is required for a conference submission and is included in this project.
+% Uncomment the two lines below to append it.
+% \newpage
+% \input{checklist.tex}
+
+\end{document}
