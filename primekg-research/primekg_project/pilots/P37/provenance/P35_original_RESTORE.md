@@ -1,0 +1,7 @@
+# Replaying the P35 fits
+
+The primary experiment used 3 seeds, two complementary held-out pathway-group partitions and 4 trained correction arms. The six-view feasibility test used seed 11 and 3 readouts in both training partitions. A checkpoint labelled h0 was fitted on half 0 and evaluated on half 1. The result tables define train_half the same way.
+
+Use the implementation and its instructions on the research/pathway-disambiguation branch of cmkiekha/csci-5922-project, under primekg-research/primekg_project/pilots/P35. The backbone starts from the released MOTIF checkpoint verified by the package. Apply all tensors in outer0_motif_changed_SEED.pt to that backbone's state dict, then load the complete state. scorer_SEED.pt holds the P31-B combiner and its normalization constants. Model states ending _last.pt hold the trained model weights and run labels. The P34b-style corrections were saved at pass 15. The six-view fits were saved at pass 5. Trained states are for the local reconstructed reference. The exact historical replay needs the original historical weights.
+
+The ordinary prediction file records top-20 hit counts and recovered recorded proteins for every primary query. The paired file records the switch and stability diagnostic outcomes. The changed-protein table translates recovered IDs to PrimeKG names at seed 11, pass 15 for P35 and pass 5 for six views. The reference audit directly compares the historical and local hit counts, with all hidden recorded members in the denominator. Unrecorded candidates have uncertain biological membership.

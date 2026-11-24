@@ -1,0 +1,14 @@
+{
+  "fit_pathways": 614,
+  "test_pathways": 132,
+  "fit_groups": 348,
+  "test_groups": 88,
+  "proteins": 10849,
+  "fit_examples": 2456,
+  "unique_queries": 1320,
+  "scored_lists": 19800,
+  "baseline_256_order_exact_matches": 3168,
+  "independent_primary_delta": -0.5228251751325923,
+  "trainable_parameters": 437,
+  "hard_queries_with_multiple_clues_in_visible_set": 289
+}

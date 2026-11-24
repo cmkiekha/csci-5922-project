@@ -1,0 +1,47 @@
+path,pathway,draw,seed,event,protein_node,protein
+62477,Initial triggering of complement,22,11,lost_top20_member_removed_from_shortlist,13247,COLEC11
+62542,Cholesterol biosynthesis,22,11,lost_top20_member_removed_from_shortlist,344,LBR
+62542,Cholesterol biosynthesis,23,11,lost_top20_member_removed_from_shortlist,344,LBR
+62721,"Biosynthesis of the N-glycan precursor (dolichol lipid-linked oligosaccharide, LLO) and transfer to a nascent protein",21,11,newly_retrieved_and_in_top20,1131,ALG2
+62721,"Biosynthesis of the N-glycan precursor (dolichol lipid-linked oligosaccharide, LLO) and transfer to a nascent protein",22,11,newly_retrieved_and_in_top20,1131,ALG2
+62996,Interferon alpha/beta signaling,21,11,lost_top20_member_removed_from_shortlist,2416,IFNA4
+127652,ISG15 antiviral mechanism,20,11,newly_retrieved_and_in_top20,1407,KPNA5
+127652,ISG15 antiviral mechanism,23,11,newly_retrieved_and_in_top20,8235,EIF4G2
+127737,Acyl chain remodelling of PC,22,11,lost_top20_member_removed_from_shortlist,59801,LPCAT4
+127739,Acyl chain remodelling of PS,22,11,newly_retrieved_and_in_top20,9841,OSBPL10
+127772,Synthesis of PIPs at the Golgi membrane,22,11,newly_retrieved_and_in_top20,2262,SACM1L
+128017,RHO GTPases activate KTN1,20,11,newly_retrieved_and_in_top20,1553,KIF5A
+128033,"Cobalamin (Cbl, vitamin B12) transport and metabolism",21,11,newly_retrieved_and_in_top20,5949,CTRC
+128106,Ethanol oxidation,23,11,newly_retrieved_and_in_top20,7924,ACSS1
+128184,EPHA-mediated growth cone collapse,21,11,lost_top20_member_removed_from_shortlist,6399,MYH14
+128184,EPHA-mediated growth cone collapse,23,11,newly_retrieved_and_in_top20,1551,EFNA1
+128199,SUMOylation of DNA damage response and repair proteins,21,11,newly_retrieved_and_in_top20,2371,NUP98
+128200,SUMOylation of transcription factors,23,11,newly_retrieved_and_in_top20,4235,PIAS4
+128249,Attenuation phase,23,11,newly_retrieved_and_in_top20,1083,HSPA8
+128278,Lysosphingolipid and LPA receptors,20,11,newly_retrieved_and_in_top20,3224,PLPPR1
+128278,Lysosphingolipid and LPA receptors,21,11,newly_retrieved_and_in_top20,11723,PLPPR4
+128278,Lysosphingolipid and LPA receptors,23,11,newly_retrieved_and_in_top20,2804,LPAR1
+128344,Miscellaneous transport and binding events,20,11,newly_retrieved_and_in_top20,156,ADD2
+128344,Miscellaneous transport and binding events,20,11,newly_retrieved_and_in_top20,1405,NIPAL3
+128344,Miscellaneous transport and binding events,20,11,newly_retrieved_and_in_top20,13928,NIPAL4
+128344,Miscellaneous transport and binding events,20,11,lost_top20_member_removed_from_shortlist,7336,ADD3
+128344,Miscellaneous transport and binding events,22,11,lost_top20_member_removed_from_shortlist,7336,ADD3
+128348,Ca2+ pathway,21,11,newly_retrieved_and_in_top20,1073,GNB1
+128348,Ca2+ pathway,21,11,newly_retrieved_and_in_top20,8932,PLCB2
+128482,Interleukin-10 signaling,22,11,newly_retrieved_and_in_top20,4472,CCL4L1
+128539,RA biosynthesis pathway,23,11,lost_top20_member_removed_from_shortlist,12653,AKR1C3
+128711,BBSome-mediated cargo-targeting to cilium,21,11,lost_top20_member_removed_from_shortlist,298,SMO
+128817,TP53 regulates transcription of additional cell cycle genes whose exact role in the p53 pathway remain uncertain,20,11,lost_top20_member_removed_from_shortlist,3566,CNOT8
+128817,TP53 regulates transcription of additional cell cycle genes whose exact role in the p53 pathway remain uncertain,20,11,lost_top20_member_removed_from_shortlist,13391,CNOT6L
+128824,Neurexins and neuroligins,23,11,newly_retrieved_and_in_top20,34040,NLGN4X
+128827,Signaling downstream of RAS mutants,21,11,newly_retrieved_and_in_top20,1693,ARAF
+128860,Golgi Cisternae Pericentriolar Stack Reorganization,21,11,newly_retrieved_and_in_top20,1919,RAB2A
+128880,Establishment of Sister Chromatid Cohesion,22,11,newly_retrieved_and_in_top20,57819,ESCO1
+128905,Lysine catabolism,20,11,lost_top20_member_removed_from_shortlist,9009,PHYKPL
+128905,Lysine catabolism,21,11,lost_top20_member_removed_from_shortlist,2064,DLST
+128905,Lysine catabolism,22,11,lost_top20_member_removed_from_shortlist,13528,AADAT
+128905,Lysine catabolism,23,11,lost_top20_member_removed_from_shortlist,2064,DLST
+128926,tRNA processing in the nucleus,21,11,lost_top20_member_removed_from_shortlist,10972,RPP21
+128926,tRNA processing in the nucleus,22,11,lost_top20_member_removed_from_shortlist,10972,RPP21
+129021,COPI-dependent Golgi-to-ER retrograde traffic,22,11,newly_retrieved_and_in_top20,5174,KIFC1
+129264,FCGR3A-mediated phagocytosis,22,11,lost_top20_member_removed_from_shortlist,2501,MYO5A

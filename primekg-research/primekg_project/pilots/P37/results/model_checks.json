@@ -1,0 +1,9 @@
+{
+  "pooling_matches_explicit_incidence_sum": true,
+  "source_order_invariance_of_hypergraph_features": true,
+  "zero_initial_residual": true,
+  "parameter_count_matched": true,
+  "additive_channel_constant_per_shared_clue": true,
+  "all_six_traces_finite": true,
+  "fold_and_own_group_memberships_masked": true
+}

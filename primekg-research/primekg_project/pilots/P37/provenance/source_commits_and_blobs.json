@@ -1,0 +1,259 @@
+{
+  "source_commit": "adaad88748c088e944101f0ead2b3a07f6f1aa74",
+  "protocol_commit": "b87c91311b889f96bdb4c088714d5916392baa39",
+  "teacher_protocol_commit": "adaad88748c088e944101f0ead2b3a07f6f1aa74",
+  "history": [
+    {
+      "sha": "adaad88748c088e944101f0ead2b3a07f6f1aa74",
+      "date_utc": "2026-11-24T00:21:03Z",
+      "message": "Register the exploratory teacher qualification after the P37 primary result"
+    },
+    {
+      "sha": "2de01d77bb2cc14aae6ab6552fbc016d6787dd2d",
+      "date_utc": "2026-11-24T00:17:24Z",
+      "message": "Document P37 reproduction and shortlist diagnostics"
+    },
+    {
+      "sha": "8c484974ebf69401ba220b805551c5de52dadaa4",
+      "date_utc": "2026-11-24T00:17:19Z",
+      "message": "Document P37 reproduction and shortlist diagnostics"
+    },
+    {
+      "sha": "a0d8426206b4ba57b8538714b2d32073a6732de7",
+      "date_utc": "2026-11-24T00:17:13Z",
+      "message": "Check exact additive inputs and allow floating-point kernel rounding"
+    },
+    {
+      "sha": "1d58c35fb250537a01034af0e61f27250ef2bf84",
+      "date_utc": "2026-11-24T00:16:19Z",
+      "message": "Implement P37 run.py"
+    },
+    {
+      "sha": "f9b95d7df59d883c7f7fc6ebfffee0306bfaea96",
+      "date_utc": "2026-11-24T00:16:13Z",
+      "message": "Implement P37 check_model.py"
+    },
+    {
+      "sha": "7c8efd66c9b1d743b6249982d966bd2a2a30f611",
+      "date_utc": "2026-11-24T00:16:07Z",
+      "message": "Implement P37 analyse.py"
+    },
+    {
+      "sha": "2618646eea54063d6f0d1ca4afb0ddd656c3633f",
+      "date_utc": "2026-11-24T00:16:00Z",
+      "message": "Implement P37 evaluate.py"
+    },
+    {
+      "sha": "ad0355593d44aa0f2a8800b46bf37ea3114c1ec7",
+      "date_utc": "2026-11-24T00:15:54Z",
+      "message": "Implement P37 retriever.py"
+    },
+    {
+      "sha": "b87c91311b889f96bdb4c088714d5916392baa39",
+      "date_utc": "2026-11-24T00:12:07Z",
+      "message": "Register P37 whole-universe hypergraph retrieval before fitting"
+    }
+  ],
+  "files": [
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/PROTOCOL.md",
+      "git_blob_sha": "88740322128c7832cd3e2581520f6e656efd7942"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/README.md",
+      "git_blob_sha": "438150b4f42e40b4ecc455b7893e7d5f2fdb24af"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/TEACHER_PROTOCOL.md",
+      "git_blob_sha": "5a9fe6552cb51a3805bc16f3c86e088a4a9dd5b9"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/analyse.py",
+      "git_blob_sha": "9f5dcdf424f592d7e123c92061202355e5ac7d2f"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/check_model.py",
+      "git_blob_sha": "023bb76775c6e48e8855fe1a30c19e15a057f489"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/diagnostics.py",
+      "git_blob_sha": "0d75524ee0ba62474ef6f00444bb70a51e57e1b6"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/evaluate.py",
+      "git_blob_sha": "1c41fbd80294f0ed28f10af26871eb58474af046"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/retriever.py",
+      "git_blob_sha": "ded13af506fd2adaa84c9286e8472e792efeead1"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P37/run.py",
+      "git_blob_sha": "1930b3be41825e1c47bfc65465f1af3bebeff2c7"
+    },
+    {
+      "path": "primekg-pathway-completion/CLAUDE.md",
+      "git_blob_sha": "631188c834bee62209b64dcc725ef2b468b650a7"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/__init__.py",
+      "git_blob_sha": "42a97f7be0981fef5e4c03663b9083e55a41ca5e"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/__main__.py",
+      "git_blob_sha": "d960157288bbdf32253279163d97af97de2c87d0"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/backbone.py",
+      "git_blob_sha": "92f973972205e7596bcb8646a2ac6a8576721435"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/config.py",
+      "git_blob_sha": "86897f13efb1993e513a622b961e98614a5e54ec"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/data.py",
+      "git_blob_sha": "4a7c86066a4d31c08c7795c36b381ce57ec1af61"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/evaluate.py",
+      "git_blob_sha": "ff5fb6b061bc6bc341683bb635fecd29d48199f0"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/evidence.py",
+      "git_blob_sha": "9878500792b9c1c9a6dbb5e7173def74af011aa7"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/fusion.py",
+      "git_blob_sha": "2216342db7ce1f950c03909dd872570b7847a13d"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/pipeline.py",
+      "git_blob_sha": "928b7ff1c3e5590329a280d8c834020cd6e948d2"
+    },
+    {
+      "path": "primekg-pathway-completion/pathway_completion/retrieval.py",
+      "git_blob_sha": "56b090d9b7f509ebf0fec22acc1e3701645aa5ed"
+    },
+    {
+      "path": "primekg-pathway-completion/requirements.txt",
+      "git_blob_sha": "1a05f3e17a08b43994251010d995cb708de8bf44"
+    },
+    {
+      "path": "primekg-pathway-completion/setup.sh",
+      "git_blob_sha": "1ba22f049a725ffab99a43ba0eb8d4d44d619846"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P33/p33.py",
+      "git_blob_sha": "4b5a6357f0f79fe2c130ffbca62b251a14f7fa16"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P34/p34.py",
+      "git_blob_sha": "258693d9f822cc109abd63829078e3fa937dc12b"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/README.md",
+      "git_blob_sha": "39756b3b0efbdeac85529d28c11e1ce857f9644c"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/REFERENCE_AMENDMENT.md",
+      "git_blob_sha": "ac6f5713c911a6068bfd4115eaae9a0b2750b89c"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/analyse.py",
+      "git_blob_sha": "9bf48f1793b9c00c970cf0c6f24dd0ac50320664"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/check_six_view.py",
+      "git_blob_sha": "75254e5f7c514663caa5c29b6b3c2a88dd7ffcb2"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/export_run.py",
+      "git_blob_sha": "63e3fcdbaf08cacf005de2e71b30bb3eaf520a2b"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/import_reference.py",
+      "git_blob_sha": "314d7f9a38ed97a2a576a75da65cea32a020cc49"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/inspect_views.py",
+      "git_blob_sha": "290b704267d275889f93a8b835a9b3f0c0847eae"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/omission.py",
+      "git_blob_sha": "62ed965efb5021680f9b444039dc83c3eebfeef6"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/opportunity.py",
+      "git_blob_sha": "f1ac5a52e2c8a5a3de06c8bc9ee64d80b84bcaef"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/plot_results.py",
+      "git_blob_sha": "90b694d1df2365a530c3f2674741088c31b2e8ac"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/protein_changes.py",
+      "git_blob_sha": "564a709275caabcdbebe09619497478259af84fe"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/queries.py",
+      "git_blob_sha": "262f502505d36423566273110ff446a35f24fe5e"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/reference.py",
+      "git_blob_sha": "4a2f1db3271c80621aabde4862b84307fcb24679"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/results/environment.json",
+      "git_blob_sha": "0de12c4bb3db6b67143165fc92cd68d6a705530b"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/run_pilot.py",
+      "git_blob_sha": "a0a54d1b17ece6b0751a1ea96e7a8efebf538291"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/run_six.py",
+      "git_blob_sha": "9e52286dd512a82b229ee6dcec8b7d5a1d3d2aea"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/six_fit.py",
+      "git_blob_sha": "c18b5db0a35a73d60cc8b3446acdf590fca81149"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/six_view.py",
+      "git_blob_sha": "426653b198aa5dd737b718c42c7e53fb3d47705f"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/subgroups.py",
+      "git_blob_sha": "a72526833247d1c4d416155cbd6c8e4a60ebd650"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/train.py",
+      "git_blob_sha": "3163c16ffe741d170b7abd09410427b195f104a1"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/validate_outputs.py",
+      "git_blob_sha": "85e2513ebaa8dfbac464eb44e5d35550c89c8a04"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/verify_reference.py",
+      "git_blob_sha": "aa83fd17e867cdc0f0d982303adb615a3e785871"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/EXPERIMENT_PLAN.md",
+      "git_blob_sha": "8de2414e50d9d620fe746d36d84619b23cb7b687"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/OMISSION_PLAN.md",
+      "git_blob_sha": "10e98b8b68af76f2c5d7c51e379f188d8f48f286"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/RESULTS_NOTE.md",
+      "git_blob_sha": "0a69b961b5a78eac02679d909d68d023b5fca366"
+    },
+    {
+      "path": "primekg-research/primekg_project/pilots/P35/SIX_VIEW_PLAN.md",
+      "git_blob_sha": "d838df4324985f134253c4c25f3875d74dc7c415"
+    }
+  ]
+}

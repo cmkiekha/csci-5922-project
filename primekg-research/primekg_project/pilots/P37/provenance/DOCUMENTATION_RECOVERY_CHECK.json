@@ -1,0 +1,11 @@
+{
+  "archive_files_hash_verified": 29,
+  "ranked_lists_checked": 19800,
+  "summary_cells_checked": 60,
+  "grouped_recall_contrasts_checked": 24,
+  "baseline_hits_matching_P35_reconstruction": 3168,
+  "baseline_hits_different_from_historical_P31": 112,
+  "model_fits_run": 0,
+  "network_forward_passes_run": 0,
+  "scope": "Stored-output verification; no claim of independent full model reproduction"
+}

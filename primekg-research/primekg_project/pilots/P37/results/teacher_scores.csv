@@ -1,0 +1,7 @@
+metric,arm,paths,groups,value
+recall,five,132,88,47.304433104746636
+recall,matched_extra,132,88,46.35573393927643
+recall,true_extra,132,88,52.101897521451406
+cross_list_accuracy,five,88,58,77.81814119437942
+cross_list_accuracy,matched_extra,88,58,76.0601093797567
+cross_list_accuracy,true_extra,88,58,87.36564108420485
