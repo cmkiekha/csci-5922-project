@@ -1,6 +1,6 @@
 # Current findings
 
-**Last updated 23 November 2026, after P34, P34b and the review of P37.** This page states only what stands now. It
+**Last updated 23 November 2026, after P34, P34b and the reviews of P35 and P37.** This page states only what stands now. It
 is rewritten after every experiment. The dated notes under `primekg_project/pilots/` are the record behind
 it, and each number below names the file it comes from.
 
@@ -84,7 +84,9 @@ still use the permitted pathway records.
 | Latent teacher targets; a latent-prediction encoder | No advantage over matched controls | P22, P23 |
 | Rules that detect and remove the wrong clue | Gain on hard input, loss on clean input | P25 |
 | A learned estimate of each supplied protein's reliability, used as a weight in the rules, the network's query links and the evidence pooling; nothing retrained | −0.29 [−0.45, −0.14] hard; −0.85 [−1.04, −0.69] clean | P33 |
-| A trained selector over all proteins using pathway co-membership, lists ordered by the frozen ranker (external pilot, one fold of five, reviewed from its results) | −0.52 [−1.00, +0.03] hard; no gain shown | P37 |
+| A trained selector over all proteins using pathway co-membership, lists ordered by the frozen ranker (external pilot, one fold of five, replayed here from its weights and code) | −0.52 [−1.00, +0.03] hard; no gain shown | P37 |
+| Training the P34b graph correction with contrast pairs (answers that should switch, answers that should stay), against ordinary training (external pilot, one fold, 48 or 84 training pathways) | −0.18 [−0.38, −0.01] hard; −0.34 [−0.57, −0.17] clean | P35 |
+| A network that reads the five inputs six ways (all five, and each four) and learns a weighting, against the full reading alone (external pilot, one fold, one seed) | −0.015 [−0.110, +0.080] hard; largest learned weight 16.8% against 16.7% for an equal share | P35 |
 
 ## What the wrong input costs (P33)
 
@@ -96,6 +98,9 @@ overlap and cannot be added. About 2.50 points then remain between hard input (4
 (49.75%). A trained estimator separates substitutes from genuine inputs with an area under the
 curve of 0.93, but the substitutes it catches do little damage and the ones it misses do the most
 (`primekg_project/pilots/P33/RESULTS_NOTE.md`; the last statement is from an undeclared breakdown).
+
+With no wrong input and fewer genuine ones, the frozen fold-0 system scores 49.75%, 46.30% and 42.46% with
+five, four and three inputs: about 3.6 points per genuine input removed (P35; one fold, one draw, one seed).
 
 ## Keeping the five inputs' signals separate (P34, P34b)
 
@@ -125,6 +130,10 @@ A substitute that interacts with the member it replaces costs the current system
 - Intervals are not adjusted for multiple comparisons, and the bootstrap interval is mildly liberal in
   simulation (2.0% to 3.8% false positives against a nominal 2.5%).
 - Everything ran on CPU; agreement of the released code on a GPU is untested.
+- Fits do not reproduce bit for bit across machines. The fold-0 system refitted elsewhere differs from the
+  recorded one in 112 of 3,168 hit counts and by 0.01 points (hard) and 0.05 points (clean) of recall.
+  Scoring from the same weights does reproduce: the recorded weights return every recorded hit count
+  (`P37/results_check/replay.json`).
 - P27b's added training code was checked on one fold and seed. A second implementation gives the same
   losses and gradients at every step (`P27b/results/refit_lockstep.json`). Trained freely it ends 0.03
   points away on the fold's recall, from rounding that grows over training, and it missed one of three

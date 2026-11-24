@@ -1,0 +1,177 @@
+{
+  "weights_against_record": {
+    "11": {
+      "network_tensors": 20,
+      "network_weights": 50049,
+      "network_tensors_identical_to_record": 0,
+      "network_largest_difference": 0.02008172497153282,
+      "network_mean_absolute_weight": 0.07365036755800247,
+      "scorer_weights": 457,
+      "scorer_largest_difference": 0.052766114473342896,
+      "scorer_largest_scaling_difference": 2.6645352591003757e-15
+    },
+    "17": {
+      "network_tensors": 20,
+      "network_weights": 50049,
+      "network_tensors_identical_to_record": 0,
+      "network_largest_difference": 0.014051252976059914,
+      "network_mean_absolute_weight": 0.07366176694631577,
+      "scorer_weights": 457,
+      "scorer_largest_difference": 0.018777161836624146,
+      "scorer_largest_scaling_difference": 5.551115123125783e-15
+    },
+    "31": {
+      "network_tensors": 20,
+      "network_weights": 50049,
+      "network_tensors_identical_to_record": 0,
+      "network_largest_difference": 0.04310924559831619,
+      "network_mean_absolute_weight": 0.07367292791604996,
+      "scorer_weights": 457,
+      "scorer_largest_difference": 0.019516676664352417,
+      "scorer_largest_scaling_difference": 1.4431429021310086e-19
+    }
+  },
+  "baseline_replay": {
+    "delivered_weights": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 3951,
+      "same_top_20": 3960,
+      "same_order_in_top_20": 3960,
+      "same_hits_as_delivered": 3960,
+      "ordinary_lists": 3168,
+      "same_hits_as_project_record": 3056,
+      "same_hits_as_delivered_audit": 3168,
+      "recall_at_20": {
+        "hard": 45.744,
+        "clean": 49.233
+      }
+    },
+    "recorded_weights": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 0,
+      "same_top_20": 3388,
+      "same_order_in_top_20": 1107,
+      "same_hits_as_delivered": 3824,
+      "ordinary_lists": 3168,
+      "same_hits_as_project_record": 3168,
+      "same_hits_as_delivered_audit": 3056,
+      "recall_at_20": {
+        "hard": 45.733,
+        "clean": 49.287
+      }
+    },
+    "audit": {
+      "rows": 3168,
+      "record_differs_from_reconstruction": 112,
+      "record_recall": {
+        "hard": 45.733,
+        "clean": 49.287
+      },
+      "reconstruction_recall": {
+        "hard": 45.744,
+        "clean": 49.233
+      }
+    }
+  },
+  "shard_replay": {
+    "shards_replayed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pathways": 132,
+    "lists": 19800,
+    "every_count_column_equal": false,
+    "additive": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 3952,
+      "same_top_20": 3960,
+      "same_order_in_top_20": 3960,
+      "same_hits": 3960,
+      "recall_at_20_replayed": {
+        "hard": 45.281,
+        "clean": 48.888
+      },
+      "recall_at_20_delivered": {
+        "hard": 45.281,
+        "clean": 48.888
+      }
+    },
+    "cooccurrence": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 3945,
+      "same_top_20": 3960,
+      "same_order_in_top_20": 3959,
+      "same_hits": 3960,
+      "recall_at_20_replayed": {
+        "hard": 43.311,
+        "clean": 46.944
+      },
+      "recall_at_20_delivered": {
+        "hard": 43.311,
+        "clean": 46.944
+      }
+    },
+    "current": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 3951,
+      "same_top_20": 3960,
+      "same_order_in_top_20": 3960,
+      "same_hits": 3960,
+      "recall_at_20_replayed": {
+        "hard": 45.744,
+        "clean": 49.233
+      },
+      "recall_at_20_delivered": {
+        "hard": 45.744,
+        "clean": 49.233
+      }
+    },
+    "protected": {
+      "lists": 3960,
+      "same_256_members": 3960,
+      "same_order_at_all_256": 3955,
+      "same_top_20": 3960,
+      "same_order_in_top_20": 3960,
+      "same_hits": 3960,
+      "recall_at_20_replayed": {
+        "hard": 45.603,
+        "clean": 49.173
+      },
+      "recall_at_20_delivered": {
+        "hard": 45.603,
+        "clean": 49.173
+      }
+    },
+    "set": {
+      "lists": 3960,
+      "same_256_members": 3959,
+      "same_order_at_all_256": 3949,
+      "same_top_20": 3959,
+      "same_order_in_top_20": 3959,
+      "same_hits": 3959,
+      "recall_at_20_replayed": {
+        "hard": 45.221,
+        "clean": 48.921
+      },
+      "recall_at_20_delivered": {
+        "hard": 45.221,
+        "clean": 48.92
+      }
+    }
+  }
+}
