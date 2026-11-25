@@ -130,3 +130,48 @@ Also added on our own check: TRIX and the network-propagation review.
 ### Not verified
 
 - MOTIF's 40,000 pretraining steps (Section 3.5) come from the first draft; ULTRA's 800,000 were confirmed from its repository.
+
+## Fourth round, 24 November 2026: abstract and Introduction for a broad readership
+
+Requested by the first author: open both sections with the place of knowledge graphs in precision medicine and drug
+repurposing, make every term understandable to a reader outside the field, avoid a ledger of fractions of a point in
+the abstract, and end each section with a statement of what the result means.
+
+### Abstract
+
+Rewritten over five exchanges and approved by the first author. It integrates her offered version
+(`review_sources/2026-11-24_offered_abstract.md`): the two sources of uncertainty are hers almost word for word.
+
+| Phrase in the abstract | Recorded value it stands for |
+|---|---|
+| "nearly half of the concealed members... out of almost 11,000 candidates" | 46.14% with one wrong input; 10,843 eligible proteins |
+| "recovery is less than a tenth higher" when all five belong | 49.75% against 46.14%, a relative difference of 7.8% |
+| "about four fifths of the improvement over the two simple measures" | 6.03 of 7.51 points (38.63% to 46.14%) |
+| "the chains of links for most of the remainder" | 1.03 of the remaining 1.49 points; the longer candidate list supplies 0.46 |
+| "their benefit disappeared" | Scrambled-evidence control, -0.01 [-0.09, +0.07] |
+| "94% of the time... only 14%" | P28, three cited records against three matched records |
+
+Two statements are left to the body of the paper: the two changes inside a network, and the 125 reserved pathways.
+The abstract is 374 words.
+
+### Introduction
+
+Rebuilt from the offered Introduction (`review_sources/2026-11-24_offered_introduction.md`).
+
+| In the offered text | Assessment | In the paper |
+|---|---|---|
+| Opening through drug repurposing to "one link in the chain of evidence" | Kept; it gives the paper its frame | First paragraph |
+| "A second uncertainty" introduced without a first | Unclear | Both uncertainties named together in the second paragraph |
+| The candidate with two recorded reasons | Kept and made concrete | Second paragraph, leading to the two questions asked |
+| Task paragraph | Accurate against Sections 3.2 and 3.3; shortened, since Figure 1 carries the detail | Third paragraph |
+| No description of the system or of the state of the art | Gap | Fourth paragraph: three parts, MOTIF placed among foundation models, ULTRA comparison |
+| Four contributions with their numbers | Every number agrees with the record. Figure numbers did not match the manuscript | Four findings, each led by a plain statement; references by label |
+| Messages reported as +0.31 over the same network with messages disabled | Correct, and a better matched comparison than +0.36 over the retained system | Adopted in the third finding |
+| No statement of limits | Gap | Three limits, before the closing |
+| Closing paragraph on what an explanation predicts | A rationale for the deletion test, not a conclusion | Replaced by a closing statement of what the findings mean for drug repurposing and precision medicine |
+
+### Holding the main text at nine pages
+
+The abstract and Introduction grew by about eighteen lines. To absorb them, protocol detail moved to Appendix C
+("Protocol details"), the deletion-test population moved to Appendix B, and three closing paragraphs
+(interpretation, reproducibility, conclusion) were shortened. No statement was removed from the paper.
