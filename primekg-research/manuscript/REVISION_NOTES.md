@@ -225,8 +225,23 @@ single-fold pilots of Appendix E.
   after the wrong input is identified.
 - MOTIF's 40,000 pretraining steps, previously unverified, were confirmed in Table 16 of the MOTIF paper.
 
+### The first author's closing paragraph (version 9)
+
+Her Overleaf copy was compared word by word with version 7. It differs in two places: "optimiser" corrected to
+"optimizer", and a rewritten closing paragraph of the Introduction
+(`review_sources/2026-11-24_first_author_closing_paragraph.md`). Version 9 adopts her paragraph with three changes.
+
+| In her paragraph | Assessment | In the paper |
+|---|---|---|
+| "because of three recorded links, deleting three comparable links does so only 14% of the time" | A clause is missing: "does so" has nothing to refer to, and the 94% result is absent | "deleting those links removes the protein 94% of the time; deleting three comparable links does so only 14% of the time" (P28, three cited against three matched records) |
+| "says a protein belongs in a pathway" | The test covers proteins that entered the top twenty because of their links | "ranks a protein in its top twenty" |
+| "twenty out of 11,000 candidates" | The mentor asked for the selection space as a percentage | "twenty of 10,843 candidates (0.18% of the selection space)" |
+
+Her sentence "The records it cites are the ones its answers depend on" is kept word for word. The comparison with
+random selection ("about 250 times") left the Introduction with version 8's paragraph; the abstract and Table 1
+still state the chance level.
+
 ### Still open
 
-- The first author's Overleaf copy may differ from version 7; version 8 was built from the repository's copy.
 - A rerun of the candidate-message experiment on all three reference seeds needs a declared plan and about
   four to five hours of computation.
