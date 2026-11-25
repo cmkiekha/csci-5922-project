@@ -1,0 +1,193 @@
+{
+  "clean": {
+    "pathways": 132,
+    "groups": 88,
+    "levels": {
+      "base_frozen": 49.233,
+      "nongraph_ordinary": 47.451,
+      "nongraph_paired": 47.561,
+      "separate_ordinary": 49.407,
+      "separate_paired": 49.069
+    },
+    "contrasts": {
+      "separate_paired minus separate_ordinary": [
+        -0.338,
+        -0.568,
+        -0.169
+      ],
+      "nongraph_paired minus nongraph_ordinary": [
+        0.109,
+        -0.074,
+        0.334
+      ],
+      "separate_ordinary minus base_frozen": [
+        0.174,
+        -0.183,
+        0.462
+      ],
+      "separate_paired minus base_frozen": [
+        -0.164,
+        -0.643,
+        0.203
+      ],
+      "nongraph_ordinary minus base_frozen": [
+        -1.782,
+        -2.551,
+        -1.109
+      ],
+      "nongraph_paired minus base_frozen": [
+        -1.672,
+        -2.433,
+        -0.97
+      ],
+      "separate_ordinary minus nongraph_ordinary": [
+        1.956,
+        1.188,
+        2.68
+      ]
+    },
+    "six_view": {
+      "levels": {
+        "full": 49.342,
+        "uniform": 49.335,
+        "learned": 49.335
+      },
+      "learned_minus_full": [
+        -0.008,
+        -0.025,
+        0.0
+      ],
+      "queries_where_learned_and_uniform_hits_differ": 0
+    }
+  },
+  "hard": {
+    "pathways": 132,
+    "groups": 88,
+    "levels": {
+      "base_frozen": 45.744,
+      "nongraph_ordinary": 44.078,
+      "nongraph_paired": 44.224,
+      "separate_ordinary": 45.767,
+      "separate_paired": 45.591
+    },
+    "contrasts": {
+      "separate_paired minus separate_ordinary": [
+        -0.176,
+        -0.383,
+        -0.013
+      ],
+      "nongraph_paired minus nongraph_ordinary": [
+        0.145,
+        -0.038,
+        0.355
+      ],
+      "separate_ordinary minus base_frozen": [
+        0.023,
+        -0.332,
+        0.295
+      ],
+      "separate_paired minus base_frozen": [
+        -0.153,
+        -0.652,
+        0.224
+      ],
+      "nongraph_ordinary minus base_frozen": [
+        -1.665,
+        -2.247,
+        -0.981
+      ],
+      "nongraph_paired minus base_frozen": [
+        -1.52,
+        -2.08,
+        -0.817
+      ],
+      "separate_ordinary minus nongraph_ordinary": [
+        1.689,
+        0.921,
+        2.28
+      ]
+    },
+    "six_view": {
+      "levels": {
+        "full": 45.854,
+        "uniform": 45.839,
+        "learned": 45.839
+      },
+      "learned_minus_full": [
+        -0.015,
+        -0.11,
+        0.08
+      ],
+      "queries_where_learned_and_uniform_hits_differ": 0
+    }
+  },
+  "largest_difference_from_published_contrasts": 1.1102230246251565e-15,
+  "missing_inputs": {
+    "3 supplied": {
+      "frozen": {
+        "recall": 42.46,
+        "removed_recovered": 101,
+        "removed": 264
+      },
+      "full": {
+        "recall": 41.96,
+        "removed_recovered": 104,
+        "removed": 264
+      },
+      "learned": {
+        "recall": 42.06,
+        "removed_recovered": 104,
+        "removed": 264
+      },
+      "uniform": {
+        "recall": 42.06,
+        "removed_recovered": 104,
+        "removed": 264
+      }
+    },
+    "4 supplied": {
+      "frozen": {
+        "recall": 46.3,
+        "removed_recovered": 56,
+        "removed": 132
+      },
+      "full": {
+        "recall": 46.04,
+        "removed_recovered": 56,
+        "removed": 132
+      },
+      "learned": {
+        "recall": 45.99,
+        "removed_recovered": 56,
+        "removed": 132
+      },
+      "uniform": {
+        "recall": 45.99,
+        "removed_recovered": 56,
+        "removed": 132
+      }
+    },
+    "5 supplied": {
+      "frozen": {
+        "recall": 49.75,
+        "removed_recovered": 0,
+        "removed": 0
+      },
+      "full": {
+        "recall": 49.55,
+        "removed_recovered": 0,
+        "removed": 0
+      },
+      "learned": {
+        "recall": 49.55,
+        "removed_recovered": 0,
+        "removed": 0
+      },
+      "uniform": {
+        "recall": 49.55,
+        "removed_recovered": 0,
+        "removed": 0
+      }
+    }
+  }
+}

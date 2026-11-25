@@ -1,0 +1,146 @@
+{
+  "pathways": 210,
+  "groups": 87,
+  "published_contrasts_recomputed": 144,
+  "largest_difference_from_published": 7.105427357601002e-15,
+  "hard": {
+    "pair_accuracy": {
+      "moving": 59.96,
+      "random": 62.94,
+      "fixed_shuffled": 69.8,
+      "clue_pca24": 75.95,
+      "fixed_noedges": 76.39,
+      "fixed": 78.02,
+      "fixed_plus_mean": 79.72,
+      "mean64": 79.17,
+      "moving_shuffled": 60.87
+    },
+    "first_place_of_many": {
+      "moving": 1.71,
+      "random": 2.7,
+      "fixed_shuffled": 6.55,
+      "clue_pca24": 16.19,
+      "fixed_noedges": 15.63,
+      "fixed": 16.39,
+      "fixed_plus_mean": 21.9,
+      "mean64": 22.14
+    },
+    "against_plain_average": {
+      "moving": [
+        -19.21,
+        -25.09,
+        -12.42
+      ],
+      "random": [
+        -16.23,
+        -20.58,
+        -9.75
+      ],
+      "fixed_shuffled": [
+        -9.37,
+        -12.96,
+        -4.84
+      ],
+      "clue_pca24": [
+        -3.21,
+        -6.11,
+        -0.59
+      ],
+      "fixed_noedges": [
+        -2.78,
+        -4.97,
+        -1.04
+      ],
+      "fixed": [
+        -1.15,
+        -3.74,
+        1.45
+      ],
+      "fixed_plus_mean": [
+        0.56,
+        -1.55,
+        2.89
+      ]
+    },
+    "moving_minus_untrained": [
+      -2.98,
+      -9.17,
+      1.08
+    ],
+    "wrong_pairs_minus_untrained": [
+      6.87,
+      2.81,
+      9.44
+    ]
+  },
+  "clean": {
+    "pair_accuracy": {
+      "moving": 61.19,
+      "random": 64.88,
+      "fixed_shuffled": 71.59,
+      "clue_pca24": 78.33,
+      "fixed_noedges": 78.93,
+      "fixed": 79.37,
+      "fixed_plus_mean": 81.15,
+      "mean64": 81.07,
+      "moving_shuffled": 62.22
+    },
+    "first_place_of_many": {
+      "moving": 1.75,
+      "random": 2.7,
+      "fixed_shuffled": 6.79,
+      "clue_pca24": 17.14,
+      "fixed_noedges": 19.29,
+      "fixed": 18.33,
+      "fixed_plus_mean": 24.72,
+      "mean64": 25.0
+    },
+    "against_plain_average": {
+      "moving": [
+        -19.88,
+        -24.95,
+        -13.07
+      ],
+      "random": [
+        -16.19,
+        -20.11,
+        -11.3
+      ],
+      "fixed_shuffled": [
+        -9.48,
+        -13.76,
+        -4.11
+      ],
+      "clue_pca24": [
+        -2.74,
+        -5.16,
+        0.0
+      ],
+      "fixed_noedges": [
+        -2.14,
+        -4.11,
+        0.0
+      ],
+      "fixed": [
+        -1.71,
+        -3.75,
+        0.7
+      ],
+      "fixed_plus_mean": [
+        0.08,
+        -1.76,
+        2.46
+      ]
+    },
+    "moving_minus_untrained": [
+      -3.69,
+      -8.14,
+      0.65
+    ],
+    "wrong_pairs_minus_untrained": [
+      6.71,
+      2.75,
+      10.31
+    ]
+  }
+}

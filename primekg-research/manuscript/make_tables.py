@@ -2,12 +2,16 @@
 
     python make_tables.py <package directory> <pilots directory>
 
-Every number in neurips/tables/ and neurips/figures/contrasts.tex comes from a file named in SOURCES below.
+Every number in neurips/tables/ and neurips/figures/contrasts.tex is read from a result file, and each one is also
+written, with its source, to <package directory>/results/paper/PC-STRICT-V1/paper_numbers.csv.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import sys
+from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -17,6 +21,33 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 PACKAGE, PILOTS = Path(sys.argv[1]), Path(sys.argv[2])
 OUT = HERE / "neurips"
+EXPERIMENT = "PC-STRICT-V1"
+BUNDLE = PACKAGE / "results" / "paper" / EXPERIMENT
+ROWS = "results/recorded/crossval_strict_rows.csv.gz"
+RECORD: list[dict] = []
+
+
+@dataclass(frozen=True)
+class Value:
+    """An estimate with its interval and the file and row it was read from."""
+    est: float
+    low: float
+    high: float
+    file: str
+    where: str
+
+    def __iter__(self):
+        return iter((self.est, self.low, self.high))
+
+
+def log(location: str, item: str, values, unit: str = "points") -> None:
+    """Record what the paper states. `values` is one Value, or [one input wrong, no input wrong]."""
+    pairs = [("", values)] if isinstance(values, Value) else zip(("one input wrong", "no input wrong"), values)
+    for condition, v in pairs:
+        if v is not None:
+            RECORD.append(dict(experiment=EXPERIMENT, location=location, item=item.replace("\\quad ", "").replace("\\midrule\n", ""), condition=condition,
+                               estimate=round(v.est, 4), low=None if v.low is None else round(v.low, 4), high=None if v.high is None else round(v.high, 4),
+                               unit=unit, source_file=v.file, source_row=v.where))
 
 
 def interval(d: pd.Series, groups: pd.Series) -> tuple[float, float, float]:
@@ -41,7 +72,7 @@ def cell(values: tuple[float, float, float] | None) -> str:
     return f"{num(est)} {{\\small[{num(low)}, {num(high)}]}}"
 
 
-def lookup(file: str, where: dict, scale: float = 1.0) -> tuple[float, float, float] | None:
+def lookup(file: str, where: dict, scale: float = 1.0) -> Value | None:
     table = pd.read_csv(PILOTS / file)
     for column, value in where.items():
         table = table[table[column].astype(str) == str(value)]
@@ -49,7 +80,7 @@ def lookup(file: str, where: dict, scale: float = 1.0) -> tuple[float, float, fl
         return None
     row = table.iloc[0]
     est = row["difference"] if "difference" in row else row["estimate"]
-    return scale * est, scale * row["low"], scale * row["high"]
+    return Value(scale * est, scale * row["low"], scale * row["high"], f"pilots/{file}", "; ".join(f"{k}={v}" for k, v in where.items()))
 
 
 def both(file: str, left: str, right: str, scale: float, column: str = "input", **extra) -> list:
@@ -65,29 +96,57 @@ def write(name: str, caption: str, label: str, header: str, lines: list[str], no
 
 
 # Table 1: the system, step by step. Every "+" row adds one component to the row above.
-rows = pd.read_csv(PACKAGE / "results/recorded/crossval_strict_rows.csv.gz")
+rows = pd.read_csv(PACKAGE / ROWS)
 per_path = {c: rows[rows.condition == c].groupby(["arm", "path", "group"]).recall.mean().mul(100).unstack("arm") for c in ("hard", "clean")}
-S = "P26/results_strict/contrasts.csv"
-steps = [("Two fixed rules, combined", "rules_only", "$\\approx$115", [None, None]),
-         ("\\quad + adapted MOTIF score", "motif_rules", "$\\approx$115", [lookup(S, dict(left="motif_rules", right="rules_only"), 100), None]),
-         ("\\quad + path evidence", "motif_rules_evidence", "$\\approx$115", both("P27a/results/contrasts.csv", "evidence_by_clue", "baseline", 100)),
-         ("\\quad + longer list (retained)", "motif_rules_evidence_256", "256", both("P31/results/contrasts.csv", "B", "A", 100)),
+
+
+def paired(left: str, right: str, condition: str) -> Value | None:
+    """Paired difference between two arms of the recorded experiment, with its interval over pathway groups."""
+    table = per_path[condition].reset_index()
+    if left not in table or right not in table or table[[left, right]].isna().any().any():
+        return None
+    return Value(*interval(table[left] - table[right], table["group"]), ROWS, f"{left} minus {right}; condition={condition}; paired over pathways, groups resampled")
+
+
+def step(left: str, right: str) -> list:
+    return [paired(left, right, c) for c in ("hard", "clean")]
+
+
+steps = [("Two rules, learned combination", "rules_only", "$\\approx$115", [None, None]),
+         ("\\quad + fine-tuned MOTIF score", "motif_rules", "$\\approx$115", step("motif_rules", "rules_only")),
+         ("\\quad + path evidence", "motif_rules_evidence", "$\\approx$115", step("motif_rules_evidence", "motif_rules")),
+         ("\\quad + longer list (retained)", "motif_rules_evidence_256", "256", step("motif_rules_evidence_256", "motif_rules_evidence")),
          ("\\midrule\nMOTIF score without rule scores", "motif_alone", "$\\approx$115", [None, None])]
 lines = []
 for label, arm, budget, gain in steps:
     level = []
     for c in ("hard", "clean"):
         table = per_path[c]
-        level.append(f"{table[arm].mean():.2f}" if arm in table and table[arm].notna().all() else "---")
+        known = arm in table and table[arm].notna().all()
+        level.append(f"{table[arm].mean():.2f}" if known else "---")
+        if known:
+            log("Table 1, Recall@20", label, Value(table[arm].mean(), None, None, ROWS, f"arm={arm}; condition={c}; mean over 746 pathways"), unit=f"percent, {'one' if c == 'hard' else 'no'} input wrong")
+    log("Table 1, gain", label, gain)
     bold = (lambda v: f"\\textbf{{{v}}}") if arm.endswith("256") else (lambda v: v)
     lines.append(f"{label} & {budget} & {bold(level[0])} & {cell(gain[0])} & {bold(level[1])} & {cell(gain[1])} \\\\")
-lines += ["\\midrule", "Chance (20 of 10{,}843) & & 0.18 & & 0.18 & \\\\", "Best ordering of the 256 & 256 & 63.68 & & --- & \\\\",
-          "Attainable maximum & & 79.35 & & --- & \\\\"]
-write("tab_system", "The system, step by step. Recall@20 (\\%) is the mean over 746 pathways of the share of hidden recorded members among the 20 returned proteins "
-      "(three seeds, four draws of the supplied proteins). The first row combines the two rule scores with a learned scorer and no network. Each ``+'' row adds one component to the row above, and the last of them is the retained system; ``Gain'' is the paired difference from that row "
-      "with a nominal 95\\% interval over 436 pathway groups. ``Cand.'' is the number of candidate proteins scored. A dash marks a quantity that was not recorded.",
+# reference points, computed from the same rows
+hidden = rows[rows.hits > 0].assign(n=lambda t: (t.hits / t.recall).round()).groupby("path").n.first()
+assert len(hidden) == rows.path.nunique()
+chance, ceiling = 100 * 20 / 10843, float((np.minimum(20, hidden) / hidden).mean() * 100)
+log("Table 1, reference", "Chance (20 of 10,843)", Value(chance, None, None, "computed", "100 * 20 / 10843"), unit="percent")
+log("Table 1, reference", "Attainable maximum", Value(ceiling, None, None, ROWS, "mean over pathways of min(20, hidden members) / hidden members"), unit="percent")
+log("Table 1, reference", "Best ordering of the 256", Value(63.68, None, None, "pilots/P31/RESULTS_NOTE.md", "list ceiling, one input wrong"), unit="percent")
+for item, v in [("What the rule scores add to the MOTIF score", paired("motif_rules", "motif_alone", "hard")),
+                ("MOTIF against ULTRA under one recipe", paired("motif_rules", "ultra_rules", "hard"))]:
+    log("Section 4, text", item, v)
+lines += ["\\midrule", f"Chance (20 of 10{{,}}843) & & {chance:.2f} & & {chance:.2f} & \\\\", "Best ordering of the 256 & 256 & 63.68 & & --- & \\\\",
+          f"Attainable maximum & & {ceiling:.2f} & & --- & \\\\"]
+write("tab_system", "The system, step by step. Recall@20 (\\%) is the mean over 746 pathways of the share of hidden members among the 20 returned proteins "
+      "(three seeds, four draws); every value comes from one recorded experiment. The first row ranks candidates with a small learned network over the two rule scores, without a graph neural network. "
+      "Each ``+'' row adds one component to the row above; the last is the retained system. ``Gain'' is the paired difference from the row above "
+      "with a nominal 95\\% interval over 436 pathway groups; ``Cand.'' is the number of candidates scored. A dash marks a quantity not recorded.",
       "tab:results",
-      "\\begin{tabular}{@{}lcrlrl@{}}\\toprule\n & & \\multicolumn{2}{c}{One input wrong} & \\multicolumn{2}{c}{All inputs genuine} \\\\\\cmidrule(lr){3-4}\\cmidrule(l){5-6}\n"
+      "\\begin{tabular}{@{}lcrlrl@{}}\\toprule\n & & \\multicolumn{2}{c}{One input wrong} & \\multicolumn{2}{c}{No input wrong} \\\\\\cmidrule(lr){3-4}\\cmidrule(l){5-6}\n"
       "System & Cand. & R@20 & Gain & R@20 & Gain \\\\\\midrule", lines)
 
 # Table 2: why the path evidence works
@@ -101,20 +160,24 @@ evidence = [("Path evidence against none", both(E, "evidence_by_clue", "baseline
             ("Eight kinds against one merged count", both(A, "evidence_by_clue", "evidence_untyped", 100)),
             ("Kept per supplied protein against summed", both(E, "evidence_by_clue", "evidence_summed", 100)),
             ("\\midrule\nInside the network against at the end", both(J, "joint_inside", "joint_late", 100))]
+for label, pair in evidence:
+    log("Tables 2 and 6, path evidence", label, pair)
 full = [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, (h, c) in evidence]
-header = "\\begin{tabular}{@{}lll@{}}\\toprule\nComparison & One input wrong & All inputs genuine \\\\\\midrule"
+header = "\\begin{tabular}{@{}lll@{}}\\toprule\nComparison & One input wrong & No input wrong \\\\\\midrule"
 write("tab_evidence", "Why the path evidence helps. Paired differences in Recall@20 (points) with nominal 95\\% intervals. ``None'' is the same network and rules "
       "without path evidence. Scrambled evidence is real evidence assigned to another candidate. The full set of controls is in Appendix~\\ref{app:results}.",
       "tab:evidence", header, full[:3] + [full[6].replace("Eight kinds against one merged count", "\\midrule\nEight kinds of path against one merged count")])
 write("tab_evidence_full", "All path-evidence controls. Paired differences in Recall@20 (points) with nominal 95\\% intervals.", "tab:evidencefull", header, full, place="H")
 
-# Table 3: a change inside the network
+# Table 7: a separate residual network, one signal per supplied protein
 M = "P34b/results/contrasts_matched.csv"
 network = [(f"After {p} training passes", both(M, "separate", "merged", 1, "condition", passes=p)) for p in (5, 10, 15)]
 network.append(("\\midrule\nMean of the three lengths (declared)", both(M, "separate", "merged", 1, "condition", passes="mean of 5, 10, 15")))
-write("tab_network", "Keeping each supplied protein's signal separate against merging the five, in an otherwise identical graph network "
-      "of 23{,}745 weights trained from scratch on top of the frozen system. Paired differences in Recall@20 (points).",
-      "tab:network", "\\begin{tabular}{@{}lll@{}}\\toprule\nSeparate minus merged signals & One input wrong & All inputs genuine \\\\\\midrule",
+for label, pair in network:
+    log("Table 7, residual network with separate signals", label, pair)
+write("tab_network", "Keeping each supplied protein's signal separate against merging the five, in an otherwise identical residual graph network "
+      "of 23{,}745 weights, trained from scratch on top of the frozen system. Paired differences in Recall@20 (points).",
+      "tab:network", "\\begin{tabular}{@{}lll@{}}\\toprule\nSeparate minus merged signals & One input wrong & No input wrong \\\\\\midrule",
       [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, (h, c) in network], place="H")
 
 # Table 4: ideas that did not improve the system
@@ -123,8 +186,10 @@ negative = [("Evidence added inside the last two graph layers", "evidence added 
             ("Network and evidence scorer trained jointly", "frozen network, scorer trained alone", both(J, "joint_late", "evidence_by_clue", 100)),
             ("Scorer refitted on the 256-candidate lists", "unchanged scorer on the same lists", both(W, "C", "B", 100)),
             ("Learned reliability weight per supplied protein", "retained system", both(R, "learned", "base", 1, "condition"))]
+for label, against, pair in negative:
+    log("Table 9, ideas that did not help", f"{label} against {against}", pair)
 write("tab_negative", "Ideas tested under the same protocol that did not improve the retained system. Paired differences in Recall@20 (points).",
-      "tab:negative", "\\begin{tabular}{@{}p{3.7cm}p{2.9cm}ll@{}}\\toprule\nIdea & Compared with & One input wrong & All genuine \\\\\\midrule",
+      "tab:negative", "\\begin{tabular}{@{}p{3.7cm}p{2.9cm}ll@{}}\\toprule\nIdea & Compared with & One input wrong & None wrong \\\\\\midrule",
       [f"{label} & {against} & {cell(h)} & {cell(c)} \\\\" for label, against, (h, c) in negative], place="H")
 
 # Table 5: what the wrong input costs
@@ -132,9 +197,11 @@ cost = [("Wrong input identified and given zero weight everywhere", "oracle_all"
         ("\\quad in the two rules only", "oracle_rules"), ("\\quad in the path evidence only", "oracle_evidence"),
         ("\\midrule\nWeights estimated by a trained detector", "learned"), ("Same weights assigned to shuffled inputs", "shuffled"),
         ("Least reliable input removed", "removal")]
+for label, arm in cost:
+    log("Table 8, the wrong input", label, both(R, arm, "base", 1, "condition"))
 write("tab_input", "What the wrong input costs. Paired differences in Recall@20 (points) against the retained system. "
       "The first four rows are told which input is wrong and are not usable methods; a dash marks the condition in which there is no wrong input to identify.",
-      "tab:input", "\\begin{tabular}{@{}lll@{}}\\toprule\nIntervention & One input wrong & All inputs genuine \\\\\\midrule",
+      "tab:input", "\\begin{tabular}{@{}lll@{}}\\toprule\nIntervention & One input wrong & No input wrong \\\\\\midrule",
       [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, arm in cost for h, c in [both(R, arm, "base", 1, "condition")]], place="H")
 
 # Table 6: messages among the candidates, once the five-fold confirmation has been run
@@ -143,66 +210,118 @@ message_points = []
 if (PILOTS / C).exists():
     messages = [("Real messages against the retained system", both(C, "real", "current", 1, "condition")),
                 ("Messages off against the retained system", both(C, "off", "current", 1, "condition")),
-                ("Random neighbours against the retained system", both(C, "random", "current", 1, "condition")),
+                ("Random neighbors against the retained system", both(C, "random", "current", 1, "condition")),
                 ("\\midrule\nReal messages against messages off", both(C, "real", "off", 1, "condition")),
-                ("Real messages against random neighbours", both(C, "real", "random", 1, "condition"))]
-    write("tab_messages", "Messages among the 256 candidates. A network of 666 weights lets each candidate read its closest fellow candidates "
-          "under direct interaction, shared function and shared pathway, and adds a correction to the retained system's score (reference seed 11). "
-          "The two controls are the same network trained and tested with the messages switched off, or with neighbours drawn at random. "
+                ("Real messages against random neighbors", both(C, "real", "random", 1, "condition"))]
+    for label, pair in messages:
+        log("Table 3, residual network with candidate messages", label, pair)
+    write("tab_messages", "Messages among the 256 candidates: a separate residual network of 666 weights, trained on top of the frozen system (reference seed 11). "
+          "The two controls are the same network with the messages switched off, or with neighbors drawn at random. "
           "Paired differences in Recall@20 (points) over five folds.",
-          "tab:messages", "\\begin{tabular}{@{}lll@{}}\\toprule\nComparison & One input wrong & All inputs genuine \\\\\\midrule",
+          "tab:messages", "\\begin{tabular}{@{}lll@{}}\\toprule\nComparison & One input wrong & No input wrong \\\\\\midrule",
           [f"{label} & {cell(h)} & {cell(c)} \\\\" for label, (h, c) in messages])
     message_points = [("Messages among the candidates", lookup(C, dict(condition="hard", left="real", right="current"))),
                       ("Same network, messages off", lookup(C, dict(condition="hard", left="off", right="current"))),
-                      ("Same network, random neighbours", lookup(C, dict(condition="hard", left="random", right="current")))]
+                      ("Same network, random neighbors", lookup(C, dict(condition="hard", left="random", right="current")))]
 
 # Appendix table: single-fold exploratory pilots, from the stored review checks
 p35, p38, p39, p40, p41 = (json.loads((PILOTS / f"{n}/results_check/recheck.json").read_text()) for n in ("P35", "P38", "P39", "P40", "P41"))
-pilot_rows = [("Contrast pairs added to training", "132", "ordinary training", tuple(p35["hard"]["contrasts"]["separate_paired minus separate_ordinary"])),
+pilot_rows = [("Contrast pairs added to training", "132", "ordinary training", Value(*p35["hard"]["contrasts"]["separate_paired minus separate_ordinary"], "pilots/P35/results_check/recheck.json", "hard; separate_paired minus separate_ordinary")),
               ("Trained selector over all proteins", "132", "the two rules", lookup("P37/results_check/recall_contrasts_recomputed.csv", dict(condition="hard", left="set", right="current"))),
-              ("Student taught by a better-informed teacher", "150", "retained system", tuple(p38["hard"]["against_current"]["genuine"])),
-              ("Messages among candidates", "118", "retained system", tuple(p39["hard"]["against_current"]["disabled"])),
-              ("Latent-prediction pretraining (moving target)", "136", "retained system", tuple(p40["hard"]["against_current"]["genuine"])),
-              ("Same messages network, rerun", "136", "retained system", tuple(p40["hard"]["against_current"]["static21"]))]
+              ("Student taught by a better-informed teacher", "150", "retained system", Value(*p38["hard"]["against_current"]["genuine"], "pilots/P38/results_check/recheck.json", "hard; genuine against current")),
+              ("Messages among candidates", "118", "retained system", Value(*p39["hard"]["against_current"]["disabled"], "pilots/P39/results_check/recheck.json", "hard; disabled against current")),
+              ("Latent-prediction pretraining (moving target)", "136", "retained system", Value(*p40["hard"]["against_current"]["genuine"], "pilots/P40/results_check/recheck.json", "hard; genuine against current")),
+              ("Same messages network, rerun", "136", "retained system", Value(*p40["hard"]["against_current"]["static21"], "pilots/P40/results_check/recheck.json", "hard; static21 against current"))]
+for label, n_paths, against, v in pilot_rows:
+    log("Table 10, single-fold pilots (outside the experiment)", f"{label}, {n_paths} pathways, against {against}", v)
 write("tab_pilots", "Exploratory pilots, each on one held-out fold, with one input wrong. Paired differences in Recall@20 (points) with nominal 95\\% intervals. "
       "Each pilot refits the retained system for its fold with one seed.", "tab:pilots",
       "\\begin{tabular}{@{}p{6.3cm}rll@{}}\\toprule\nIdea & Pathways & Compared with & Difference \\\\\\midrule",
       [f"{label} & {n} & {against} & {cell(v)} \\\\" for label, n, against, v in pilot_rows], place="H")
-fixed = p41["hard"]["against_plain_average"]["fixed"]
-print("P41 pair accuracy, fixed target minus plain average:", fixed)
 
-# Figure: matched contrasts on hard input
-points = [("Add path evidence", lookup(E, dict(input="hard", left="evidence_by_clue", right="baseline"), 100)),
+# Figure: matched contrasts on hard input. Same sans-serif font and palette as the drawn figures (figure_style.tex).
+points = [("Add path evidence", paired("motif_rules_evidence", "motif_rules", "hard")),
           ("Same scorer, scrambled evidence", lookup(E, dict(input="hard", left="evidence_scrambled", right="baseline"), 100)),
           ("Molecular paths only", lookup(A, dict(input="hard", left="evidence_molecular", right="baseline"), 100)),
           ("Pathway-membership paths only", lookup(A, dict(input="hard", left="evidence_pathway", right="baseline"), 100)),
-          ("Longer candidate list (256)", lookup(W, dict(input="hard", left="B", right="A"), 100)),
-          ("Separate against merged input signals", lookup(M, dict(condition="hard", left="separate", right="merged", passes="mean of 5, 10, 15"))),
-          ("Evidence inside the network, not at the end", lookup(J, dict(input="hard", left="joint_inside", right="joint_late"), 100)),
+          ("Longer candidate list (256)", paired("motif_rules_evidence_256", "motif_rules_evidence", "hard")),
+          ("Residual network: separate against merged signals", lookup(M, dict(condition="hard", left="separate", right="merged", passes="mean of 5, 10, 15"))),
+          ("Evidence inside MOTIF's layers, not at the end", lookup(J, dict(input="hard", left="joint_inside", right="joint_late"), 100)),
           ("Joint training, not frozen components", lookup(J, dict(input="hard", left="joint_late", right="evidence_by_clue"), 100)),
           ("Scorer refitted on the longer list", lookup(W, dict(input="hard", left="C", right="B"), 100)),
           ("Learned reliability of each input", lookup(R, dict(condition="hard", left="learned", right="base")))]
-points[6:6] = message_points
+points[6:6] = [(label.replace("Messages among the candidates", "Residual network: candidate messages"), v) for label, v in message_points]
 n = len(points)
+
+
+def plain(v: float) -> str:
+    """A signed number in text mode, so that it takes the figure's sans-serif font."""
+    d = Decimal(repr(float(v))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return "0.00" if d == 0 else f"{d:+.2f}".replace("-", "--")
+
+
 labels = ",".join("{" + label + "}" for label, _ in reversed(points))
-coords = {True: [], False: []}
-nodes = []
+rows_tex, nodes = [], []
 for i, (label, (est, low, high)) in enumerate(points):
     y = n - i
-    coords[low > 0].append(f"{est:.3f} {y} {est - low:.3f} {high - est:.3f}\\\\")
-    nodes.append(f"\\node[font=\\sffamily\\footnotesize,text=Ink,anchor=west] at (axis cs:1.62,{y}) {{{num(est)}}};")
-plot = lambda rows, mark, color: (  # noqa: E731
-    f"\\addplot+[only marks,mark={mark},mark size=2.6pt,color={color},mark options={{fill={color},draw={color}}},error bars/.cd,x dir=both,x explicit]\n"
-    f" table[x=e,y=y,x error minus=lo,x error plus=hi,row sep=\\\\]{{e y lo hi\\\\{''.join(rows)}}};")
+    rows_tex.append(f"{est:.3f} {y} {est - low:.3f} {high - est:.3f}\\\\")
+    nodes.append(f"\\node[font=\\sffamily\\scriptsize,text=Ink,anchor=west] at (axis cs:1.62,{y}) {{{plain(est)}}};")
 (OUT / "figures" / "contrasts.tex").write_text(
     "% Generated by make_tables.py from the repository's result files. Do not edit by hand.\n\\begin{tikzpicture}\n"
-    f"\\begin{{axis}}[width=7.6cm,height={0.45 * n + 1.3:.1f}cm,xmin=-.75,xmax=1.6,ymin=.45,ymax={n}.55,\n"
-    " axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick style={draw=none},"
+    f"\\begin{{axis}}[width=7.6cm,height={0.4 * n + 1.3:.1f}cm,xmin=-.75,xmax=1.6,ymin=.45,ymax={n}.55,\n"
+    " axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick style={draw=none},x axis line style={draw=Slate},xtick style={draw=Slate},"
     f"ytick={{1,...,{n}}},\n yticklabels={{{labels}}},\n"
-    " tick label style={font=\\sffamily\\footnotesize,text=Ink},yticklabel style={align=right,text width=5.6cm},\n"
-    " xlabel={Change in Recall@20, one input wrong (points)},xlabel style={font=\\sffamily\\footnotesize,text=Ink},\n"
-    " xtick={-0.5,0,0.5,1,1.5},xmajorgrids=true,grid style={Line!55},clip=false]\n"
+    " tick label style={font=\\sffamily\\scriptsize,text=Ink},yticklabel style={align=right,text width=5.9cm},\n"
+    " xlabel={Change in Recall@20, one input wrong (points)},xlabel style={font=\\sffamily\\scriptsize,text=Ink},\n"
+    " xtick={-0.5,0,0.5,1,1.5},xticklabels={--0.5,0,0.5,1.0,1.5},xmajorgrids=true,grid style={Line!70},clip=false]\n"
     f"\\draw[Slate,dashed] (axis cs:0,.5)--(axis cs:0,{n}.5);\n"
-    + plot(coords[True] + coords[False], "*", "Teal") + "\n" + "\n".join(nodes)
+    "\\addplot+[only marks,mark=*,mark size=2.4pt,color=Blue,mark options={fill=Blue,draw=Blue},error bars/.cd,x dir=both,x explicit,error bar style={Blue,line width=.8pt}]\n"
+    f" table[x=e,y=y,x error minus=lo,x error plus=hi,row sep=\\\\]{{e y lo hi\\\\{''.join(rows_tex)}}};\n" + "\n".join(nodes)
     + "\n\\end{axis}\n\\end{tikzpicture}\n")
-print("tables and figure written:", sorted(p.name for p in (OUT / "tables").glob("*.tex")))
+
+# Numbers that the paper states in its text and that no table carries.
+d28 = pd.read_csv(PILOTS / "P28/results/contrasts.csv")
+d28 = d28[(d28.k == 3) & (d28.test == "full")]
+
+
+def p28(measure: str, left: str, right: str | None, scale: float) -> Value:
+    row = d28[(d28.measure == measure) & (d28.left == left) & (d28.right.isna() if right is None else d28.right == right)].iloc[0]
+    return Value(scale * row.estimate, scale * row.low, scale * row["high"], "pilots/P28/results/contrasts.csv", f"k=3; test=full; measure={measure}; left={left}; right={right}")
+
+
+log("Deletion test (abstract, Section 4, Figure 4)", "Promoted candidates leaving the top 20, three cited records deleted", p28("exit", "cited", None, 100), unit="percent")
+log("Deletion test (abstract, Section 4, Figure 4)", "Promoted candidates leaving the top 20, three matched records deleted", p28("exit", "matched_cited", None, 100), unit="percent")
+log("Deletion test (Figure 4)", "Cited minus matched, share leaving the top 20", p28("exit", "cited", "matched_cited", 100))
+log("Deletion test (Section 4)", "Cited minus matched, fall in standardized margin", p28("drop", "cited", "matched_cited", 1), unit="standard units")
+cal = pd.read_csv(PILOTS / "CAL1/results/calibration.csv").query("method == 'percentile'").coverage
+log("Section 3.7", "Coverage of the nominal 95% interval in simulation, lowest", Value(cal.min(), None, None, "pilots/CAL1/results/calibration.csv", "method=percentile; minimum coverage"), unit="percent")
+log("Section 3.7", "Coverage of the nominal 95% interval in simulation, highest", Value(cal.max(), None, None, "pilots/CAL1/results/calibration.csv", "method=percentile; maximum coverage"), unit="percent")
+log("Section 4.1", "Separate signals against a model of the same size without graph steps", lookup(M, dict(condition="hard", left="separate", right="nongraph", passes="mean of 5, 10, 15")))
+log("Appendix D", "Network over shared records against the baseline", lookup("P29/results/stage1/contrasts.csv", dict(input="hard", left="shared", right="baseline"), 100))
+folds = pd.read_csv(PILOTS / "P39b/results/by_fold.csv").query("condition == 'hard'").pivot(index="fold", columns="arm", values="recall")
+gain = folds.real - folds.current
+log("Section 4.2", "Candidate messages, smallest gain in one fold", Value(gain.min(), None, None, "pilots/P39b/results/by_fold.csv", "condition=hard; real minus current; minimum over folds"))
+log("Section 4.2", "Candidate messages, largest gain in one fold", Value(gain.max(), None, None, "pilots/P39b/results/by_fold.csv", "condition=hard; real minus current; maximum over folds"))
+listed = pd.read_csv(PILOTS / "P31/results/summary.csv").query("system == 'B' and input == 'hard'").hidden_members_on_list.iloc[0]
+log("Section 4", "Hidden members on the 256-candidate list", Value(100 * listed, None, None, "pilots/P31/results/summary.csv", "system=B; input=hard; hidden_members_on_list"), unit="percent")
+log("Section 4", "Hidden members on the earlier list of about 115", Value(63.35, None, None, "pilots/P31/RESULTS_NOTE.md", "table of systems, row A, hidden members on the list, one input wrong"), unit="percent")
+retained = "motif_rules_evidence_256"
+oracle = lookup(R, dict(condition="hard", left="oracle_all", right="base"))
+log("Section 4.3", "Gap between the two input conditions left after the wrong input is identified",
+    Value(per_path["clean"][retained].mean() - per_path["hard"][retained].mean() - oracle.est, None, None, "computed", "retained system, no input wrong minus one input wrong, minus the gain from identifying the wrong input"))
+auc = json.loads((PILOTS / "P33/results/detection.json").read_text())["auc_hard"]
+log("Section 4.3", "Trained detector of the wrong input, area under the curve", Value(auc, None, None, "pilots/P33/results/detection.json", "auc_hard"), unit="area under the curve")
+log("Appendix E", "Fixed-target encoder minus plain average, pair accuracy (outside the experiment)", Value(*p41["hard"]["against_plain_average"]["fixed"], "pilots/P41/results_check/recheck.json", "hard; fixed against plain average"))
+
+# One record of every number, with the files it came from, under one experiment identifier.
+(BUNDLE / "sources").mkdir(parents=True, exist_ok=True)
+pd.DataFrame(RECORD).to_csv(BUNDLE / "paper_numbers.csv", index=False)
+manifest = {}
+for name in sorted({r["source_file"] for r in RECORD if r["source_file"].startswith("pilots/")}):
+    source = PILOTS / name.removeprefix("pilots/")
+    copy = BUNDLE / "sources" / name.removeprefix("pilots/").replace("/", "__")
+    shutil.copyfile(source, copy)
+    manifest[name] = {"copy": f"sources/{copy.name}", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+manifest[ROWS] = {"copy": None, "sha256": hashlib.sha256((PACKAGE / ROWS).read_bytes()).hexdigest()}
+(BUNDLE / "MANIFEST.json").write_text(json.dumps({"experiment": EXPERIMENT, "numbers": len(RECORD), "files": manifest}, indent=1) + "\n")
+print(f"{len(RECORD)} numbers recorded under {EXPERIMENT}; tables written:", sorted(p.name for p in (OUT / "tables").glob("*.tex")))

@@ -1,0 +1,90 @@
+{
+ "experiment": "PC-STRICT-V1",
+ "numbers": 93,
+ "files": {
+  "pilots/CAL1/results/calibration.csv": {
+   "copy": "sources/CAL1__results__calibration.csv",
+   "sha256": "9fed094f2c733ff8f8a7f162baaa03ce6271068830bcfcbc4d5d637cbe52edaf"
+  },
+  "pilots/P27a/results/addendum1_contrasts.csv": {
+   "copy": "sources/P27a__results__addendum1_contrasts.csv",
+   "sha256": "9cf0870a62beef2925a58cd497748da25013d4c205170bad704e451d36f61be1"
+  },
+  "pilots/P27a/results/contrasts.csv": {
+   "copy": "sources/P27a__results__contrasts.csv",
+   "sha256": "a766797a36164f95571be5d14ef67764cf5bd26ed9d6d8171712e3ee4da937f9"
+  },
+  "pilots/P27b/results/contrasts.csv": {
+   "copy": "sources/P27b__results__contrasts.csv",
+   "sha256": "015eba20c392074eb6002fccd0f49584c540b5161369928535eefab98ca125d5"
+  },
+  "pilots/P28/results/contrasts.csv": {
+   "copy": "sources/P28__results__contrasts.csv",
+   "sha256": "e65cd32c4dd08f28150913fa8454e4f0a61983c9461968bd6060adc7e32fac78"
+  },
+  "pilots/P29/results/stage1/contrasts.csv": {
+   "copy": "sources/P29__results__stage1__contrasts.csv",
+   "sha256": "4e67849447351f4f8f26b5604051ee013d6e3b732f9fd10e758c7c810ba35e75"
+  },
+  "pilots/P31/RESULTS_NOTE.md": {
+   "copy": "sources/P31__RESULTS_NOTE.md",
+   "sha256": "c91b69e0a936e340b2bde07cb15b75b08b8bd7a43535195d811617003c6c070a"
+  },
+  "pilots/P31/results/contrasts.csv": {
+   "copy": "sources/P31__results__contrasts.csv",
+   "sha256": "fe52a6a05497b2ca7a9a8f0159d87a9baf6d10b577e0427be2ed123c104fb85f"
+  },
+  "pilots/P31/results/summary.csv": {
+   "copy": "sources/P31__results__summary.csv",
+   "sha256": "e010ec4cd9dcfbb623f37ca68417ac639b1b8bcc2ac76f4d9931ee207baf7ae8"
+  },
+  "pilots/P33/results/contrasts.csv": {
+   "copy": "sources/P33__results__contrasts.csv",
+   "sha256": "6cab2bbff4bc861d9317a8e63503b851975d8a0e9e40dd4021d61cf7ec8f6143"
+  },
+  "pilots/P33/results/detection.json": {
+   "copy": "sources/P33__results__detection.json",
+   "sha256": "d1db5549b3d61d3f90d5eaa6287cca85b05c25d85151b9e97fd9965f8a77fa9f"
+  },
+  "pilots/P34b/results/contrasts_matched.csv": {
+   "copy": "sources/P34b__results__contrasts_matched.csv",
+   "sha256": "fc20ff9d52ae8d4398593df519fa8e02a1e4bb04f614f48d8b0942e61ed16c2e"
+  },
+  "pilots/P35/results_check/recheck.json": {
+   "copy": "sources/P35__results_check__recheck.json",
+   "sha256": "ae48403973771c6ada71bb512466a2282c0100b971e44641446ba2a7a8eead7e"
+  },
+  "pilots/P37/results_check/recall_contrasts_recomputed.csv": {
+   "copy": "sources/P37__results_check__recall_contrasts_recomputed.csv",
+   "sha256": "3525e08b696a4d12ac3408db35fe65c4b1c442b0447849f30e8365abddb538dc"
+  },
+  "pilots/P38/results_check/recheck.json": {
+   "copy": "sources/P38__results_check__recheck.json",
+   "sha256": "8df09152a63b7be7446e2b95050ae05bd9b0295795ad42d9f1e33a1c581f7994"
+  },
+  "pilots/P39/results_check/recheck.json": {
+   "copy": "sources/P39__results_check__recheck.json",
+   "sha256": "569be367744adcda38e9320a7a9000932f23e7f269a09c2d80f6a6bd122c908a"
+  },
+  "pilots/P39b/results/by_fold.csv": {
+   "copy": "sources/P39b__results__by_fold.csv",
+   "sha256": "87bbea455975140de42bf280ab00fbf038534fd1f1252ce3a24091847f843329"
+  },
+  "pilots/P39b/results/contrasts.csv": {
+   "copy": "sources/P39b__results__contrasts.csv",
+   "sha256": "b5ef983dca8f9986fe9212c5d5f1df954721fe320ab0c3afd1394c7b2439cdbd"
+  },
+  "pilots/P40/results_check/recheck.json": {
+   "copy": "sources/P40__results_check__recheck.json",
+   "sha256": "945207b01d2074fe68ca7e75c7a4ab3b12671269b72611ee351f9470b873b89b"
+  },
+  "pilots/P41/results_check/recheck.json": {
+   "copy": "sources/P41__results_check__recheck.json",
+   "sha256": "fdb76b7816dff61f5c187b31ee58e4881039c680163e4ab7d6a7f81c7a23ee44"
+  },
+  "results/recorded/crossval_strict_rows.csv.gz": {
+   "copy": null,
+   "sha256": "dc6fefea55e96254a13ac337933112952c4979704644f6c6ab142cd7f19d7ec3"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+input,left,right,question,difference,low,high
+hard,evidence_by_clue,baseline,"PRIMARY: evidence kept separate by supplied protein, against MOTIF plus rules",0.010315689073514303,0.0071679511548799115,0.014064794523393683
+hard,evidence_by_clue,evidence_summed,MECHANISM: does keeping the source of the evidence add to its total?,0.002638316076127492,0.0011169808081939094,0.004245716032472077
+hard,evidence_by_clue,evidence_scrambled,MECHANISM: does giving each candidate its own evidence matter?,0.010437841704852102,0.007416179978233096,0.014057105842978887
+hard,evidence_summed,baseline,does path evidence help at all (summed over supplied proteins)?,0.007677372997386811,0.0047769132319309794,0.01096153212333979
+hard,evidence_scrambled,baseline,control: the same module with evidence assigned to the wrong candidates,-0.00012215263133779955,-0.000934635998791585,0.000740353075300171
+hard,evidence_by_clue,baseline_desc,secondary comparator: MOTIF plus rules plus descriptors,0.008948106577233855,0.006485498886441739,0.011765794489229837
+hard,evidence_summed,evidence_scrambled,summed evidence against scrambled evidence,0.00779952562872461,0.005089257346936569,0.010939198276714345
+hard,baseline_desc,baseline,reference: what the descriptors add,0.0013675824962804466,-0.00032541545665343595,0.0031107559071290795
+clean,evidence_by_clue,baseline,"PRIMARY: evidence kept separate by supplied protein, against MOTIF plus rules",0.005266732831195385,0.0022423178066726885,0.008842884744591582
+clean,evidence_by_clue,evidence_summed,MECHANISM: does keeping the source of the evidence add to its total?,0.0011244296101344732,-0.0007401043178417064,0.0029541237895929088
+clean,evidence_by_clue,evidence_scrambled,MECHANISM: does giving each candidate its own evidence matter?,0.005308896027602484,0.0023009081193853466,0.008807228093618885
+clean,evidence_summed,baseline,does path evidence help at all (summed over supplied proteins)?,0.004142303221060912,0.0016575534980910788,0.007002966344091366
+clean,evidence_scrambled,baseline,control: the same module with evidence assigned to the wrong candidates,-4.216319640709862e-05,-0.0008159622819473241,0.0007542969478711553
+clean,evidence_by_clue,baseline_desc,secondary comparator: MOTIF plus rules plus descriptors,0.004245507455110802,0.0018429790701987535,0.006971184480124534
+clean,evidence_summed,evidence_scrambled,summed evidence against scrambled evidence,0.00418446641746801,0.0017782752701220052,0.006908044066247219
+clean,baseline_desc,baseline,reference: what the descriptors add,0.0010212253760845823,-0.0005500685047192095,0.0027148036310248188

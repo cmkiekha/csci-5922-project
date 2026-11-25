@@ -1,0 +1,37 @@
+condition,left,right,estimate,low,high,passes
+clean,separate,merged,0.065,-0.034,0.17,"mean of 5, 10, 15"
+clean,separate,nongraph,0.108,-0.17,0.39,"mean of 5, 10, 15"
+clean,merged,nongraph,0.044,-0.281,0.344,"mean of 5, 10, 15"
+hard,separate,merged,0.134,0.053,0.213,"mean of 5, 10, 15"
+hard,separate,nongraph,0.152,-0.111,0.437,"mean of 5, 10, 15"
+hard,merged,nongraph,0.019,-0.248,0.301,"mean of 5, 10, 15"
+near,separate,merged,0.071,-0.015,0.155,"mean of 5, 10, 15"
+near,separate,nongraph,0.131,-0.145,0.416,"mean of 5, 10, 15"
+near,merged,nongraph,0.06,-0.232,0.347,"mean of 5, 10, 15"
+clean,separate,merged,0.027,-0.056,0.109,5
+clean,separate,nongraph,0.055,-0.202,0.312,5
+clean,merged,nongraph,0.028,-0.236,0.285,5
+hard,separate,merged,0.069,-0.007,0.148,5
+hard,separate,nongraph,0.042,-0.182,0.285,5
+hard,merged,nongraph,-0.027,-0.258,0.231,5
+near,separate,merged,-0.007,-0.086,0.076,5
+near,separate,nongraph,0.048,-0.197,0.293,5
+near,merged,nongraph,0.054,-0.193,0.308,5
+clean,separate,merged,0.099,-0.017,0.217,10
+clean,separate,nongraph,0.084,-0.208,0.379,10
+clean,merged,nongraph,-0.016,-0.333,0.292,10
+hard,separate,merged,0.135,0.032,0.233,10
+hard,separate,nongraph,0.112,-0.161,0.412,10
+hard,merged,nongraph,-0.023,-0.295,0.272,10
+near,separate,merged,0.155,0.047,0.262,10
+near,separate,nongraph,0.138,-0.164,0.474,10
+near,merged,nongraph,-0.018,-0.345,0.321,10
+clean,separate,merged,0.068,-0.082,0.228,15
+clean,separate,nongraph,0.187,-0.166,0.512,15
+clean,merged,nongraph,0.119,-0.306,0.481,15
+hard,separate,merged,0.196,0.08,0.315,15
+hard,separate,nongraph,0.303,-0.025,0.635,15
+hard,merged,nongraph,0.107,-0.232,0.439,15
+near,separate,merged,0.065,-0.054,0.185,15
+near,separate,nongraph,0.207,-0.102,0.514,15
+near,merged,nongraph,0.143,-0.185,0.455,15

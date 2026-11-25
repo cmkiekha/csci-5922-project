@@ -1,0 +1,154 @@
+{
+  "pathways": 136,
+  "groups": 87,
+  "published_recall_contrasts_recomputed": 32,
+  "largest_difference_from_published": 1.1102230246251565e-15,
+  "clean": {
+    "recall": {
+      "current": 50.35,
+      "genuine": 49.95,
+      "ordinary15": 49.97,
+      "ordinary21": 49.24,
+      "shuffled": 49.95,
+      "static21": 50.77
+    },
+    "against_current": {
+      "genuine": [
+        -0.4,
+        -0.94,
+        0.17
+      ],
+      "ordinary15": [
+        -0.38,
+        -1.01,
+        0.38
+      ],
+      "ordinary21": [
+        -1.11,
+        -1.97,
+        -0.05
+      ],
+      "shuffled": [
+        -0.4,
+        -1.0,
+        0.3
+      ],
+      "static21": [
+        0.43,
+        -0.24,
+        1.26
+      ]
+    }
+  },
+  "hard": {
+    "recall": {
+      "current": 45.4,
+      "genuine": 45.48,
+      "ordinary15": 45.47,
+      "ordinary21": 44.96,
+      "shuffled": 45.65,
+      "static21": 46.16
+    },
+    "against_current": {
+      "genuine": [
+        0.08,
+        -0.52,
+        0.72
+      ],
+      "ordinary15": [
+        0.08,
+        -0.62,
+        0.84
+      ],
+      "ordinary21": [
+        -0.43,
+        -1.25,
+        0.47
+      ],
+      "shuffled": [
+        0.26,
+        -0.33,
+        0.91
+      ],
+      "static21": [
+        0.76,
+        0.19,
+        1.4
+      ]
+    }
+  },
+  "omit3": {
+    "recall": {
+      "current": 42.82,
+      "genuine": 42.29,
+      "ordinary15": 42.73,
+      "ordinary21": 42.3,
+      "shuffled": 42.62,
+      "static21": 43.03
+    },
+    "against_current": {
+      "genuine": [
+        -0.53,
+        -1.34,
+        0.36
+      ],
+      "ordinary15": [
+        -0.09,
+        -0.99,
+        0.93
+      ],
+      "ordinary21": [
+        -0.52,
+        -1.51,
+        0.57
+      ],
+      "shuffled": [
+        -0.2,
+        -0.92,
+        0.66
+      ],
+      "static21": [
+        0.2,
+        -0.68,
+        1.05
+      ]
+    }
+  },
+  "omit4": {
+    "recall": {
+      "current": 46.81,
+      "genuine": 45.82,
+      "ordinary15": 46.14,
+      "ordinary21": 45.15,
+      "shuffled": 45.84,
+      "static21": 47.47
+    },
+    "against_current": {
+      "genuine": [
+        -0.99,
+        -1.96,
+        -0.04
+      ],
+      "ordinary15": [
+        -0.67,
+        -1.93,
+        0.62
+      ],
+      "ordinary21": [
+        -1.66,
+        -2.9,
+        -0.39
+      ],
+      "shuffled": [
+        -0.97,
+        -2.02,
+        0.02
+      ],
+      "static21": [
+        0.66,
+        -0.21,
+        1.6
+      ]
+    }
+  }
+}
