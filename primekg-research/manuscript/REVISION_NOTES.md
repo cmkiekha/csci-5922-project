@@ -33,13 +33,13 @@ five appendices follow. No number in the paper changed except where the review f
 | State that evaluation is against recorded membership | Taken | Introduction, third limit |
 | Related work in two paragraphs with DIAMOnD and Graph-JEPA | Taken | Section 2 |
 | Rename the permitted-pathway set in Eq. 2 | Taken | |
-| Move equations, path formula, optimiser detail and the path dictionary to an appendix | Taken | Appendices B and C. The pairwise loss and the scorer equation stay in the main text |
+| Move equations, path formula, optimizer detail and the path dictionary to an appendix | Taken | Appendices B and C. The pairwise loss and the scorer equation stay in the main text |
 | Table 1 as nested additions with a candidate-count column; MOTIF alone as a side row; reference points in the table | Taken | Table 1 |
 | Evidence table reduced to real against scrambled and kinds against one merged count; "none" defined; no negative zero | Taken | Table 2; full controls in Table 6 |
 | Training-length, input-reliability and negative-result tables out of the main text | Taken | Appendix D |
 | Do not assign the whole 2.5-point residual to the missing fifth input | Taken | Section 4.3 |
 | Contrast figure: uniform markers, no "only when" or "single positive change", note the off-scale 6.03 | Taken | Figure 3 |
-| Architecture figure in three labelled stages with the training role and weight count of each part | Taken | Figure 2, redrawn |
+| Architecture figure in three labeled stages with the training role and weight count of each part | Taken | Figure 2, redrawn |
 | Merge the task figure into the architecture figure | Declined | The task figure was already redrawn and carries the one idea a reader needs first; the substitute is now stated to be hidden from the system |
 | Replace the deletion schematic with measured rates | Changed | The schematic moved to Appendix B; the measured rates are in the abstract and Section 4 |
 | Two-panel Results figure with a fixed-target panel | Declined | Rejected by the author; its second panel rests on the unverifiable 136-pathway run |
@@ -71,12 +71,12 @@ five appendices follow. No number in the paper changed except where the review f
 Requested by the first author after reading the nine-page version.
 
 - **Figure 1** is now three panels. (a) PrimeKG's ten kinds of node with the three kinds of node and link used here in
-  colour, drawn from PrimeKG's published list of 30 relation types: all 16 pairs of different kinds are drawn, and
+  color, drawn from PrimeKG's published list of 30 relation types: all 16 pairs of different kinds are drawn, and
   links within one kind are drawn only for proteins. (b) One query. (c) The answer and its score.
-  Colours keep one meaning in every panel: blue protein, teal molecular function, purple pathway, amber hidden members,
-  grey not used. The schema is redrawn, not copied from a published figure.
+  Colors keep one meaning in every panel: blue protein, teal molecular function, purple pathway, amber hidden members,
+  gray not used. The schema is redrawn, not copied from a published figure.
 - **Figure 2** is reorganised by origin, following the architecture schematic in the mentor's design document
-  (`primekg-pathway-completion/docs/Design.pdf`, page 2): a grey rail for what is reused unchanged and a blue panel for what
+  (`primekg-pathway-completion/docs/Design.pdf`, page 2): a gray rail for what is reused unchanged and a blue panel for what
   was built here, with the graph network drawn as a split box. It is updated to the retained system (256 candidates, path
   evidence, evidence scorer, cited records) and carries the three measured gains from Table 1.
 - First author's e-mail address changed to `ucdenver.edu`.
@@ -116,7 +116,7 @@ Also added on our own check: TRIX and the network-propagation review.
 |---|---|---|
 | Figure 1: draw all five supplied proteins alike, so the figure does not show which is the substitute | Changed | The figure must still show the substitute and the hidden members, or Recall@20 has nothing to refer to. The substitute is now filled like the other four and marked only by a dashed ring, with the note that the system is not told |
 | Figure 1: second panel "evidence for one candidate" in place of the query and answer | Declined for Figure 1, used in Figure 4 | It explains the path evidence, not the task. The same idea, one candidate with its supporting paths, is the basis of the new Figure 4 |
-| Figure 2: grey for adopted, a third colour for fine-tuned, blue for project work | Already in v4 as a split box; no third colour | Two colours and a split box carry the same three categories with one fewer legend entry |
+| Figure 2: gray for adopted, a third color for fine-tuned, blue for project work | Already in v4 as a split box; no third color | Two colors and a split box carry the same three categories with one fewer legend entry |
 | Figure 2: a row for the two architectural questions tested | Taken | "Tested inside a network": a separate signal per input +0.13, candidate messages +0.36, marked as not part of the retained system |
 | Figure 4: the same candidate twice, cited deletion against matched deletion, with 94% and 14% | Taken | Redrawn as two arms with the measured bars; the caption gives the paired difference of 80.2 points [77.6, 82.4] from `pilots/P28/RESULTS_NOTE.md` |
 | Add the 136-pathway direct comparison (44.88% against 46.16%) | Still declined | The result files have still not been received; see the first table |
@@ -175,3 +175,58 @@ Rebuilt from the offered Introduction (`review_sources/2026-11-24_offered_introd
 The abstract and Introduction grew by about eighteen lines. To absorb them, protocol detail moved to Appendix C
 ("Protocol details"), the deletion-test population moved to Appendix B, and three closing paragraphs
 (interpretation, reproducibility, conclusion) were shortened. No statement was removed from the paper.
+
+## Fifth round, 24 November 2026: the mentor's change list
+
+Source: `review_sources/2026-11-24_mentor_change_list.md` (Omar Alsayed, relayed by the first author). Each point
+was checked against the code, the checkpoint and the result files before the text was changed.
+
+| Request | Finding | In the paper |
+|---|---|---|
+| The abstract should say what kind of model makes the selection | The final ranking is made by a 457-weight neural ranking network; the earlier abstract named three "sources" and no selector | Abstract and Introduction describe three steps: two measures narrow 10,843 proteins to 256, fine-tuned MOTIF scores them, a small neural ranking network makes the final selection |
+| State the metric in the abstract | Recall@20 was not named there | Defined in the abstract, with 46.1% and 49.8% |
+| Keep the pool of candidates; state the selection space as a percentage | 20 of 10,843 is 0.18% | Abstract, closing paragraph of the Introduction, Conclusion |
+| Say that a part is retained only if it improves the score | The rule was implicit | "kept the part only if it raised Recall@20 with a 95% interval that excluded zero" |
+| "Fixed" should be "learned" | Correct for the baseline and the final ranking. The two rule formulas have no trained parameters, but `pathway_completion/fusion.py` combines their scores with a trained 16-unit network, and the final ranking network learns their weights | "Fixed rules" replaced by "rules with no trained parameters"; the rules-only baseline is called a learned combination throughout (text, Table 1, Figure 2) |
+| Third finding disagrees with Figure 2 (0.13 against 0.36) | The figure shows both numbers; the text gave +0.31 for messages (against the same network with messages off) where the figure gave +0.36 (against the frozen system) | Text, figure and caption now give +0.13 (separate against merged signals) and +0.36 (messages against the frozen system) and name each comparator |
+| Training is on a separate residual network, not inside the network | Confirmed in P34b and P39b: MOTIF and the ranking network stay frozen; a separate small graph network is trained from scratch and its output is added as a correction | Sections 4.1 and 4.2 retitled and reworded; third finding; Figure 2 row "Residual networks on top"; Table 3 and Table 7 captions |
+| 50,049 trainable weights may be wrong | The count is correct; the description of the relation projection was wrong. Read from `upstream/ckpts/motif_3g.pth`: each fine-tuned layer holds 8,256 + 128 + 8,320 = 16,704 weights and the head 16,641, so 2 x 16,704 + 16,641 = 50,049. The projection is Linear, ReLU, Linear, as the mentor derived | Appendix C: the projection is a two-layer network, and a paragraph gives the count |
+| American spelling throughout | British forms found in the text, figures, tables and generator | Corrected; color names in the figure sources renamed; serial commas made consistent |
+| Section 3.5 repeats a pointer to Appendix C | Redundant | Removed; one pointer remains, to the layer equations and the weight count |
+| Will readers understand the identifiers in Section 3.5? | No: `motif_3g`, FB15k-237, WN18RR and CoDEx-Medium were unexplained | The three pretraining graphs are described by their sources; the file names moved to Appendix C with the meaning of the suffix |
+| Explain that a checkpoint is trained further | "Adapted" did not say this | Introduction and Section 3.5 define checkpoint and fine-tuning in one sentence each; Figure 2 caption |
+| All results from one experiment, under one identifier in the results directory | Table 1 mixed values from the recorded rows with contrasts from three pilots' files | Table 1, the three gains in Figure 2 and two rows of Figure 3 are computed from `results/recorded/crossval_strict_rows.csv.gz`. `primekg-pathway-completion/results/paper/PC-STRICT-V1/` records every reported number with its source file, row and hash; `check_paper_numbers.py` checks the manuscript against it |
+| Figure 3 uses different fonts and colors | Generated by pgfplots in the serif font with its own palette | Generated in the shared sans-serif font and palette |
+| Darker gray in Figure 2 | The gray rail and the pale blue boxes were close in lightness | Gray darkened in the shared style file, which also serves Figures 1 and 4 |
+
+### Consequences of computing Table 1 from one file
+
+Two interval ends changed in the second decimal place, because the bootstrap draws differ from those in P31's own
+file: the longer list gains 0.46 [0.23, 0.70] with one input wrong (previously [0.24, 0.71]) and 0.57 [0.26, 0.92] with none
+(previously [0.26, 0.94]). No estimate changed.
+
+### What is not one run
+
+Stated in Appendix C and in the bundle's README. The path-evidence controls (P27a, P27b), input reliability (P33) and
+the residual network with separate signals (P34b) add arms to the recorded system under the same protocol and
+confirm that they reproduce it. Three results lie outside it: candidate messages (P39b, reference seed 11, whose
+baseline equals the seed-11 mean of the recorded rows), the deletion test (P28, earlier candidate list) and the
+single-fold pilots of Appendix E.
+
+### Other changes in this round
+
+- Section 6 (reproducibility, ethics, AI use) removed as a section. Its reproducibility content was already in
+  Appendix C; the statement of intended use is the last paragraph of Section 5; the statement on AI tools is in
+  the acknowledgments and disclosure block, which does not count toward the nine pages.
+- Two displayed equations (pathway overlap, the ranking network's score) are now inline, and the symbols of the
+  second are defined.
+- "Genuine" inputs are called "no input wrong"; table headers follow.
+- Three results stated only in the text are now in the record: candidate coverage of the two lists and the gap left
+  after the wrong input is identified.
+- MOTIF's 40,000 pretraining steps, previously unverified, were confirmed in Table 16 of the MOTIF paper.
+
+### Still open
+
+- The first author's Overleaf copy may differ from version 7; version 8 was built from the repository's copy.
+- A rerun of the candidate-message experiment on all three reference seeds needs a declared plan and about
+  four to five hours of computation.

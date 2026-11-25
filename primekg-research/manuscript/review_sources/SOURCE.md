@@ -6,6 +6,7 @@
 | `2026-11-24_P36_and_136_pathway_file_guide.md` | Index to a recovery packet for the 136-pathway direct-ranking run and the P36 feasibility notebook, written with the same assistant and supplied by Carol Kiekhaefer | 24 November 2026 | Stored unedited. **Only this index was received; the packet it describes was not attached** |
 | `2026-11-24_external_figure_and_reference_suggestions.md`, `2026-11-24_external_figure1_idea.png` | Figure proposals and four suggested references, written with the same assistant in response to manuscript v3, with one drawing; supplied by Carol Kiekhaefer | 24 November 2026 | Stored unedited. The two download links in the text point to files that were not received |
 | `2026-11-24_offered_abstract.md`, `2026-11-24_offered_introduction.md` | An alternative abstract (pasted into the conversation) and an alternative Introduction (attached), supplied by Carol Kiekhaefer for integration; their author was not stated | 24 November 2026 | Stored unedited |
+| `2026-11-24_mentor_change_list.md` | Changes requested by the research mentor, Omar Alsayed, at a meeting on the evening of 24 November 2026, as relayed in a message from Carol Kiekhaefer | 24 November 2026 | Her message as received, except the mentor's weight calculation, which is recorded in summary form (marked in the file) |
 
 The review was written before the five-fold messages experiment (P39b) and reviewed draft v1, not v2.
 It reports course requirements from the Fall 2026 CSCI 5922 syllabus; those statements were not checked

@@ -1,9 +1,9 @@
-% Figure 1. (a) PrimeKG's kinds of node with the part used here in colour, (b) one query, (c) the answer.
-% Colours mean the same thing in every panel: blue = protein, teal = molecular function,
-% purple = pathway, amber = hidden members to recover, grey = not used.
+% Figure 1. (a) PrimeKG's kinds of node with the part used here in color, (b) one query, (c) the answer.
+% Colors mean the same thing in every panel: blue = protein, teal = molecular function,
+% purple = pathway, amber = hidden members to recover, gray = not used.
 \begin{tikzpicture}[x=1cm,y=1cm]
 \tikzset{
- kind/.style={circle,draw=Grey,line width=.5pt,fill=PaleGrey,minimum size=2.7mm,inner sep=0pt},
+ kind/.style={circle,draw=Gray,line width=.5pt,fill=PaleGray,minimum size=2.7mm,inner sep=0pt},
  kindlabel/.style={font=\sffamily\scriptsize,text=Slate,align=center,inner sep=1.5pt},
  unused/.style={draw=Line,line width=.55pt},
  sup/.style={circle,draw=Blue,line width=.9pt,fill=Blue,text=white,minimum size=6mm,inner sep=0pt,font=\sffamily\footnotesize\bfseries},
@@ -43,7 +43,7 @@
 \node[kindlabel,anchor=east] at ($(dr)+(-.16,0)$) {Drug};
 \node[kindlabel,anchor=north] at ($(ph)+(-.1,-.14)$) {Phenotype};
 \node[kindlabel,anchor=north west] at ($(an)+(.05,-.1)$) {Anatomy};
-\node[note,anchor=west,align=left] at (-.55,-.3) {In colour: the three kinds of node and link used here.};
+\node[note,anchor=west,align=left] at (-.55,-.3) {In color: the three kinds of node and link used here.};
 
 % ---------- (b) one query ----------
 \node[tag] at (5.55,4.12) {b};

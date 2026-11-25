@@ -1,18 +1,18 @@
-% Figure 2. The system by origin: reused parts in a grey rail, parts built in this project in blue.
+% Figure 2. The system by origin: reused parts in a gray rail, parts built in this project in blue.
 % The layout follows the architecture schematic in the project's design document (docs/Design.pdf).
 \begin{tikzpicture}[x=1cm,y=1cm]
 \tikzset{
  part/.style={execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 },rectangle,rounded corners=2pt,line width=.7pt,align=left,font=\sffamily\scriptsize,text=Ink,inner sep=3.2pt,anchor=center},
  built/.style={part,draw=Blue,fill=PaleBlue},
- reused/.style={part,draw=Grey,fill=white},
+ reused/.style={part,draw=Gray,fill=white},
  ttl/.style={font=\sffamily\scriptsize\bfseries,text=Ink},
  railhead/.style={font=\sffamily\tiny\bfseries,anchor=west,inner sep=0pt},
  gain/.style={rectangle,rounded corners=3.2pt,draw=Ink,line width=.6pt,fill=white,font=\sffamily\scriptsize\bfseries,text=Ink,inner xsep=3pt,inner ysep=1.8pt},
- plug/.style={-{Latex[length=1.6mm]},dashed,line width=.6pt,draw=Grey},
+ plug/.style={-{Latex[length=1.6mm]},dashed,line width=.6pt,draw=Gray},
  small/.style={font=\sffamily\scriptsize,text=Slate,inner sep=1pt}}
 % frames
-\fill[PaleGrey,rounded corners=3pt] (0,-.6) rectangle (2.45,4.72);
-\draw[Line,rounded corners=3pt,line width=.6pt] (0,-.6) rectangle (2.45,4.72);
+\fill[PaleGray,rounded corners=3pt] (0,-.6) rectangle (2.45,4.72);
+\draw[Gray,rounded corners=3pt,line width=.6pt] (0,-.6) rectangle (2.45,4.72);
 \draw[Blue!45,rounded corners=3pt,line width=.6pt] (2.75,-.6) rectangle (13.9,4.72);
 \node[railhead,text=Slate] at (.17,4.5) {REUSED};
 \node[railhead,text=Blue] at (2.95,4.5) {BUILT IN THIS PROJECT};
@@ -22,13 +22,13 @@
 % row 1: steps with no trained weights
 \node[built,text width=2.28cm,minimum height=1.5cm] (s1) at (4.204,3.55) {\textbf{1\enspace Query}\\5 pathway members\\with one swapped\\for a non-member};
 \node[built,text width=2.28cm,minimum height=1.5cm] (s2) at (6.951,3.55) {\textbf{2\enspace Withholding}\\held-out pathway\\records removed\\before each step};
-\node[built,text width=2.28cm,minimum height=1.5cm] (s3) at (9.699,3.55) {\textbf{3\enspace Retrieval}\\two fixed rules\\choose 256\\candidates};
+\node[built,text width=2.28cm,minimum height=1.5cm] (s3) at (9.699,3.55) {\textbf{3\enspace Retrieval}\\two rules with no\\trained weights\\keep 256 of 10{,}843};
 \node[built,text width=2.28cm,minimum height=1.5cm] (s4) at (12.446,3.55) {\textbf{4\enspace Path evidence}\\8 kinds of path,\\each input to\\each candidate};
 % row 2: trained parts. The network box is split: reused and frozen | fine-tuned here.
 \begin{scope}
 \clip[rounded corners=2pt] (2.95,.75) rectangle (7.55,2.25);
-\fill[PaleGrey] (2.95,.75) rectangle (5.15,2.25);
-\fill[pattern=north east lines,pattern color=Line] (2.95,.75) rectangle (5.15,2.25);
+\fill[PaleGray] (2.95,.75) rectangle (5.15,2.25);
+\fill[pattern=north east lines,pattern color=Gray!55] (2.95,.75) rectangle (5.15,2.25);
 \fill[PaleBlue] (5.15,.75) rectangle (7.55,2.25);
 \end{scope}
 \draw[Blue,line width=.7pt,rounded corners=2pt] (2.95,.75) rectangle (7.55,2.25);
@@ -36,7 +36,7 @@
 \node[ttl,anchor=north west,inner sep=3.2pt] at (2.95,2.25) {5\enspace Graph network};
 \node[part,anchor=north west,inner sep=3.2pt] at (2.95,1.9) {\textbf{\textcolor{Slate}{frozen}}\\layers 1--4 with\\MOTIF's weights};
 \node[part,anchor=north west,inner sep=3.2pt] at (5.2,1.9) {\textbf{\textcolor{Blue}{fine-tuned here}}\\layers 5--6, head:\\50{,}049 weights};
-\node[built,text width=3.37cm,minimum height=1.5cm] (s6) at (9.65,1.5) {\textbf{6\enspace Evidence scorer}\\trained from scratch, 457\\weights; joins the network\\score, rules and evidence};
+\node[built,text width=3.37cm,minimum height=1.5cm] (s6) at (9.65,1.5) {\textbf{6\enspace Ranking network}\\makes the final selection\\by combining steps 3 to 5;\\457 weights, from scratch};
 \node[part,draw=Ink,fill=Ink,text=white,text width=1.72cm,minimum height=1.5cm] (s7) at (12.725,1.5) {\textbf{7\enspace Top 20}\\each with its\\supporting\\records};
 \coordinate (s5w) at (2.95,1.5); \coordinate (s5e) at (7.55,1.5); \coordinate (s5n) at (5.25,2.25);
 % flow
@@ -49,9 +49,9 @@
 \draw[arr] (s6)--(s7);
 \draw[plug] (kg.east)--(s1.west);
 \draw[plug] (mo.east)--(s5w);
-% changes tested inside a network, and the checks
+% two separate residual networks trained on top of the frozen system, and the checks
 \draw[Blue,dashed,rounded corners=2pt,line width=.6pt,fill=PaleBlue] (2.95,.04) rectangle (13.7,.46);
-\node[part,anchor=west,inner sep=0pt] at (3.07,.25) {\textbf{Tested inside a network}\enspace a separate signal per input \textbf{+0.13}\enspace$\cdot$\enspace candidate messages \textbf{+0.36}};
+\node[part,anchor=west,inner sep=0pt] at (3.07,.25) {\textbf{Residual networks on top}\enspace input signals kept separate \textbf{+0.13}\enspace$\cdot$\enspace candidate messages \textbf{+0.36}};
 \draw[Blue,dashed,rounded corners=2pt,line width=.6pt] (2.95,-.47) rectangle (13.7,-.05);
 \node[part,anchor=west,inner sep=0pt] at (3.07,-.26) {\textbf{Checks}\enspace scrambled evidence\enspace$\cdot$\enspace merged path kinds\enspace$\cdot$\enspace record deletion\enspace$\cdot$\enspace paired intervals};
 % measured gains
@@ -59,8 +59,8 @@
 \node[gain] at (13.17,4.3) {+1.03};
 \node[gain] at (6.9,.75) {+6.03};
 % legend
-\fill[PaleGrey] (.02,-1.05) rectangle (.27,-.81);
-\fill[pattern=north east lines,pattern color=Line] (.02,-1.05) rectangle (.27,-.81);
+\fill[PaleGray] (.02,-1.05) rectangle (.27,-.81);
+\fill[pattern=north east lines,pattern color=Gray!55] (.02,-1.05) rectangle (.27,-.81);
 \fill[PaleBlue] (.27,-1.05) rectangle (.52,-.81);
 \draw[Blue,line width=.5pt] (.02,-1.05) rectangle (.52,-.81);
 \node[small,anchor=west] at (.6,-.93) {reused weights, part frozen and part fine-tuned here};
