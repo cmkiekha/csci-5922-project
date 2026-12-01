@@ -1,0 +1,13 @@
+* Let's begin the PP presentation with a problem statement or research question.
+* Figure 2 from the manuscript will provide the methodology and your slide titled "Built on the state of the art, in three steps" is a critical preface to discussing the methods.  The "state-of-the-art" section of the presentation will be very important to Professor Velasquez and I would like to ensure I discuss this early in my delivery.
+* Equally as important will be the explanation of what we adopted from published models and what were our own innovations.  In addition, lets include a short statement regarding the PrimeKG data.
+* The scoring must be explained to enable the audience to clearly understand the actual values relative to the sampling pool.
+* My mentor also suggested that given the audience, that the presentation focus less on the biological interpretation and more on the algorithmic point of view emphasizing ML and DL.
+* My mentor mentioned that it is important to include a condensed comment that mentions the following in our manuscript:" Ethical considerations. The study uses only the public PrimeKG knowledge graph and involves no human subjects or patient-level data. Because the system makes no predictions about individuals, bias and fairness concerns arise through the data: well-studied proteins carry more annotations and links, so the rankings, and Recall@20 itself, can favor them over understudied proteins and pathways and may steer follow-up research toward biology that is already well documented. The method ranks existing proteins and does not design molecules or sequences; its main risk of misuse is over-interpretation. A ranked protein and its supporting records are hypotheses for experimental testing, not evidence of a biological mechanism, and should not inform clinical decisions without experimental and clinical validation.
+
+Requirements for the project PDF Report:
+o	(20% of grade) Presentation: clear, well-organized, and concise report with effective use of figures and tables.
+o	(20% of grade) Problem definition and motivation: Clearly defines the problem, explains its relevance, and demonstrates understanding of the task and context.
+o	(20% of grade) Methodology: The paper proposes a novel research direction when compared to other research literature in this space.
+o	(20% of grade) Analysis: Insightful interpretation of the research literature relevant to the research paper, including discussion of limitations and errors.
+o	(20% of grade) Ethical considerations and AI usage disclosure: Clearly states use of AI tools (if any) and discusses potential ethical considerations such as bias, fairness, or misuse of the methods discussed in the paper.

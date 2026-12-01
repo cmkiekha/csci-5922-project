@@ -1,67 +1,107 @@
 # Three-minute talk: script
 
-Spoken words: 393 (about 2.8 minutes at 140 words a minute).
+Spoken words: 415 (about 3.0 minutes at 140 words a minute). Slide 4 is shown in four builds, 4a to 4d.
 
-## Slide 1: Opening (0:00 – 0:20)
+## Slide 1: Research question (0:00 – 0:17)
 
-Good afternoon. I'm Carol Kiekhaefer, presenting with David Velarde and Miguel Ramirez. In the intensive care unit, I never acted on a recommendation I could not check. Today we ask the same of a graph neural network: can it make a prediction, and show the evidence it used?
+I'm Carol Kiekhaefer, with David Velarde and Miguel Ramirez. Our question: can a graph neural network rank the right nodes of a knowledge graph when one input is wrong, and can we verify the evidence behind each answer?
 
-*Delivery cue:* Stand still for the ICU sentence. Pause one beat after the question, then click.
+*Delivery cue:* Read the question exactly as it is on the slide. Pause one beat, then click.
 
-*Words:* 48
+*Words:* 38
 
-## Slide 2: The task (0:20 – 0:50)
+## Slide 2: The problem (0:17 – 0:40)
 
-Here is the task. A pathway is the set of proteins that carry out one process in a cell, and pathway databases are incomplete. We give the system five proteins. Four belong to one pathway, one does not, and it is not told which. That pathway's own records are removed from the knowledge graph. The system must return twenty proteins, out of nearly eleven thousand, that are most likely the missing members.
+The problem is set completion on a knowledge graph. The input is five proteins: four belong to one pathway, one does not, and nothing says which. The data is PrimeKG, a public biomedical graph, with the target pathway's membership edges removed so nothing leaks. The output is twenty proteins, ranked from 10,843 candidates.
 
-*Delivery cue:* Point left to right: the five proteins, the graph, the twenty. Touch protein E when you say "one does not."
+*Delivery cue:* Point left to right: input, data, output. Touch node E when you say "one does not."
+
+*Words:* 53
+
+## Slide 3: State of the art (0:40 – 1:09)
+
+The state of the art has three strands: network propagation for expanding a seed set, BioPathNet for biomedical graphs, and foundation models, ULTRA, MOTIF, and TRIX, for transfer across graphs. No benchmark exists for our task. We adopted PrimeKG and MOTIF's published weights. Ours are the task with its leakage controls, the fine-tuning recipe, a small ranking network that reads path evidence, and the tests that isolate each gain.
+
+*Delivery cue:* Hand on the gray strip for the three strands. Then left card, "adopted"; right card, "ours."
+
+*Words:* 69
+
+## Slide 4a: The method, build 1 of 4 (1:09 – 1:13)
+
+Here is the method. In gray, what we reuse.
+
+*Delivery cue:* Start with the gray rail only: the two things we did not build.
+
+*Words:* 9
+
+## Slide 4b: The method, build 2 of 4 (1:13 – 1:26)
+
+In teal, four steps with no trained weights: form the query, withhold the pathway's edges, retrieve 256 candidates with two rules, and collect the paths linking each candidate to each input.
+
+*Delivery cue:* One step per phrase; trace the arrows with your hand.
+
+*Words:* 31
+
+## Slide 4c: The method, build 3 of 4 (1:26 – 1:41)
+
+Then the trained parts. MOTIF's first four layers stay frozen; we fine-tune the last two and the head, fifty thousand weights. A ranking network of 457 weights, trained from scratch, makes the final selection.
+
+*Delivery cue:* Point at the hatched half for "frozen" and the teal half for "fine-tune."
+
+*Words:* 34
+
+## Slide 4d: The method, build 4 of 4 (1:41 – 1:45)
+
+Each part is labeled with the Recall it adds.
+
+*Delivery cue:* Touch the three rounded labels, then click straight on.
+
+*Words:* 9
+
+## Slide 5: Scoring and results (1:45 – 2:16)
+
+Recall at 20 is the share of a pathway's hidden members found among the twenty answers. Twenty of 10,843 is 0.18 percent of the pool, so chance scores 0.18 percent, and a perfect system only 79, because many pathways hide more than twenty members. We score 46: 250 times chance. Fine-tuned MOTIF adds six points over the learned rules. Path evidence adds one, and it vanishes when evidence is swapped between candidates.
+
+*Delivery cue:* Walk the scale left to right: chance, rules, ours, ceiling. Slow down for "it vanishes."
 
 *Words:* 72
 
-## Slide 3: State of the art and our system (0:50 – 1:25)
+## Slide 6: Testing the explanation (2:16 – 2:37)
 
-The state of the art for growing a protein set is network propagation. For reasoning over knowledge graphs, it is foundation models such as ULTRA and MOTIF. No benchmark exists for our task, so we built the comparison ourselves. Our system has three steps. Two simple rules narrow the field to 256 candidates. MOTIF, which we fine-tune on pathways, scores them. Then a small ranking network that we trained from scratch makes the final selection, using the chains of recorded links that join each candidate to the five proteins.
-
-*Delivery cue:* Name the state of the art first, with your hand on the gray strip. Then walk the three steps left to right.
-
-*Words:* 89
-
-## Slide 4: Results (1:25 – 2:00)
-
-We kept a part only if it beat a matched alternative. Random selection would find 0.18 percent of the missing members. The two rules find 39 percent. Adding fine-tuned MOTIF brings that to 45, and path evidence with a longer list brings it to 46. The key control: when each candidate was scored with another candidate's links, the gain disappeared. The network is using each candidate's own evidence.
-
-*Delivery cue:* Step along the four bars as you say 39, 45, 46. Slow down for "the gain disappeared."
-
-*Words:* 68
-
-## Slide 5: Testing the evidence (2:00 – 2:35)
-
-Then we tested the evidence itself. For proteins that entered the top twenty because of their links, we deleted the three records the system cited and scored again. The protein dropped out 94 percent of the time. Deleting three comparable records removed it only 14 percent of the time. The records the system cites are the ones its answers depend on.
+Is the explanation faithful? For proteins that entered the top twenty through their paths, we deleted the three records the model cited and scored again. Ninety-four percent dropped out. Deleting three comparable records removed only fourteen percent. The records the model cites are the ones its answers depend on.
 
 *Delivery cue:* Give each number its own breath: ninety-four. Fourteen. Read the dark card as your last sentence.
 
-*Words:* 61
+*Words:* 49
 
-## Slide 6: Closing (2:35 – 3:00)
+## Slide 7: Conclusion (2:37 – 3:00)
 
-So the system recovers nearly half of what the database is missing, from a partly wrong starting set, and its evidence can be checked. Two limits: these are recorded links, not verified mechanisms, and 125 reserved pathways remain unopened. A prediction that can be checked does not have to be taken on faith. Thank you.
+To close: 46 percent recovered from a partly wrong query, with evidence that can be checked. Two cautions: the data favor well-studied proteins, and a ranked protein is a hypothesis to test, not clinical evidence. A prediction that can be checked does not have to be taken on faith. Thank you.
 
-*Delivery cue:* Slow down. Say the last sentence to the room, not to the screen, then stop. Optional final line for Professor Velasquez, in place of the limits sentence: "The fox tells the little prince that what matters most cannot be seen with the eyes. In medicine, our work is to make it visible."
+*Delivery cue:* Slow down. Say the last sentence to the room, not to the screen, then stop.
 
-*Words:* 55
+*Words:* 51
 
-## Slide 7: Questions (after 3:00)
+## Slide 8: Questions (after 3:00)
 
-(No script. Backup slides follow: why MOTIF, the limits we report, and the numbers.)
+(No script. Backup slides follow: why MOTIF, architecture details, limits, ethics and AI use, and the numbers.)
 
-## Slide 8: Backup (if asked)
+## Slide B1: Backup (if asked)
 
 Our task removes the pathway's own links, so we need a model that reasons over the structure of the graph. Among those, the state of the art for transfer is the knowledge-graph foundation model. MOTIF extends ULTRA from pairs of relations to patterns of three, and under one recipe it recovered 0.77 points more than ULTRA on our pathways. The two checkpoints had unequal pretraining, and we did not run TRIX or BioPathNet.
 
-## Slide 9: Backup (if asked)
+## Slide B2: Backup (if asked)
+
+MOTIF has about 181 thousand weights. We update about 50 thousand: the last two entity layers and the scoring head. The ranking network has 457 weights of its own and is invariant to the order of the five inputs, because it pools over them.
+
+## Slide B3: Backup (if asked)
 
 These are the limits we state in the paper. The most important is the first: a recorded link is evidence that can be checked, not proof of a mechanism.
 
-## Slide 10: Backup (if asked)
+## Slide B4: Backup (if asked)
 
-All four rows come from one recorded experiment, and each gain is a paired difference over the same pathways.
+The study uses only public data and makes no predictions about people. Bias enters through the data: well-studied proteins have more links, so they are easier to rank highly. The main risk of misuse is reading a ranked protein as a proven mechanism.
+
+## Slide B5: Backup (if asked)
+
+All rows come from one recorded experiment, and each gain is a paired difference over the same pathways.
