@@ -19,7 +19,7 @@ const THEME = {
   },
 };
 const T = THEME.colors;
-const TINT = { midteal: "86CDBD", teal: "E3F3EF", gray: "EEF1F2", border: "D9E1E3", cream: "F3F1EA", mist: "C9DCDA", aqua: "7FC4BB", amber: "FFF4CC" };
+const TINT = { midteal: "86CDBD", teal: "E3F3EF", gray: "EEF1F2", border: "D9E1E3", cream: "F3F1EA", mist: "C9DCDA", aqua: "7FC4BB", amber: "FFF4CC", slate: "6F8088", blue: "E6EEFB", orange: "FCEBE5" };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in, as in October
@@ -127,13 +127,13 @@ pres.addSection({ title: "Talk" });
     { text: "DEEP LEARNING  ·  CSCI 5922 FINAL PRESENTATION", options: { fontSize: 13, bold: true, color: TINT.aqua, charSpacing: 2 } },
   ], { x: 0.9, y: 5.65, w: 11, h: 0.85, paraSpaceAfter: 6 });
   notes(s, {
-    label: "1", section: "Research question", time: "0:00 – 0:17",
+    label: "1", section: "Research question", time: "0:00 – 0:16",
     message: "One question with two halves: rank correctly from a partly wrong query, and verify the evidence.",
     script: "I'm Carol Kiekhaefer, with David Velarde and Miguel Ramirez. Our question: can a graph neural network rank the right nodes of a knowledge graph when one input is wrong, and can we verify the evidence behind each answer?",
     cue: "Read the question exactly as it is on the slide. Pause one beat, then click.",
     background: [
       "Why it matters: knowledge graphs are used to propose drug targets, and the inputs to such a query come from experiments that can be wrong.",
-      "The two halves map onto the two main results: Recall@20 with one wrong input (slide 5) and the deletion test (slide 6).",
+      "The two halves map onto the two main results: Recall@20 with one wrong input (slide 5) and the deletion test (slide 7).",
     ],
   });
 }
@@ -198,9 +198,9 @@ pres.addSection({ title: "Talk" });
   text(s, "Metric: Recall@20, the share of the pathway's hidden members found among the twenty.", { x: cx + 0.2, y: y0 + 3.65, w: 2.98, h: 1.0, fontSize: 14 });
 
   notes(s, {
-    label: "2", section: "The problem", time: "0:17 – 0:40",
+    label: "2", section: "The problem", time: "0:16 – 0:37",
     message: "Set completion on a knowledge graph: a corrupted query, a graph with the answer edges removed, a top-20 ranking.",
-    script: "The problem is set completion on a knowledge graph. The input is five proteins: four belong to one pathway, one does not, and nothing says which. The data is PrimeKG, a public biomedical graph, with the target pathway's membership edges removed so nothing leaks. The output is twenty proteins, ranked from 10,843 candidates.",
+    script: "The problem is set completion. The input is five proteins: four belong to one pathway, one does not, and nothing says which. The data is PrimeKG, a public biomedical graph, with the target pathway's membership edges removed so nothing leaks. The output is twenty proteins, ranked from 10,843 candidates.",
     cue: "Point left to right: input, data, output. Touch node E when you say \"one does not.\"",
     background: [
       "PrimeKG: 129,375 nodes and 4,050,249 relationships of 30 types across 10 node types, built from 20 resources (Chandak, Huang and Zitnik, 2023).",
@@ -248,9 +248,9 @@ pres.addSection({ title: "Talk" });
   });
 
   notes(s, {
-    label: "3", section: "State of the art", time: "0:40 – 1:09",
+    label: "3", section: "State of the art", time: "0:37 – 1:03",
     message: "Three strands of prior work; we adopt the graph and the foundation model, and contribute the task, the ranking network, and the tests.",
-    script: "The state of the art has three strands: network propagation for expanding a seed set, BioPathNet for biomedical graphs, and foundation models, ULTRA, MOTIF, and TRIX, for transfer across graphs. No benchmark exists for our task. We adopted PrimeKG and MOTIF's published weights. Ours are the task with its leakage controls, the fine-tuning recipe, a small ranking network that reads path evidence, and the tests that isolate each gain.",
+    script: "The state of the art has three strands: network propagation, BioPathNet for biomedical graphs, and the foundation models ULTRA, MOTIF, and TRIX. No benchmark exists for our task. We adopted PrimeKG and MOTIF's published weights. Ours are the task with its leakage controls, the fine-tuning recipe, a small ranking network that reads path evidence, and the tests that isolate each gain.",
     cue: "Hand on the gray strip for the three strands. Then left card, \"adopted\"; right card, \"ours.\"",
     background: [
       "Network propagation spreads a signal from seed nodes over a network; DIAMOnD grows a disease module one protein at a time.",
@@ -265,18 +265,18 @@ pres.addSection({ title: "Talk" });
 // ---------- 4. The method: Figure 2 of the manuscript, in four builds ----------
 {
   const builds = [
-    ["Reused: the PrimeKG graph, and MOTIF's architecture and published weights.", "4a", "1:09 – 1:13",
-     "Here is the method. In gray, what we reuse.",
+    ["Reused: the PrimeKG graph, and MOTIF's architecture and published weights.", "4a", "1:03 – 1:06",
+     "The method. In gray, what we reuse.",
      "Start with the gray rail only: the two things we did not build."],
-    ["Steps 1 to 4 prepare each query. None of them has trained weights.", "4b", "1:13 – 1:26",
-     "In teal, four steps with no trained weights: form the query, withhold the pathway's edges, retrieve 256 candidates with two rules, and collect the paths linking each candidate to each input.",
+    ["Steps 1 to 4 prepare each query. None of them has trained weights.", "4b", "1:06 – 1:18",
+     "In teal, four steps with no trained weights: form the query, withhold the pathway's edges, retrieve 256 candidates, and collect the paths linking each candidate to each input.",
      "One step per phrase; trace the arrows with your hand."],
-    ["Steps 5 and 6 are trained: MOTIF is fine-tuned, and the ranking network is new.", "4c", "1:26 – 1:41",
+    ["Steps 5 and 6 are trained: MOTIF is fine-tuned, and the ranking network is new.", "4c", "1:18 – 1:32",
      "Then the trained parts. MOTIF's first four layers stay frozen; we fine-tune the last two and the head, fifty thousand weights. A ranking network of 457 weights, trained from scratch, makes the final selection.",
      "Point at the hatched half for \"frozen\" and the teal half for \"fine-tune.\""],
-    ["Each part is credited with the Recall@20 it adds, measured by a paired comparison.", "4d", "1:41 – 1:45",
-     "Each part is labeled with the Recall it adds.",
-     "Touch the three rounded labels, then click straight on."],
+    ["Each part is credited with the Recall@20 it adds, measured by a paired comparison.", "4d", "1:32 – 1:34",
+     "(No words. Each part now carries the Recall it adds; pause one beat, then click.)",
+     "Touch the three rounded labels in silence, then click straight on."],
   ];
   builds.forEach(([subtitle, label, time, script, cue], i) => {
     const s = frame("Talk", "THE METHOD", "Method: how one query becomes twenty answers", subtitle, "4");
@@ -339,10 +339,10 @@ pres.addSection({ title: "Talk" });
   text(s, "46.1% is 250 times chance and 58% of the attainable maximum. With no input wrong, the same system reaches 49.8%.", { x: 0.6, y: 6.2, w: 12.13, h: 0.45, fontSize: 14, color: C.text2, valign: "middle" });
 
   notes(s, {
-    label: "5", section: "Scoring and results", time: "1:45 – 2:16",
+    label: "5", section: "Scoring and results", time: "1:34 – 2:04",
     message: "46% must be read against a 0.18% chance level and a 79% ceiling; the networks add 7.5 points, and a control shows why.",
-    script: "Recall at 20 is the share of a pathway's hidden members found among the twenty answers. Twenty of 10,843 is 0.18 percent of the pool, so chance scores 0.18 percent, and a perfect system only 79, because many pathways hide more than twenty members. We score 46: 250 times chance. Fine-tuned MOTIF adds six points over the learned rules. Path evidence adds one, and it vanishes when evidence is swapped between candidates.",
-    cue: "Walk the scale left to right: chance, rules, ours, ceiling. Slow down for \"it vanishes.\"",
+    script: "Recall at 20 is the share of a pathway's hidden members found among the twenty answers. Twenty of 10,843 is 0.18 percent of the pool, so chance scores 0.18 percent, and a perfect system only 79. We score 46: 250 times chance. Path evidence adds one point, and it vanishes when evidence is swapped between candidates. Fine-tuned MOTIF adds six over the learned rules, and David checked that step independently.",
+    cue: "Walk the scale left to right: chance, rules, ours, ceiling. Slow down for \"it vanishes.\" Turn to David on the last sentence and click.",
     background: [
       "Exact values: chance 0.18%; rules 38.63%; + MOTIF 44.65%; + path evidence 45.68%; retained system 46.14%; attainable maximum 79.35%.",
       "The ceiling is below 100% because 325 of 746 pathways hide more than 20 members, so 20 answers cannot contain them all.",
@@ -353,9 +353,83 @@ pres.addSection({ title: "Talk" });
   });
 }
 
-// ---------- 6. Testing the evidence ----------
+// ---------- 6. Independent replication (David Velarde) ----------
+// Every number is computed from davids folder/baseline_gnn/results/per_query_fold0_seed11.csv on davidsbranch (commit 5709d30).
 {
-  const s = frame("Talk", "TESTING THE EXPLANATION", "Is the explanation faithful? A deletion test", "Delete three records behind a prediction, then score it again.", "6");
+  const s = frame("Talk", "INDEPENDENT REPLICATION", "Reproduced, and what fine-tuning adds", "One fold, one seed, one input wrong: 132 pathways and 528 queries, rerun independently.", "6");
+  chip(s, "David Velarde", 10.63, 0.13, 2.1, { fill: C.accent3, color: C.background1, h: 0.34, fontSize: 12 });
+
+  // left: three levels on one scale, with the gain marked
+  const cx = 0.6, cy = 1.8, cw = 6.6, ch = 3.3;
+  card(s, cx, cy, cw, ch);
+  text(s, "Recall@20 on the held-out fold (%)", { x: cx + 0.25, y: cy + 0.12, w: cw - 0.5, h: 0.36, fontSize: 14, bold: true, valign: "middle" });
+  const bx = cx + 2.55, bw = 3.6, bh = 0.4, sc = (v) => bx + (bw * v) / 50, rowY = (i) => cy + 0.72 + i * 0.72;
+  [["Two rules, fused by rank", "no trained weights", 30.92, TINT.midteal, C.text1],
+   ["MOTIF as published", "no fine-tuning", 34.42, TINT.slate, C.text1],
+   ["MOTIF fine-tuned", "layers 5–6 and the head", 42.77, T.accent1, C.accent1]].forEach(([head, sub, v, fill, ink], i) => {
+    const y = rowY(i);
+    text(s, [{ text: head, options: { bold: true, fontSize: 13, breakLine: true } }, { text: sub, options: { fontSize: 11, color: C.text2 } }], { x: cx + 0.25, y: y - 0.06, w: 2.2, h: bh + 0.12, valign: "middle" });
+    s.addShape(pres.ShapeType.rect, { x: bx, y, w: sc(v) - bx, h: bh, fill: { color: fill }, line: { color: fill, width: 0 }, objectName: name("Bar") });
+    text(s, v.toFixed(1), { x: sc(v) + 0.1, y, w: 0.7, h: bh, fontSize: i === 2 ? 18 : 15, bold: true, color: ink, valign: "middle" });
+  });
+  link(s, bx, rowY(0) - 0.1, bx, rowY(2) + bh + 0.1, { color: C.text2, width: 1 });
+  // the gain: from the end of the published bar to the end of the fine-tuned bar
+  const gy = rowY(2) + bh + 0.17;
+  link(s, sc(34.42), rowY(1) + bh, sc(34.42), gy, { color: C.accent2, width: 1.25, dash: "dash" });
+  link(s, sc(42.77), rowY(2) + bh, sc(42.77), gy, { color: C.accent2, width: 1.25, dash: "dash" });
+  s.addShape(pres.ShapeType.rect, { x: sc(34.42), y: gy - 0.03, w: sc(42.77) - sc(34.42), h: 0.07, fill: { color: C.accent2 }, line: { color: C.accent2, width: 0 }, objectName: name("Gain") });
+  text(s, "+8.35 points from fine-tuning", { x: sc(34.42) - 2.6, y: gy + 0.08, w: 2.6 + sc(42.77) - sc(34.42), h: 0.3, fontSize: 13, bold: true, color: C.accent2, align: "right", valign: "middle" });
+
+  // right: the two findings, each with its number
+  const rx = 7.5, rw = 5.23, rh = 1.55;
+  [["518 / 528", C.accent3, TINT.blue, "queries match the team's record", "Identical hit counts, query by query. Recall@20 is 42.77% here and 42.81% in the record."],
+   ["+8.35", C.accent2, TINT.orange, "points from fine-tuning", "Published against fine-tuned MOTIF on the same queries. 95% interval 5.25 to 11.31."]].forEach(([big, ink, tint, head, body], i) => {
+    const y = cy + i * (rh + 0.2);
+    card(s, rx, y, rw, rh, { fill: tint, line: tint });
+    text(s, big, { x: rx + 0.25, y, w: 2.15, h: rh, fontSize: 30, bold: true, color: ink, valign: "middle" });
+    text(s, [{ text: head, options: { bold: true, fontSize: 14, breakLine: true } }, { text: body, options: { fontSize: 12, color: C.text2 } }], { x: rx + 2.45, y, w: rw - 2.65, h: rh, valign: "middle", paraSpaceAfter: 4 });
+  });
+
+  // bottom: one query opened up, as fifteen hidden members
+  const sy = 5.3, sh = 1.2;
+  card(s, cx, sy, 12.13, sh);
+  text(s, [{ text: "One query, opened up", options: { bold: true, fontSize: 14, breakLine: true } }, { text: "SUMOylation of transcription factors: 15 hidden members", options: { fontSize: 12, color: C.text2 } }], { x: cx + 0.25, y: sy, w: 3.05, h: sh, valign: "middle", paraSpaceAfter: 3 });
+  const dx = 4.15, pitch = 0.38, d = 0.3, dyc = sy + 0.42;
+  for (let i = 0; i < 15; i++) {
+    node(s, dx + d / 2 + i * pitch, dyc, d, i < 6 ? { fill: C.accent1 } : { fill: TINT.gray, line: C.accent6, lineWidth: 1.5 });
+  }
+  const span = (from, to) => [dx + from * pitch, dx + (to - 1) * pitch + d];
+  [[span(0, 6), C.accent1, "6 on the list: all 6 found"], [span(6, 15), C.text2, "9 never reached the candidate list"]].forEach(([[x1, x2], ink, label]) => {
+    link(s, x1, dyc + 0.27, x2, dyc + 0.27, { color: ink, width: 1.5 });
+    text(s, label, { x: x1, y: dyc + 0.32, w: x2 - x1, h: 0.3, fontSize: 12, bold: true, color: ink, valign: "middle" });
+  });
+  s.addText([{ text: "37%  ", options: { bold: true, fontSize: 20 } }, { text: "of hidden members never reach the candidate list, across the fold.", options: { fontSize: 12 } }], {
+    shape: pres.ShapeType.roundRect, rectRadius: 0.08, x: 10.05, y: sy + 0.15, w: 2.53, h: sh - 0.3, fill: { color: TINT.amber }, line: { color: TINT.amber, width: 0 },
+    color: C.text1, align: "left", valign: "middle", margin: 8, objectName: name("Takeaway"),
+  });
+  text(s, "Scope: one of five folds and one of three seeds (fold 0, seed 11), with a candidate list of about 117 proteins. The paper's results use all of them.", { x: 0.6, y: 6.56, w: 12.13, h: 0.34, fontSize: 12, color: C.text2, valign: "middle" });
+
+  notes(s, {
+    label: "6", section: "Independent replication (David Velarde speaks)", time: "2:04 – 2:23",
+    message: "An independent rerun reproduced the baseline, and on this fold fine-tuning adds eight points over the published model.",
+    script: "I reran the fine-tuned baseline on my own computer, for one fold. It reproduced the team's record in 98 percent of queries. Without fine-tuning, MOTIF as published scores 34 percent; fine-tuned, 43. On this fold, fine-tuning adds eight points.",
+    cue: "David steps forward as Carol says \"David checked that step independently.\" Point at the blue card for \"reproduced\" and at the orange mark for \"eight points.\" Carol takes the next slide.",
+    background: [
+      "Scope: held-out fold 0 (132 pathways in 88 overlap groups, 528 queries), seed 11, one input wrong; fine-tuned on the other 614 pathways. The paper's results use five folds and three seeds.",
+      "Exact values: two rules fused by rank 30.92%; MOTIF as published 34.42%; MOTIF fine-tuned 42.77%; the team's record for the same fold and seed 42.81%.",
+      "518 of 528 queries (98%) have identical hit counts. The other 10 differ by one hit (7 lower, 3 higher). The cause was not investigated; small numerical differences between computers can reorder near-ties.",
+      "Paired differences on the same queries, 95% intervals from resampling the 88 groups: fine-tuned minus published +8.35 [5.25, 11.31]; published minus rules fused by rank +3.50 [1.12, 5.53].",
+      "This is not the paper's +6.03, which compares fine-tuned MOTIF plus rules with the learned rules alone, over all folds and seeds.",
+      "Which part of fine-tuning matters is open. An earlier experiment on the development pathways (P18) found +1.53 [0.76, 2.32] for layers 5–6 and the head over the head alone.",
+      "The example: inputs BAG6 (the wrong one), FOXL2, SUMO2, MITF, PIAS4; candidate list of 121 proteins. Found: UBE2I, SUMO1, SUMO3, PIAS2, PIAS3, HIC1.",
+      "Across the fold: 42.77% found; 15.26% on the list but ranked below the top 20; 4.92% on the list beyond what 20 answers can hold; 37.06% never on the list.",
+    ],
+  });
+}
+
+// ---------- 7. Testing the evidence ----------
+{
+  const s = frame("Talk", "TESTING THE EXPLANATION", "Is the explanation faithful? A deletion test", "Delete three records behind a prediction, then score it again.", "7");
   const y0 = 1.85, h = 4.2, w = 4.25;
   const panel = (x, heading, cited, big, color) => {
     card(s, x, y0, w, h);
@@ -382,9 +456,9 @@ pres.addSection({ title: "Talk" });
   });
   text(s, "2,182 matched cases in 743 pathways. Difference: 80 points (95% interval 77.6 to 82.4).", { x: 0.6, y: 6.2, w: 12.13, h: 0.4, fontSize: 13, color: C.text2, valign: "middle" });
   notes(s, {
-    label: "6", section: "Testing the explanation", time: "2:16 – 2:37",
+    label: "7", section: "Testing the explanation", time: "2:23 – 2:43",
     message: "Counterfactual deletion shows the explanation is faithful: 94% against 14%.",
-    script: "Is the explanation faithful? For proteins that entered the top twenty through their paths, we deleted the three records the model cited and scored again. Ninety-four percent dropped out. Deleting three comparable records removed only fourteen percent. The records the model cites are the ones its answers depend on.",
+    script: "Is the explanation faithful? We deleted the three records the model cited for a prediction and scored again. Ninety-four percent dropped out of the top twenty. Deleting three comparable records removed only fourteen percent. The records the model cites are the ones its answers depend on.",
     cue: "Give each number its own breath: ninety-four. Fourteen. Read the dark card as your last sentence.",
     background: [
       "Exact values: 94.05% against 13.83%; difference 80.19 points [77.65, 82.43].",
@@ -418,9 +492,9 @@ function motif(s, cx, cy) {
   motif(s, 10.75, 3.75);
   text(s, "cited records", { x: 8.3, y: 5.15, w: 1.7, h: 0.3, fontSize: 12, color: T.accent4, align: "center" });
   notes(s, {
-    label: "7", section: "Conclusion", time: "2:37 – 3:00",
+    label: "8", section: "Conclusion", time: "2:43 – 3:00",
     message: "The system ranks well from a partly wrong query and its evidence can be checked; the limits and ethical cautions are stated.",
-    script: "To close: 46 percent recovered from a partly wrong query, with evidence that can be checked. Two cautions: the data favor well-studied proteins, and a ranked protein is a hypothesis to test, not clinical evidence. A prediction that can be checked does not have to be taken on faith. Thank you.",
+    script: "46 percent recovered from a partly wrong query. Two cautions: the data favor well-studied proteins, and a ranked protein is a hypothesis, not clinical evidence. A prediction that can be checked does not have to be taken on faith. Thank you.",
     cue: "Slow down. Say the last sentence to the room, not to the screen, then stop.",
     background: [
       "Ethical considerations in the paper: only public PrimeKG data, no human subjects; bias enters through the data because well-studied proteins carry more annotations; the main risk of misuse is over-interpretation.",
@@ -444,7 +518,7 @@ function motif(s, cx, cy) {
   text(s, "AI use: ChatGPT and Claude assisted with planning, code, checking, figures, and drafting. The authors verified the implementation, the references, and the results.", { x: 0.9, y: 6.05, w: 8.3, h: 0.6, fontSize: 12, italic: true, color: TINT.mist });
   motif(s, 10.75, 3.75);
   notes(s, {
-    label: "8", section: "Questions", time: "after 3:00",
+    label: "9", section: "Questions", time: "after 3:00",
     message: "Leave this up during questions.",
     script: "(No script. Backup slides follow: why MOTIF, architecture details, limits, ethics and AI use, and the numbers.)",
   });
@@ -539,10 +613,10 @@ function grid(s, items, cols, y0, h, size = 16) {
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
-  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  const words = (t) => t.replace(/\([^)]*\)/g, " ").split(/\s+/).filter(Boolean).length; // words in parentheses are stage directions
   const timed = NOTES.filter((n) => /^\d:\d\d/.test(n.time));
   const total = timed.reduce((a, n) => a + words(n.script), 0);
-  const md = ["# Three-minute talk: script", "", `Spoken words: ${total} (about ${(total / 140).toFixed(1)} minutes at 140 words a minute). Slide 4 is shown in four builds, 4a to 4d.`, ""];
+  const md = ["# Three-minute talk: script", "", `Spoken words: ${total} (about ${(total / 140).toFixed(1)} minutes at 140 words a minute). Slide 4 is shown in four builds, 4a to 4d. David Velarde speaks slide 6; Carol Kiekhaefer speaks the rest.`, ""];
   NOTES.forEach((n) => {
     md.push(`## Slide ${n.label}: ${n.section} (${n.time})`, "", n.script, "");
     if (n.cue) md.push(`*Delivery cue:* ${n.cue}`, "");

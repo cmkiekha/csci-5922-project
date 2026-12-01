@@ -1,8 +1,8 @@
 # Three-minute talk: script
 
-Spoken words: 415 (about 3.0 minutes at 140 words a minute). Slide 4 is shown in four builds, 4a to 4d.
+Spoken words: 413 (about 3.0 minutes at 140 words a minute). Slide 4 is shown in four builds, 4a to 4d. David Velarde speaks slide 6; Carol Kiekhaefer speaks the rest.
 
-## Slide 1: Research question (0:00 – 0:17)
+## Slide 1: Research question (0:00 – 0:16)
 
 I'm Carol Kiekhaefer, with David Velarde and Miguel Ramirez. Our question: can a graph neural network rank the right nodes of a knowledge graph when one input is wrong, and can we verify the evidence behind each answer?
 
@@ -10,39 +10,39 @@ I'm Carol Kiekhaefer, with David Velarde and Miguel Ramirez. Our question: can a
 
 *Words:* 38
 
-## Slide 2: The problem (0:17 – 0:40)
+## Slide 2: The problem (0:16 – 0:37)
 
-The problem is set completion on a knowledge graph. The input is five proteins: four belong to one pathway, one does not, and nothing says which. The data is PrimeKG, a public biomedical graph, with the target pathway's membership edges removed so nothing leaks. The output is twenty proteins, ranked from 10,843 candidates.
+The problem is set completion. The input is five proteins: four belong to one pathway, one does not, and nothing says which. The data is PrimeKG, a public biomedical graph, with the target pathway's membership edges removed so nothing leaks. The output is twenty proteins, ranked from 10,843 candidates.
 
 *Delivery cue:* Point left to right: input, data, output. Touch node E when you say "one does not."
 
-*Words:* 53
+*Words:* 49
 
-## Slide 3: State of the art (0:40 – 1:09)
+## Slide 3: State of the art (0:37 – 1:03)
 
-The state of the art has three strands: network propagation for expanding a seed set, BioPathNet for biomedical graphs, and foundation models, ULTRA, MOTIF, and TRIX, for transfer across graphs. No benchmark exists for our task. We adopted PrimeKG and MOTIF's published weights. Ours are the task with its leakage controls, the fine-tuning recipe, a small ranking network that reads path evidence, and the tests that isolate each gain.
+The state of the art has three strands: network propagation, BioPathNet for biomedical graphs, and the foundation models ULTRA, MOTIF, and TRIX. No benchmark exists for our task. We adopted PrimeKG and MOTIF's published weights. Ours are the task with its leakage controls, the fine-tuning recipe, a small ranking network that reads path evidence, and the tests that isolate each gain.
 
 *Delivery cue:* Hand on the gray strip for the three strands. Then left card, "adopted"; right card, "ours."
 
-*Words:* 69
+*Words:* 61
 
-## Slide 4a: The method, build 1 of 4 (1:09 – 1:13)
+## Slide 4a: The method, build 1 of 4 (1:03 – 1:06)
 
-Here is the method. In gray, what we reuse.
+The method. In gray, what we reuse.
 
 *Delivery cue:* Start with the gray rail only: the two things we did not build.
 
-*Words:* 9
+*Words:* 7
 
-## Slide 4b: The method, build 2 of 4 (1:13 – 1:26)
+## Slide 4b: The method, build 2 of 4 (1:06 – 1:18)
 
-In teal, four steps with no trained weights: form the query, withhold the pathway's edges, retrieve 256 candidates with two rules, and collect the paths linking each candidate to each input.
+In teal, four steps with no trained weights: form the query, withhold the pathway's edges, retrieve 256 candidates, and collect the paths linking each candidate to each input.
 
 *Delivery cue:* One step per phrase; trace the arrows with your hand.
 
-*Words:* 31
+*Words:* 28
 
-## Slide 4c: The method, build 3 of 4 (1:26 – 1:41)
+## Slide 4c: The method, build 3 of 4 (1:18 – 1:32)
 
 Then the trained parts. MOTIF's first four layers stay frozen; we fine-tune the last two and the head, fifty thousand weights. A ranking network of 457 weights, trained from scratch, makes the final selection.
 
@@ -50,39 +50,47 @@ Then the trained parts. MOTIF's first four layers stay frozen; we fine-tune the 
 
 *Words:* 34
 
-## Slide 4d: The method, build 4 of 4 (1:41 – 1:45)
+## Slide 4d: The method, build 4 of 4 (1:32 – 1:34)
 
-Each part is labeled with the Recall it adds.
+(No words. Each part now carries the Recall it adds; pause one beat, then click.)
 
-*Delivery cue:* Touch the three rounded labels, then click straight on.
+*Delivery cue:* Touch the three rounded labels in silence, then click straight on.
 
-*Words:* 9
+*Words:* 0
 
-## Slide 5: Scoring and results (1:45 – 2:16)
+## Slide 5: Scoring and results (1:34 – 2:04)
 
-Recall at 20 is the share of a pathway's hidden members found among the twenty answers. Twenty of 10,843 is 0.18 percent of the pool, so chance scores 0.18 percent, and a perfect system only 79, because many pathways hide more than twenty members. We score 46: 250 times chance. Fine-tuned MOTIF adds six points over the learned rules. Path evidence adds one, and it vanishes when evidence is swapped between candidates.
+Recall at 20 is the share of a pathway's hidden members found among the twenty answers. Twenty of 10,843 is 0.18 percent of the pool, so chance scores 0.18 percent, and a perfect system only 79. We score 46: 250 times chance. Path evidence adds one point, and it vanishes when evidence is swapped between candidates. Fine-tuned MOTIF adds six over the learned rules, and David checked that step independently.
 
-*Delivery cue:* Walk the scale left to right: chance, rules, ours, ceiling. Slow down for "it vanishes."
+*Delivery cue:* Walk the scale left to right: chance, rules, ours, ceiling. Slow down for "it vanishes." Turn to David on the last sentence and click.
 
-*Words:* 72
+*Words:* 70
 
-## Slide 6: Testing the explanation (2:16 – 2:37)
+## Slide 6: Independent replication (David Velarde speaks) (2:04 – 2:23)
 
-Is the explanation faithful? For proteins that entered the top twenty through their paths, we deleted the three records the model cited and scored again. Ninety-four percent dropped out. Deleting three comparable records removed only fourteen percent. The records the model cites are the ones its answers depend on.
+I reran the fine-tuned baseline on my own computer, for one fold. It reproduced the team's record in 98 percent of queries. Without fine-tuning, MOTIF as published scores 34 percent; fine-tuned, 43. On this fold, fine-tuning adds eight points.
+
+*Delivery cue:* David steps forward as Carol says "David checked that step independently." Point at the blue card for "reproduced" and at the orange mark for "eight points." Carol takes the next slide.
+
+*Words:* 39
+
+## Slide 7: Testing the explanation (2:23 – 2:43)
+
+Is the explanation faithful? We deleted the three records the model cited for a prediction and scored again. Ninety-four percent dropped out of the top twenty. Deleting three comparable records removed only fourteen percent. The records the model cites are the ones its answers depend on.
 
 *Delivery cue:* Give each number its own breath: ninety-four. Fourteen. Read the dark card as your last sentence.
 
-*Words:* 49
+*Words:* 46
 
-## Slide 7: Conclusion (2:37 – 3:00)
+## Slide 8: Conclusion (2:43 – 3:00)
 
-To close: 46 percent recovered from a partly wrong query, with evidence that can be checked. Two cautions: the data favor well-studied proteins, and a ranked protein is a hypothesis to test, not clinical evidence. A prediction that can be checked does not have to be taken on faith. Thank you.
+46 percent recovered from a partly wrong query. Two cautions: the data favor well-studied proteins, and a ranked protein is a hypothesis, not clinical evidence. A prediction that can be checked does not have to be taken on faith. Thank you.
 
 *Delivery cue:* Slow down. Say the last sentence to the room, not to the screen, then stop.
 
-*Words:* 51
+*Words:* 41
 
-## Slide 8: Questions (after 3:00)
+## Slide 9: Questions (after 3:00)
 
 (No script. Backup slides follow: why MOTIF, architecture details, limits, ethics and AI use, and the numbers.)
 
