@@ -1,0 +1,4 @@
+# LF everywhere, so the checksums in results/paper/PC-STRICT-V1/MANIFEST.json hold on every platform
+* text=auto eol=lf
+*.npz binary
+*.gz binary

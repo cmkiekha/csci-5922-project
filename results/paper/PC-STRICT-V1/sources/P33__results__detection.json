@@ -1,0 +1,14 @@
+{
+ "queries_hard": 2984,
+ "queries_clean": 2984,
+ "auc_hard": 0.9263,
+ "auc_hard_and_clean": 0.9191,
+ "lowest_is_substitute": 0.7379,
+ "chance": 0.2,
+ "mean_probability_substitute": 0.6126,
+ "mean_probability_genuine_hard": 0.9401,
+ "mean_probability_genuine_clean": 0.9303,
+ "mean_lowest_probability_clean": 0.7675,
+ "clean_queries_with_an_input_below_half": 0.13,
+ "hard_queries_with_substitute_below_half": 0.3445
+}

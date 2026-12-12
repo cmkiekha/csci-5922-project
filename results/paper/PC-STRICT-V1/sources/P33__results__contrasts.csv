@@ -1,0 +1,16 @@
+condition,left,right,estimate,low,high
+clean,learned,base,-0.854,-1.041,-0.693
+clean,shuffled,base,-0.052,-0.156,0.05
+clean,removal,base,-0.385,-0.517,-0.276
+clean,learned,shuffled,-0.802,-1.024,-0.612
+clean,learned,removal,-0.468,-0.613,-0.34
+hard,learned,base,-0.286,-0.454,-0.14
+hard,shuffled,base,-0.521,-0.695,-0.361
+hard,removal,base,-0.008,-0.128,0.098
+hard,learned,shuffled,0.235,0.025,0.434
+hard,learned,removal,-0.278,-0.431,-0.136
+hard,oracle_rules,base,0.867,0.716,1.052
+hard,oracle_graph,base,0.91,0.774,1.072
+hard,oracle_evidence,base,0.608,0.497,0.736
+hard,oracle_all,base,1.113,0.919,1.342
+hard,learned,oracle_all,-1.399,-1.688,-1.165
