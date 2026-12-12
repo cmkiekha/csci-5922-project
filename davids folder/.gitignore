@@ -1,0 +1,5 @@
+# Run outputs (per-query results, weights, feature tables, logs) are regenerated, not versioned
+results/
+results_preview/
+*.pt
+__pycache__/

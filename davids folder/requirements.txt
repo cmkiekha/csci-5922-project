@@ -1,0 +1,17 @@
+# Windows / Linux / macOS, Python 3.12, CPU only. Install in this order:
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#   pip install torch-scatter -f https://data.pyg.org/whl/torch-2.8.0+cpu.html --only-binary=:all:
+# Then clone the pinned MOTIF code (once), from the repository root:
+#   git clone https://github.com/HxyScotthuang/MOTIF.git upstream
+#   git -C upstream checkout 30b2ff3c64892a14f1715b3e929855fc1abd2c81
+torch-geometric==2.4.0
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+scikit-learn==1.8.0
+easydict
+pyyaml
+jinja2
+ipykernel
+matplotlib
